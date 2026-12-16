@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.tmp
+paper-trading/.learn.lock
+paper-trading/logs/

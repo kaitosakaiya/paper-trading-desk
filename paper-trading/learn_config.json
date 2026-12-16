@@ -1,0 +1,325 @@
+{
+  "config_version": "v2.1",
+  "entry": {
+    "min_liq": 15000.0,
+    "min_vol_h1": 1000.0,
+    "max_abs_h1_pct": 1000.0,
+    "blocked_setup_types": [
+      "counter_trend_bounce",
+      "volume_breakout",
+      "uncategorized"
+    ],
+    "blocked_flags": [
+      "falling_24h",
+      "rugcheck_unverified"
+    ],
+    "flag_penalties": {
+      "falling_24h": 0.8,
+      "high_volatility": 0.8,
+      "buy_sell_skew": 0.8,
+      "low_1h_vol": 0.8
+    },
+    "setup_bonus": {},
+    "cooldown_hours": 4,
+    "max_per_setup": 3,
+    "pool_cap_pct": 0.01,
+    "min_risk_ratio": 0.03
+  },
+  "exploration": {
+    "enabled": true,
+    "max_share": 0.5,
+    "share_window": 40,
+    "max_per_run": 4,
+    "risk_mult": 0.5
+  },
+  "exit": {
+    "tp1_mult": 1.0,
+    "tp1_fraction": 0.8,
+    "tp2_mult": 2.0,
+    "stop_scale": 1.35,
+    "stop_pct_min": 6.0,
+    "stop_pct_max": 20.0,
+    "timeout_hours": 48
+  },
+  "costs": {
+    "fee_per_side": 0.0025,
+    "tx_cost_usd": 0.5,
+    "impact_mult": 2.0,
+    "entry_base_slip": 0.004,
+    "tp_base_slip": 0.004,
+    "stop_base_slip": 0.015,
+    "be_base_slip": 0.008,
+    "timeout_base_slip": 0.006,
+    "max_slip": 0.25
+  },
+  "sanity": {
+    "max_price_dev": 0.4,
+    "max_candle_age_h": 6,
+    "max_checks_per_run": 20
+  },
+  "history": [
+    {
+      "date": "2026-12-14",
+      "from": "v0",
+      "to": "v1",
+      "kind": "initial_manual",
+      "changes": [
+        {
+          "param": "entry.blocked_setup_types",
+          "before": [],
+          "after": [
+            "counter_trend_bounce",
+            "volume_breakout"
+          ],
+          "reason": "counter_trend_bounce 1/6 win (17%), avg -0.79R; volume_breakout 0/2, avg -3.16R (incl. data-glitch CATE -5.3R)"
+        },
+        {
+          "param": "entry.blocked_flags",
+          "before": [],
+          "after": [
+            "falling_24h",
+            "rugcheck_unverified"
+          ],
+          "reason": "falling_24h 1/10 win (10%), -450,676 JPY; rugcheck_unverified 0/3, -346,802 JPY"
+        },
+        {
+          "param": "exit.tp1_mult/tp1_fraction/tp2_mult",
+          "before": "1.5/0.5/2.5",
+          "after": "1.0/0.8/2.0",
+          "reason": "candle what-if (45 trades, new costs): cost-incl win 29%->48% on kept set; avgR -0.46->-0.38"
+        },
+        {
+          "param": "exit.stop_scale",
+          "before": 1.0,
+          "after": 1.25,
+          "reason": "candle what-if: wider stop (R-normalised, smaller size) lifts win 48%->58%, avgR -0.38->-0.24 on kept set (in-sample, n=33)"
+        },
+        {
+          "param": "costs",
+          "before": "flat fee .25% + slip entry1%/tp.5%/stop3%/be1%, cap 2%",
+          "after": "impact_v1 (see _doc)",
+          "reason": "old flat 1% entry slip under-states impact at 2% pool cap (~4% avg impact)"
+        },
+        {
+          "param": "entry.pool_cap_pct",
+          "before": 0.02,
+          "after": 0.01,
+          "reason": "halve market impact; min_risk_ratio 0.10->0.05"
+        },
+        {
+          "param": "sanity",
+          "before": null,
+          "after": "price vs GeckoTerminal 15m close within 40% & OHLC fresh (<6h)",
+          "reason": "CATE: DexScreener price 90 vs OHLC 0.018 -> fake -5.3R (-266k JPY) loss"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "from": "v1",
+      "to": "v1.1",
+      "kind": "manual_data_first",
+      "changes": [
+        {
+          "kind": "entry",
+          "param": "entry.min_liq",
+          "before": 30000.0,
+          "after": 15000.0,
+          "reason": "data-first (user pt59u 2026-12-15): maximise number of paper trades first, analyse winners/losers afterwards; scan rejected ~35/80 pairs on liquidity"
+        },
+        {
+          "kind": "entry",
+          "param": "entry.min_vol_h1",
+          "before": 2000.0,
+          "after": 1000.0,
+          "reason": "data-first (user pt59u 2026-12-15): maximise number of paper trades first, analyse winners/losers afterwards"
+        },
+        {
+          "kind": "entry",
+          "param": "entry.min_risk_ratio",
+          "before": 0.05,
+          "after": 0.03,
+          "reason": "data-first (user pt59u 2026-12-15): maximise number of paper trades first, analyse winners/losers afterwards; allows smaller pools (1% pool cap) to open"
+        },
+        {
+          "kind": "entry",
+          "param": "entry.max_per_setup",
+          "before": 2,
+          "after": 3,
+          "reason": "data-first (user pt59u 2026-12-15): maximise number of paper trades first, analyse winners/losers afterwards"
+        },
+        {
+          "kind": "entry",
+          "param": "entry.cooldown_hours",
+          "before": 6,
+          "after": 4,
+          "reason": "data-first (user pt59u 2026-12-15): maximise number of paper trades first, analyse winners/losers afterwards"
+        },
+        {
+          "kind": "entry",
+          "param": "exploration.max_share",
+          "before": 0.2,
+          "after": 0.5,
+          "reason": "data-first (user pt59u 2026-12-15): maximise number of paper trades first, analyse winners/losers afterwards; blocked patterns (still 0.5R, exploration=true) get up to 50% of last 40 entries"
+        },
+        {
+          "kind": "entry",
+          "param": "exploration.max_per_run",
+          "before": 1,
+          "after": 4,
+          "reason": "data-first (user pt59u 2026-12-15): maximise number of paper trades first, analyse winners/losers afterwards"
+        },
+        {
+          "kind": "entry",
+          "param": "limits",
+          "before": null,
+          "after": {
+            "max_new_per_run": 8,
+            "max_open_positions": 40
+          },
+          "reason": "data-first (user pt59u 2026-12-15): maximise number of paper trades first, analyse winners/losers afterwards (was ledger 5 / 20)"
+        },
+        {
+          "kind": "entry",
+          "param": "sanity.max_checks_per_run",
+          "before": 12,
+          "after": 20,
+          "reason": "data-first (user pt59u 2026-12-15): maximise number of paper trades first, analyse winners/losers afterwards"
+        },
+        {
+          "kind": "entry",
+          "param": "scan",
+          "before": null,
+          "after": {
+            "extra_queries": [
+              "raydium",
+              "pumpswap",
+              "meteora",
+              "bonk",
+              "ai agent",
+              "meme",
+              "dog",
+              "cat",
+              "pepe",
+              "trump",
+              "sol meme",
+              "pump fun"
+            ],
+            "extra_per_run": 3
+          },
+          "reason": "data-first (user pt59u 2026-12-15): maximise number of paper trades first, analyse winners/losers afterwards; rotating extra DexScreener searches widen the candidate pool (run every 20 min)"
+        },
+        {
+          "kind": "entry",
+          "param": "scan.uncategorized_setup/gecko_lists",
+          "before": false,
+          "after": true,
+          "reason": "data-first: pairs passing liq/vol but matching no setup become setup_type=uncategorized (blocked => exploration-only 0.5R, acts as control group for winner/loser comparison); GeckoTerminal new_pools+trending_pools added as candidate sources (2 calls/run)"
+        },
+        {
+          "kind": "entry",
+          "param": "entry.blocked_setup_types",
+          "before": [
+            "counter_trend_bounce",
+            "volume_breakout"
+          ],
+          "after": [
+            "counter_trend_bounce",
+            "volume_breakout",
+            "uncategorized"
+          ],
+          "reason": "uncategorized = exploration-only"
+        },
+        {
+          "kind": "entry",
+          "param": "scan.uncategorized_setup/gecko_lists",
+          "before": false,
+          "after": true,
+          "reason": "data-first: pairs passing liq/vol but matching no setup become setup_type=uncategorized (blocked => exploration-only 0.5R, acts as control group for winner/loser comparison); GeckoTerminal new_pools+trending_pools added as candidate sources (2 calls/run)"
+        },
+        {
+          "kind": "entry",
+          "param": "entry.blocked_setup_types",
+          "before": [
+            "counter_trend_bounce",
+            "volume_breakout"
+          ],
+          "after": [
+            "counter_trend_bounce",
+            "volume_breakout",
+            "uncategorized"
+          ],
+          "reason": "uncategorized = exploration-only"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "from": "v1.1",
+      "to": "v2",
+      "kind": "auto_daily_improve",
+      "changes": [
+        {
+          "kind": "exit",
+          "param": "exit.stop_scale",
+          "before": 1.25,
+          "after": 1.35,
+          "reason": "損切りの67% が即逆行(MFE<0.3R)で平均-0.47R → 損切り幅を+0.1(サイズは縮小)",
+          "evidence": {
+            "n": 16,
+            "sl_near_tp1_share": 0.0,
+            "sl_instant_share": 0.667,
+            "be_share_of_tp1": 0.857,
+            "avg_r": -0.469
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "from": "v2",
+      "to": "v2.1",
+      "kind": "manual_capacity",
+      "changes": [
+        {
+          "kind": "limits",
+          "param": "limits.max_open_positions",
+          "before": 40,
+          "after": 150,
+          "reason": "moved to 15-min GitHub Actions; 40-position cap was the binding limit on data collection"
+        }
+      ]
+    }
+  ],
+  "_doc": {
+    "purpose": "Tunable rules for run_learn_cycle.py. Edited by daily_improve.py (bounded) or by hand. Safety checks (RugCheck/honeypot exclusion, mandatory SL/TP, 15m OHLC sim+logging, price sanity, daily loss limit, paper-only asserts) are NOT configurable here.",
+    "versioning": "major bump (v1->v2) = exit/cost change (new epoch for exit evaluation; sample counters use the major, e.g. v2 and v2.1 share epoch v2); minor bump (v1->v1.1, v2->v2.1) = entry-gate or capacity-only change. Capacity changes must use kind other than \"exit\" so they do not reset exit-change sample counters. Every opened position/trade carries config_version; legacy trades are v0.",
+    "cost_model": "impact_v1: fee 0.25%/side + $0.5 tx cost per swap; slippage = base + impact_mult*notional/pool_liquidity (constant-product average impact ~2N/L; L=DexScreener total liquidity). Base slips: entry 0.4%, TP 0.4%, stop 1.5%, breakeven stop 0.8%, timeout 0.6%. Position size capped at pool_cap_pct (1%) of pool liquidity.",
+    "exploration": "Blocked setup_types/flags still get <=max_share (20%) of the last share_window(40) entries, max 1 per run, at risk_mult 0.5R, tagged exploration=true so blocked patterns can be re-evaluated (graduation needs n>=8 and positive expectancy).",
+    "data_first": "v1.1: data-first. Safety unchanged (RugCheck, price sanity, SL/TP, 15m OHLC sim, cost model impact_v1, daily loss guard). Blocked patterns still blocked for the normal flow but get <=50% exploration share at 0.5R."
+  },
+  "last_improve_date": "2026-12-16",
+  "limits": {
+    "max_new_per_run": 8,
+    "max_open_positions": 150
+  },
+  "scan": {
+    "extra_queries": [
+      "raydium",
+      "pumpswap",
+      "meteora",
+      "bonk",
+      "ai agent",
+      "meme",
+      "dog",
+      "cat",
+      "pepe",
+      "trump",
+      "sol meme",
+      "pump fun"
+    ],
+    "extra_per_run": 3,
+    "uncategorized_setup": true,
+    "gecko_lists": true
+  }
+}

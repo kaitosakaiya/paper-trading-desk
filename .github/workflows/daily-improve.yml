@@ -1,0 +1,39 @@
+# Daily paper-only review. 23:00 JST is 14:00 UTC (Japan has no daylight saving time).
+# No secrets. Writes learn_config.json, improve_log.md, and reports/YYYY-MM-DD.md.
+name: Paper daily improve
+
+on:
+  schedule:
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-trading-state
+  cancel-in-progress: false
+
+jobs:
+  improve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Run daily improve
+        env:
+          PAPER_BASE: ${{ github.workspace }}/paper-trading
+          PAPER_REPO: ${{ github.workspace }}
+          PAPER_TRADES: ${{ github.workspace }}/paper-desk/exit-logger/trades_learn.jsonl
+          PAPER_REPORTS: ${{ github.workspace }}/reports
+          TZ: Asia/Tokyo
+        run: python3 paper-trading/daily_improve.py
+
+      - name: Commit daily outputs to main
+        run: bash .github/scripts/commit_state.sh daily

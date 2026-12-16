@@ -1,0 +1,133 @@
+{
+  "mode": "paper",
+  "initial_capital_jpy": 10000,
+  "cash_jpy": 9856.15,
+  "daily_loss_limit_jpy": 1000,
+  "positions": [
+    {
+      "position_id": "POS-JOB-001",
+      "ticket_id": "P0-JOB-001",
+      "status": "CLOSED",
+      "opened_at_jst": "2026-12-11 16:40 JST",
+      "chain": "solana",
+      "venue": "PumpSwap HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+      "pair": "JOB/SOL",
+      "token": "DogWifJob",
+      "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+      "side": "long",
+      "qty": 1953,
+      "remaining_qty": 0,
+      "spot_price_at_fill_usd": 0.002597,
+      "entry_fill_price_usd": 0.00262297,
+      "entry_slippage_pct": 1.0,
+      "entry_fee_pct": 0.25,
+      "entry_fee_jpy": 2.05,
+      "cost_basis_jpy": 828.99,
+      "usdjpy_at_entry": 161.429167,
+      "stop_usd": 0.00239,
+      "tp1_usd": 0.00289,
+      "tp1_action": "half off, stop to breakeven",
+      "tp1_hit": false,
+      "tp2_usd": 0.0031,
+      "risk_jpy": 99.98,
+      "assumptions": {
+        "fee_per_side": 0.0025,
+        "slippage_entry": 0.01,
+        "slippage_stop_exit": 0.03
+      },
+      "price_source": "DexScreener PumpSwap pool HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+      "closed_at_jst": "2026-12-12 23:17 JST",
+      "exit_reason": "stop_loss_detected_at_check",
+      "first_stop_breach_jst": "2026-12-12 17:00 JST (15m candle low $0.0023766; first 15m close below stop: 18:30 JST close $0.0023095)",
+      "tp1_missed_note": "2026-12-12 03:30 JST 15m high $0.0029157 touched TP1 $0.002890, unexecuted due to manual check interval",
+      "exit_spot_usd": 0.002246,
+      "exit_slippage_pct": 3.0,
+      "exit_fill_price_usd": 0.00217862,
+      "exit_fee_jpy": 1.72,
+      "exit_net_proceeds_jpy": 685.14,
+      "realized_pnl_jpy": -143.85,
+      "booked_scenario": "check_time_0.002246_slip_3pct",
+      "exit_scenarios": {
+        "stop_price_0.002390_slip_3pct": {
+          "spot_usd": 0.00239,
+          "slippage_pct": 3.0,
+          "fill_usd": 0.0023183,
+          "gross_jpy": 730.89,
+          "fee_jpy": 1.83,
+          "net_proceeds_jpy": 729.06,
+          "realized_pnl_jpy": -99.93,
+          "cash_after_jpy": 9900.07
+        },
+        "check_time_0.002246_slip_3pct": {
+          "spot_usd": 0.002246,
+          "slippage_pct": 3.0,
+          "fill_usd": 0.00217862,
+          "gross_jpy": 686.86,
+          "fee_jpy": 1.72,
+          "net_proceeds_jpy": 685.14,
+          "realized_pnl_jpy": -143.85,
+          "cash_after_jpy": 9856.15
+        },
+        "check_time_0.002246_slip_1pct": {
+          "spot_usd": 0.002246,
+          "slippage_pct": 1.0,
+          "fill_usd": 0.00222354,
+          "gross_jpy": 701.02,
+          "fee_jpy": 1.75,
+          "net_proceeds_jpy": 699.27,
+          "realized_pnl_jpy": -129.72,
+          "cash_after_jpy": 9870.28
+        }
+      }
+    }
+  ],
+  "trades": [
+    {
+      "trade_id": "TRD-JOB-001-IN",
+      "position_id": "POS-JOB-001",
+      "ticket_id": "P0-JOB-001",
+      "timestamp_jst": "2026-12-11 16:40 JST",
+      "action": "BUY_OPEN_PAPER",
+      "pair": "JOB/SOL",
+      "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+      "qty": 1953,
+      "spot_usd": 0.002597,
+      "fill_usd": 0.00262297,
+      "fee_jpy": 2.05,
+      "total_jpy": 828.99,
+      "usdjpy": 161.429167,
+      "mode": "paper"
+    },
+    {
+      "trade_id": "TRD-JOB-001-OUT",
+      "position_id": "POS-JOB-001",
+      "ticket_id": "P0-JOB-001",
+      "timestamp_jst": "2026-12-12 23:17 JST",
+      "action": "SELL_STOP_CLOSE_PAPER",
+      "pair": "JOB/SOL",
+      "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+      "qty": 1953,
+      "spot_usd": 0.002246,
+      "slippage_pct": 3.0,
+      "fill_usd": 0.00217862,
+      "fee_jpy": 1.72,
+      "net_proceeds_jpy": 685.14,
+      "realized_pnl_jpy": -143.85,
+      "usdjpy": 161.429167,
+      "mode": "paper",
+      "note": "保守的に確認時点$0.002246・スリッページ3%で約定計上（ストップ$0.002390・スリッページ3%想定なら-99.93円）"
+    }
+  ],
+  "daily_pnl": {
+    "2026-12-11": {
+      "realized": 0.0,
+      "unrealized": 0.0
+    },
+    "2026-12-12": {
+      "realized": -143.85,
+      "unrealized": 0.0
+    }
+  },
+  "created": "2026-12-08",
+  "updated_at_jst": "2026-12-12 23:17 JST"
+}
