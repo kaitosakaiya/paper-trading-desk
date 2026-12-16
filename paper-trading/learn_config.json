@@ -1,5 +1,5 @@
 {
-  "config_version": "v2.1",
+  "config_version": "v3",
   "entry": {
     "min_liq": 15000.0,
     "min_vol_h1": 1000.0,
@@ -11,7 +11,8 @@
     ],
     "blocked_flags": [
       "falling_24h",
-      "rugcheck_unverified"
+      "rugcheck_unverified",
+      "buy_sell_skew"
     ],
     "flag_penalties": {
       "falling_24h": 0.8,
@@ -35,7 +36,7 @@
   "exit": {
     "tp1_mult": 1.0,
     "tp1_fraction": 0.8,
-    "tp2_mult": 2.0,
+    "tp2_mult": 1.75,
     "stop_scale": 1.35,
     "stop_pct_min": 6.0,
     "stop_pct_max": 20.0,
@@ -289,6 +290,50 @@
           "reason": "moved to 15-min GitHub Actions; 40-position cap was the binding limit on data collection"
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "from": "v2.1",
+      "to": "v3",
+      "kind": "auto_daily_improve",
+      "changes": [
+        {
+          "kind": "entry",
+          "param": "entry.blocked_flags",
+          "op": "add",
+          "value": "buy_sell_skew",
+          "before": [
+            "falling_24h",
+            "rugcheck_unverified"
+          ],
+          "reason": "n=14 勝率29%(上限50%) 平均-0.73R でブロック基準(n>=8, 勝率<=35%, 平均R<=-0.4)を満たす → 探索枠のみ許可",
+          "evidence": {
+            "n": 14,
+            "win": 0.286,
+            "avg_r": -0.73,
+            "wilson_upper": 0.505
+          },
+          "after": [
+            "falling_24h",
+            "rugcheck_unverified",
+            "buy_sell_skew"
+          ]
+        },
+        {
+          "kind": "exit",
+          "param": "exit.tp2_mult",
+          "before": 2.0,
+          "after": 1.75,
+          "reason": "TP1到達後の70% が建値止まりでTP2に届かない → TP2を0.25近づける",
+          "evidence": {
+            "n": 21,
+            "sl_near_tp1_share": 0.091,
+            "sl_instant_share": 0.273,
+            "be_share_of_tp1": 0.7,
+            "avg_r": -0.57
+          }
+        }
+      ]
     }
   ],
   "_doc": {
@@ -298,7 +343,7 @@
     "exploration": "Blocked setup_types/flags still get <=max_share (20%) of the last share_window(40) entries, max 1 per run, at risk_mult 0.5R, tagged exploration=true so blocked patterns can be re-evaluated (graduation needs n>=8 and positive expectancy).",
     "data_first": "v1.1: data-first. Safety unchanged (RugCheck, price sanity, SL/TP, 15m OHLC sim, cost model impact_v1, daily loss guard). Blocked patterns still blocked for the normal flow but get <=50% exploration share at 0.5R."
   },
-  "last_improve_date": "2026-12-15",
+  "last_improve_date": "2026-12-17",
   "limits": {
     "max_new_per_run": 8,
     "max_open_positions": 150

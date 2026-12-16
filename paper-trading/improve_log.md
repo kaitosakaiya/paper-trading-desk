@@ -39,3 +39,10 @@
 - config_version は minor bump（v2 → v2.1）。history の kind は `manual_capacity`、変更の kind は `limits`（`exit` ではない）。exit 調整のサンプルカウンタは major（epoch = `config_version` のドット前）で数えるため v2 のままリセットしない。max_new_per_run=8、探索枠 50% / 1回4件 / 0.5R、出口・コスト・安全装置は不変。last_improve_date はボックスの 2026-12-15 のまま（この日の daily_improve は未実施）。
 - コード側の上限クランプ `min(60, max_open_positions)` は、150 が黙って 60 に丸められないよう `min(150, ...)` に引き上げた。これは容量の上限であり、RugCheck / honeypot 除外・価格サニティ・SL/TP 必須・15分足OHLC・コストモデル・日次損失上限には触れていない。
 - ledger.json のフォールバック `max_open_positions` / `max_new_per_run` はボックスの値（20 / 5）のまま。サイクルは learn_config.json の limits を先に読む。
+
+## 2026-12-17  (config v2.1 → v3)
+- 本日 n=14 勝率21%(生29%) 平均-1.07R / 現世代 n=31 勝率42% 平均-0.61R / 累計 n=124 勝率39%
+- 変更: entry.blocked_flags  ["falling_24h", "rugcheck_unverified"] → ["falling_24h", "rugcheck_unverified", "buy_sell_skew"]  | 理由: n=14 勝率29%(上限50%) 平均-0.73R でブロック基準(n>=8, 勝率<=35%, 平均R<=-0.4)を満たす → 探索枠のみ許可 | 根拠: {"n": 14, "win": 0.286, "avg_r": -0.73, "wilson_upper": 0.505}
+- 変更: exit.tp2_mult  2.0 → 1.75  | 理由: TP1到達後の70% が建値止まりでTP2に届かない → TP2を0.25近づける | 根拠: {"n": 21, "sl_near_tp1_share": 0.091, "sl_instant_share": 0.273, "be_share_of_tp1": 0.7, "avg_r": -0.57}
+- メモ: ブロック中 setup:counter_trend_bounce の探索データ n=4/8 (勝率50% 平均-0.34R): 解除判断には不足
+- メモ: ブロック中 setup:volume_breakout の探索データ n=2/8 (勝率50% 平均-0.17R): 解除判断には不足
