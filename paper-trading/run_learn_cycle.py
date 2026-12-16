@@ -20,6 +20,7 @@ LOCK = f"{BASE}/.learn.lock"
 CONFIG_PATH = f"{BASE}/learn_config.json"
 TRADES_LEARN = os.path.abspath(os.environ.get("PAPER_TRADES") or os.path.join(_REPO_ROOT, "paper-desk", "exit-logger", "trades_learn.jsonl"))
 STATUS_MD = os.path.abspath(os.environ.get("PAPER_STATUS") or os.path.join(_REPO_ROOT, "STATUS.md"))
+OHLC_CACHE_PATH = f"{BASE}/ohlc_cache.json"
 
 JST = timezone(timedelta(hours=9))
 # ---- legacy (v0) cost constants: kept ONLY for positions opened before learn_config.json existed
@@ -28,9 +29,13 @@ STOP_SLIP = 0.03
 BE_STOP_SLIP = 0.01
 TP_SLIP = 0.005
 UA = {"User-Agent": "Mozilla/5.0 (paper-trading-learn/1.1)", "Accept": "application/json"}
-STATS = {"http": 0, "http_err": 0, "http_429": 0}
+STATS = {"http": 0, "http_err": 0, "http_429": 0, "ohlc_cache_hits": 0, "ohlc_not_due": 0, "exit_gecko_paused": 0}
 T_START = time.time()
 RUN_BUDGET_SEC = 600   # a single run never exceeds ~10 min of exit checks (rest is picked up next run)
+GECKO_MIN_INTERVAL = 2.3   # GeckoTerminal free tier ~30 req/min
+_LAST_GECKO = 0.0
+_OHLC = None
+_OHLC_DIRTY = False
 
 # ---- tunable rules live in learn_config.json (edited by daily_improve.py). Safety checks stay in code.
 DEFAULT_CFG = {
@@ -97,8 +102,10 @@ def jst_str(ts=None):
 def jst_date(ts=None):
     return datetime.fromtimestamp(ts if ts is not None else now_ts(), JST).strftime("%Y-%m-%d")
 
-def http_json(url, timeout=12, retries=1):
-    """GET json. HTTP 429: exponential backoff (Retry-After honoured, max 2 waits) before giving up."""
+def http_json(url, timeout=12, retries=1, max_429_backoffs=2, max_429_wait=20.0):
+    """GET json. HTTP 429 waits Retry-After (else exponential backoff) and retries.
+    There is no run-wide strike counter: a 429 on one call does not cancel later calls.
+    Each wait is capped so one Retry-After cannot stall the whole cycle."""
     last, attempt, backoffs = None, 0, 0
     while attempt <= retries:
         try:
@@ -111,9 +118,14 @@ def http_json(url, timeout=12, retries=1):
             STATS["http_err"] += 1
             if e.code == 429:
                 STATS["http_429"] += 1
-                if backoffs < 2:
+                if backoffs < max_429_backoffs:
                     ra = (e.headers.get("Retry-After") or "") if e.headers else ""
-                    wait = min(30.0, float(ra)) if ra.replace(".", "", 1).isdigit() else 6.0 * (2 ** backoffs)
+                    ra = ra.strip()
+                    if ra.replace(".", "", 1).isdigit():
+                        wait = float(ra)
+                    else:
+                        wait = 4.0 * (2 ** backoffs)
+                    wait = min(max_429_wait, max(1.0, wait))
                     backoffs += 1
                     time.sleep(wait)
                     continue
@@ -127,8 +139,17 @@ def http_json(url, timeout=12, retries=1):
             time.sleep(1.0)
     raise last
 
-def rate_limited():
-    return STATS["http_429"] >= 4   # stop optional calls for the rest of this run
+def gecko_pace():
+    """Space GeckoTerminal calls. DexScreener and RugCheck are not paced here."""
+    global _LAST_GECKO
+    if _LAST_GECKO:
+        wait = GECKO_MIN_INTERVAL - (time.time() - _LAST_GECKO)
+        if wait > 0:
+            time.sleep(wait)
+    _LAST_GECKO = time.time()
+
+def is_429(err):
+    return isinstance(err, urllib.error.HTTPError) and getattr(err, "code", None) == 429
 
 def fnum(x, d=0.0):
     try:
@@ -172,24 +193,97 @@ def get_fx():
             pass
         return 161.0
 
+# ---------------------------------------------------------------- OHLC cache (closed 15m bars only; the in-progress bar is never stored)
+def load_ohlc_cache():
+    global _OHLC
+    if _OHLC is not None:
+        return _OHLC
+    _OHLC = {}
+    try:
+        with open(OHLC_CACHE_PATH, encoding="utf-8") as f:
+            raw = json.load(f)
+        for pool, rows in (raw.get("pools") or {}).items():
+            _OHLC[pool] = [tuple(r) for r in rows]
+    except Exception:
+        _OHLC = {}
+    return _OHLC
+
+def remember_candles(pool, candles):
+    """Merge already-closed bars. A later fetch replaces the same timestamp."""
+    global _OHLC_DIRTY
+    if not candles:
+        return
+    cache = load_ohlc_cache()
+    by = {c[0]: c for c in cache.get(pool, [])}
+    for c in candles:
+        by[int(c[0])] = (int(c[0]), float(c[1]), float(c[2]), float(c[3]), float(c[4]))
+    cache[pool] = sorted(by.values(), key=lambda r: r[0])[-96:]
+    _OHLC_DIRTY = True
+
+def save_ohlc_cache():
+    if not _OHLC_DIRTY or _OHLC is None:
+        return
+    pools = {pool: [list(r) for r in rows] for pool, rows in _OHLC.items()}
+    save_json_atomic(OHLC_CACHE_PATH, {"updated_at_jst": jst_str(), "pools": pools})
+
+def latest_closed_bar(now=None):
+    now = now_ts() if now is None else now
+    return int(now // 900) * 900 - 900
+
+def cached_ohlc(pool, since_ts):
+    """Closed bars with start >= since_ts, or [] when no new bar has closed since the watermark.
+    None means the cache does not cover the range and a fetch is required."""
+    now = now_ts()
+    latest = latest_closed_bar(now)
+    if latest < since_ts:
+        return []
+    rows = (load_ohlc_cache().get(pool) or [])
+    have = [c for c in rows if c[0] >= since_ts and c[0] + 900 <= now]
+    if not have or have[-1][0] < latest or have[0][0] > since_ts:
+        return None
+    return have
+
+def parse_ohlcv_bars(lst):
+    out = []
+    for c in lst or []:
+        out.append((int(c[0]), float(c[1]), float(c[2]), float(c[3]), float(c[4])))
+    out.sort()
+    return out
+
+def closed_bars(bars, now=None):
+    now = now_ts() if now is None else now
+    return [c for c in bars if c[0] + 900 <= now]
+
 # ---------------------------------------------------------------- Step A
 def fetch_candles(pool, mint, since_ts):
-    """Closed 15m candles with start ts >= since_ts, oldest first. Raises on 429/err."""
-    if rate_limited():
-        raise RuntimeError("rate limited: skipping candle fetch")
+    """Closed 15m candles with start ts >= since_ts, oldest first.
+    Uses the on-disk cache when it already holds every closed bar since the watermark.
+    After one exit fetch gives up on HTTP 429 (retries included), later exit fetches
+    raise immediately so the caller can use a DexScreener spot and backfill OHLC next cycle.
+    The watermark is not moved on that path."""
+    cached = cached_ohlc(pool, since_ts)
+    if cached is not None:
+        if cached:
+            STATS["ohlc_cache_hits"] += 1
+        else:
+            STATS["ohlc_not_due"] += 1
+        return cached
+    if STATS.get("exit_gecko_paused"):
+        raise RuntimeError("exit gecko paused after 429")
     need = int((now_ts() - since_ts) / 900) + 3
     limit = min(1000, max(40, need))
     url = ("https://api.geckoterminal.com/api/v2/networks/solana/pools/%s/ohlcv/minute"
            "?aggregate=15&limit=%d&currency=usd&token=%s" % (pool, limit, mint))
-    d = http_json(url, retries=0)
-    lst = d["data"]["attributes"]["ohlcv_list"]
-    out = []
-    for c in lst:
-        ts, o, h, l, cl = int(c[0]), float(c[1]), float(c[2]), float(c[3]), float(c[4])
-        if ts >= since_ts and ts + 900 <= now_ts():
-            out.append((ts, o, h, l, cl))
-    out.sort()
-    return out
+    gecko_pace()
+    try:
+        d = http_json(url, retries=0)
+    except Exception as e:
+        if is_429(e):
+            STATS["exit_gecko_paused"] = 1
+        raise
+    closed = closed_bars(parse_ohlcv_bars(d["data"]["attributes"]["ohlcv_list"]))
+    remember_candles(pool, closed)
+    return [c for c in closed if c[0] >= since_ts]
 
 def dex_pair_price(pool):
     d = http_json("https://api.dexscreener.com/latest/dex/pairs/solana/%s" % pool)
@@ -304,8 +398,7 @@ def run_exits(ledger, fx):
         samples, used_fallback = [], False
         try:
             samples = fetch_candles(pos["pool"], pos["mint"], since)
-            time.sleep(2.3)  # GeckoTerminal free tier ~30 req/min
-        except Exception as e:
+        except Exception:
             used_fallback = True
             fallbacks += 1
             try:
@@ -386,9 +479,10 @@ def collect_candidates():
                     add(it.get("tokenAddress"), name)
         except Exception:
             pass
-    if CFG.get("scan", {}).get("gecko_lists", False) and not rate_limited():
+    if CFG.get("scan", {}).get("gecko_lists", False):
         for lst in ("new_pools", "trending_pools"):
             try:
+                gecko_pace()
                 d = http_json("https://api.geckoterminal.com/api/v2/networks/solana/%s?page=1" % lst, retries=0)
                 for it in d.get("data", []):
                     bid = (((it.get("relationships") or {}).get("base_token") or {}).get("data") or {}).get("id", "")
@@ -396,7 +490,6 @@ def collect_candidates():
                         add(bid[len("solana_"):], "gecko_" + lst)
             except Exception:
                 pass
-            time.sleep(2.3)
     pairs_extra = []
     extra = CFG.get("scan", {}).get("extra_queries") or []
     k = int(CFG.get("scan", {}).get("extra_per_run", 0))
@@ -481,23 +574,26 @@ def rugcheck(mint):
 
 def price_sanity(c):
     """Safety: DexScreener spot must agree with GeckoTerminal 15m OHLC (data-glitch guard) and OHLC must exist
-    (15m OHLC is required for TP/SL simulation). Returns (ok, reason)."""
+    (15m OHLC is required for TP/SL simulation). Returns (ok, reason).
+    Always attempts the OHLC read. A 429 during exit monitoring must not skip this check.
+    If this call itself cannot be completed, the candidate is skipped."""
     p = c["pair"]
     spot = fnum(p.get("priceUsd"))
-    if rate_limited():
-        return False, "rate_limited"
+    pool = p.get("pairAddress")
     url = ("https://api.geckoterminal.com/api/v2/networks/solana/pools/%s/ohlcv/minute?aggregate=15&limit=8&currency=usd&token=%s"
-           % (p.get("pairAddress"), c["mint"]))
+           % (pool, c["mint"]))
+    gecko_pace()
     try:
         d = http_json(url, retries=0)
-        lst = sorted(d["data"]["attributes"]["ohlcv_list"], key=lambda x: x[0])
+        bars = parse_ohlcv_bars(d["data"]["attributes"]["ohlcv_list"])
+    except urllib.error.HTTPError as e:
+        return False, "rate_limited" if e.code == 429 else "no_ohlcv"
     except Exception:
         return False, "no_ohlcv"
-    finally:
-        time.sleep(2.3)
-    if not lst:
+    remember_candles(pool, closed_bars(bars))
+    if not bars:
         return False, "no_ohlcv"
-    last = lst[-1]
+    last = bars[-1]
     if now_ts() - int(last[0]) > CFG["sanity"]["max_candle_age_h"] * 3600:
         return False, "stale_ohlcv"
     cl = float(last[4])
@@ -779,6 +875,30 @@ def write_status(ledger, summary, run_info):
         f.write("\n".join(lines) + "\n")
     os.replace(tmp, STATUS_MD)
 
+def entry_slots(ledger):
+    open_n = sum(1 for p in ledger["positions"] if p.get("status") == "OPEN")
+    lim = CFG.get("limits", {})
+    slots = min(int(lim.get("max_new_per_run", ledger["max_new_per_run"])),
+                int(lim.get("max_open_positions", ledger["max_open_positions"])) - open_n)
+    return slots
+
+def take_entries(ledger, fx):
+    """Scan, RugCheck, price-sanity, paper fill. Sanity is attempted for each candidate
+    that reaches it; a failure of that call skips the name and does not open it."""
+    slots = entry_slots(ledger)
+    if slots <= 0:
+        return [], {"scanned_mints": 0, "pairs_found": 0, "passed_filters": 0, "rejected": {},
+                    "rugcheck_scam": 0, "rugcheck_unverified": 0}, []
+    picked, scan = scan_and_pick(ledger, slots)
+    opened, skipped = [], []
+    for i, c in enumerate(picked, 1):
+        pos, why = open_position(ledger, c, fx, i)
+        if pos:
+            opened.append(pos)
+        else:
+            skipped.append((c["pair"]["baseToken"]["symbol"], why))
+    return opened, scan, skipped
+
 def main():
     lock = open(LOCK, "w")
     try:
@@ -790,21 +910,28 @@ def main():
     assert ledger.get("mode") == "paper", "paper mode only"
     assert ledger.get("learning_mode") == "100m_high_volume", "learning ledger not initialised"
     fx = get_fx()
-    closed, checked, fallbacks = run_exits(ledger, fx)                       # Step A
-    open_n = sum(1 for p in ledger["positions"] if p.get("status") == "OPEN")
-    lim = CFG.get("limits", {})
-    slots = min(int(lim.get("max_new_per_run", ledger["max_new_per_run"])), int(lim.get("max_open_positions", ledger["max_open_positions"])) - open_n)
-    picked, scan = ([], {"scanned_mints": 0}) if slots <= 0 else scan_and_pick(ledger, slots)   # Step B
-    opened, skipped = [], []
-    for i, c in enumerate(picked, 1):                                        # Step C
-        pos, why = open_position(ledger, c, fx, i)
-        if pos: opened.append(pos)
-        else: skipped.append((c["pair"]["baseToken"]["symbol"], why))
+    # Price sanity spends the GeckoTerminal budget first. Exit OHLC runs after,
+    # so a 429 while walking open positions cannot skip an entry check.
+    # When the book is already full, exits run first only to free a slot; sanity
+    # is still a real request afterwards. Spot fallbacks do not move last_checked_ts,
+    # so the missed 15m bars are simulated on a later cycle.
+    pre_closed, pre_checked, pre_fb = [], 0, 0
+    if entry_slots(ledger) <= 0:
+        pre_closed, pre_checked, pre_fb = run_exits(ledger, fx)
+    opened, scan, skipped = take_entries(ledger, fx)                          # Steps B+C
+    closed, checked, fallbacks = run_exits(ledger, fx)                         # Step A
+    closed = pre_closed + closed
+    checked += pre_checked
+    fallbacks += pre_fb
     ledger["last_run_at"] = jst_str()
     save_json_atomic(LEDGER, ledger)
+    save_ohlc_cache()
     run_info = {"at": jst_str(), "usdjpy": fx, "exits_checked": checked, "exit_fallbacks": fallbacks,
                 "closed": len(closed), "scan": scan, "opened": len(opened), "skipped": skipped,
-                "http_calls": STATS["http"], "http_errors": STATS["http_err"], "http_429": STATS["http_429"], "open_after": sum(1 for p in ledger["positions"] if p.get("status") == "OPEN"), "elapsed_sec": round(now_ts() - t0, 1)}
+                "http_calls": STATS["http"], "http_errors": STATS["http_err"], "http_429": STATS["http_429"],
+                "ohlc_cache_hits": STATS["ohlc_cache_hits"], "ohlc_not_due": STATS["ohlc_not_due"],
+                "exit_gecko_paused": STATS["exit_gecko_paused"],
+                "open_after": sum(1 for p in ledger["positions"] if p.get("status") == "OPEN"), "elapsed_sec": round(now_ts() - t0, 1)}
     s = build_summary(ledger, run_info)                                      # Step D
     with open(RUNLOG, "a", encoding="utf-8") as f:
         f.write(json.dumps(run_info, ensure_ascii=False) + "\n")
@@ -828,7 +955,9 @@ def main():
     if s["by_setup_type"]:
         for k, v in s["by_setup_type"].items():
             print("   %s: %d件 勝率%.0f%% 平均%.2fR" % (k, v["n"], v["win_rate"] * 100, v["avg_r"]))
-    print("(HTTP %d回 / エラー %d / %.1f秒 / AI呼び出し0)" % (STATS["http"], STATS["http_err"], run_info["elapsed_sec"]))
+    print("(HTTP %d回 / エラー %d / 429 %d / OHLCキャッシュ %d / 足待ち %d / exit休止 %d / %.1f秒 / AI呼び出し0)" % (
+        STATS["http"], STATS["http_err"], STATS["http_429"], STATS["ohlc_cache_hits"], STATS["ohlc_not_due"],
+        STATS["exit_gecko_paused"], run_info["elapsed_sec"]))
     return 0
 
 if __name__ == "__main__":

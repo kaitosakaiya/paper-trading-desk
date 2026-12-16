@@ -15,6 +15,7 @@ The learning loop runs on GitHub Actions with no AI in the loop. Each cycle comm
 | `paper-trading/learn_runs.jsonl` | One JSON object per cycle. Downtime is measured from these timestamps. |
 | `paper-trading/learn_summary.json` | Cumulative stats rewritten each cycle. |
 | `paper-trading/fx_cache.json` | USD/JPY for the JST day. |
+| `paper-trading/ohlc_cache.json` | Closed 15-minute bars reused across cycles. Created by the first cycle. |
 | `paper-trading/improve_log.md` | Append-only log of config changes. |
 | `paper-desk/exit-logger/trades_learn.jsonl` | Append-only trade log, including losses. Never delete or rewrite a row. |
 | `STATUS.md` | Short status rewritten every cycle. One file fetch is enough to read it. |
@@ -50,7 +51,9 @@ These are not config knobs:
 - Daily loss guard
 - Asserts that the ledger is paper mode
 
-Public, keyless endpoints used: DexScreener, GeckoTerminal, RugCheck summary, and `open.er-api.com` for USD/JPY. A failed call is counted and skipped. HTTP 429 backs off and, after four in one run, optional calls stop. One bad response does not abort the cycle or rewrite history.
+Public, keyless endpoints used: DexScreener, GeckoTerminal, RugCheck summary, and `open.er-api.com` for USD/JPY. A failed call is counted and skipped. One bad response does not abort the cycle or rewrite history.
+
+GeckoTerminal is paced at about one call every 2.3 seconds. HTTP 429 waits for `Retry-After` (or an exponential backoff, capped at 20 seconds) and retries that call. There is no run-wide strike count that cancels later calls. Entry price-sanity runs before the exit OHLC sweep, and every candidate that reaches sanity gets its own OHLC request. If that request still cannot be completed, the name is skipped and not opened. Exit checks that then exhaust a 429 stop calling GeckoTerminal for the rest of the open book, use a DexScreener spot for that cycle, and leave `last_checked_ts` where it was so the 15-minute bars are simulated on a later cycle. Closed bars are cached in `paper-trading/ohlc_cache.json` (committed with the other cycle state) and reused when they already cover the watermark. A position with no newly closed bar does not trigger a fetch.
 
 ## Config version
 

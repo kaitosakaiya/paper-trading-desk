@@ -19,6 +19,9 @@ if [[ "$mode" == "cycle" ]]; then
     paper-trading/fx_cache.json \
     paper-desk/exit-logger/trades_learn.jsonl \
     STATUS.md
+  if [[ -f paper-trading/ohlc_cache.json ]]; then
+    git add -- paper-trading/ohlc_cache.json
+  fi
 elif [[ "$mode" == "daily" ]]; then
   git add -- \
     paper-trading/learn_config.json \
