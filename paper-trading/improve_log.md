@@ -36,14 +36,6 @@
 
 ## 2026-12-16  (config v2 → v2.1)  ※容量のみ・手動（出口ルール変更ではない）
 - 変更: limits.max_open_positions  40 → 150  | 理由: moved to 15-min GitHub Actions; 40-position cap was the binding limit on data collection
-- config_version は minor bump（v2 → v2.1）。history の kind は `manual_capacity`、変更の kind は `limits`（`exit` ではない）。exit 調整のサンプルカウンタは major（epoch = `config_version` のドット前）で数えるため v2 のままリセットしない。max_new_per_run=8、探索枠 50% / 1回4件 / 0.5R、出口・コスト・安全装置は不変。
+- config_version は minor bump（v2 → v2.1）。history の kind は `manual_capacity`、変更の kind は `limits`（`exit` ではない）。exit 調整のサンプルカウンタは major（epoch = `config_version` のドット前）で数えるため v2 のままリセットしない。max_new_per_run=8、探索枠 50% / 1回4件 / 0.5R、出口・コスト・安全装置は不変。last_improve_date はボックスの 2026-12-15 のまま（この日の daily_improve は未実施）。
 - コード側の上限クランプ `min(60, max_open_positions)` は、150 が黙って 60 に丸められないよう `min(150, ...)` に引き上げた。これは容量の上限であり、RugCheck / honeypot 除外・価格サニティ・SL/TP 必須・15分足OHLC・コストモデル・日次損失上限には触れていない。
-- ledger.json の `max_open_positions` / `max_new_per_run` はサイクルが limits 欠落時にだけ使うフォールバック。中身は 20/5 のままで config（当時 40/8）とずれていたので、150/8 に揃えた。
-
-## 2026-12-16  (config v2.1 → v2.1)
-- 本日 n=18 勝率61%(生61%) 平均-0.22R / 現世代 n=14 勝率57% 平均-0.29R / 累計 n=107 勝率40%
-- 変更なし
-- メモ: ブロック中 setup:counter_trend_bounce の探索データ n=4/8 (勝率50% 平均-0.34R): 解除判断には不足
-- メモ: ブロック中 setup:uncategorized の探索データ n=7/8 (勝率43% 平均-0.49R): 解除判断には不足
-- メモ: ブロック中 setup:volume_breakout の探索データ n=2/8 (勝率50% 平均-0.17R): 解除判断には不足
-- メモ: Exit調整: 現config世代の通常取引 n=12/15 のため据え置き
+- ledger.json のフォールバック `max_open_positions` / `max_new_per_run` はボックスの値（20 / 5）のまま。サイクルは learn_config.json の limits を先に読む。
