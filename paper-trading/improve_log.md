@@ -1,0 +1,41 @@
+# 日次改善ログ（ペーパー専用・実資金ゼロ）
+自動生成: daily_improve.py が毎日 23時台に追記。設定の実体は learn_config.json（historyに変更前後・理由・根拠を保存）。
+
+## 2026-12-14  (config v0 → v1)  ※初回は手動分析ベース
+- 入力: 決済47件(12/13: 24件, 12/14: 23件) 勝率32%(15W/32L) 平均-0.62R 累計-1,439,213円。旧コストモデル(手数料0.25%/片道, 入口slip1%固定)で既にコスト込み。
+- 発見1(データ異常): CATE(volume_breakout) は DexScreener価格90 vs 15分足OHLC価格0.018 の不一致 → 偽の-5.33R(-266,281円)。→ 価格サニティチェック(OHLCとの乖離40%超 or OHLC無し/6h超古いは見送り)を安全装置として追加。
+- 発見2(出口): 損切り32件のうち20件は1h未満。MFE>=1.0Rに届いたのは47件中23件だが、TP1(1.5×stop)到達は15件。同一15分足で高値がTP1超え→安値がSLの足は保守的にSL扱い。
+  損切りの中央値MFEは0.29R(半数はMFE<0.3R=入口の質の問題)。-1.15R超の損失5件(CATE -5.33R, TWENIGHT -1.87R, QSATOSHI -1.69R, BEPE -1.35R, ADELIE -1.25R)=ギャップ/スリッページ。
+- 発見3(タグ): falling_24h 1/10勝(-450,676円), counter_trend_bounce 1/6, volume_breakout 0/2, rugcheck_unverified 0/3(-346,802円), buy_sell_skew 2/6(-1.30R), flagなし3/5(平均+0.03R)。フラグ数4つ以上は勝率14%。
+  size_capped_by_pool=false(流動性大)の7件は全敗(-816,281円)。open時間帯・score・h1との明確な関係は小サンプルで判別不能。
+- 発見4(what-if, 15分足再シミュ45件, 新コスト): 旧出口(1.5/2.5, 50%) 勝率29%/平均-0.58R → ブロック後(33件)で TP1=1.0×stop・80%利確・TP2=2.0・stop×1.25 なら 勝率58%/平均-0.24R(in-sample。過学習注意)。
+  TP1を0.3×stopまで近づけると生の勝率は71%まで上がるが、コスト込みでは20%に落ちる(コストがTP幅を食う)。
+- 適用: config v1 (ブロック: counter_trend_bounce, volume_breakout, falling_24h, rugcheck_unverified → 探索枠のみ(直近40件の20%以内, 1回1件, 0.5R)) / 出口 tp1=1.0×stop 80%利確 tp2=2.0× stop_scale=1.25 / コスト impact_v1 / プール上限2%→1% / 価格サニティ追加。
+
+## 2026-12-14  (config v1 → v1)
+- 本日 n=25 勝率40%(生40%) 平均-0.60R / 現世代 n=0 勝率0% 平均+0.00R / 累計 n=49 勝率35%
+- 変更なし
+- メモ: Exit調整: 現config世代の通常取引 n=0/15 のため据え置き
+
+## 2026-12-15 15:03  (config v1 → v1.1 "data-first", ユーザー指示 pt59u)
+- 方針: まず取引数(サンプル)を最大化 → 後から「勝ちの共通点/負けの理由」を分析してアルゴリズム改善。安全装置(RugCheck/honeypot除外・価格サニティ・SL/TP必須・15分足OHLC決済・コストモデル・日次損失上限)は不変。
+- スケジューラ: クォータ消費ゼロのボックス内ループ loop_runner.sh(20分毎に run_learn_cycle.py)。ensure_loop.sh で起動/復旧(冪等)。ログ logs/loop.log(1MB超で .1 にローテ)。
+- 変更: max_new_per_run 5→8 / max_open 20→40 / 探索枠 上限20%→50%・1回1→4件(0.5R, exploration=true) / min_liq 30k→15k / min_vol_h1 2k→1k / min_risk_ratio 0.05→0.03 / max_per_setup 2→3 / cooldown 6h→4h
+  / 新setup「uncategorized」(どのsetupにも当てはまらない銘柄。ブロック扱い=探索枠のみ。勝ち負け比較の対照群) / 候補ソース追加: GeckoTerminal new_pools+trending_pools・DexScreener追加検索(12語から3語ずつ回転)
+  / HTTP 429: Retry-After尊重の指数バックオフ(最大2回)・429が4回で当回の任意API呼び出しを停止 / 1回の実行は最大約10分で打ち切り(未確認ポジは次回に持越し)
+- ログ拡充: 約定時に特徴量スナップショット(流動性/FDV/mcap/ペア年齢/5m・1h・6h・24h変化/5m・1h・6h・24h出来高/買い売り数/出来高÷流動性/score/setup/flags/時刻JST/stop幅/プール上限/探索/dex/約定額/入口slip)、決済時に MFE/MAE R・TP1到達までの分・MFE到達までの分・保有分・コスト内訳(入口slip/手数料/出口slip/tx)・data_anomaly。config_version は常に記録(過去47件の欠落は v0 でバックフィル。バックアップ: analysis/trades_learn.backup_20261215.jsonl)。
+- daily_improve.py 拡張: 取引数(本日/前日)、負けの理由分類(データ異常/時間切れ/建値止まりコスト負け/ギャップ/TP1手前/即逆行/じわ下げ/その他)、勝ちの共通点(勝ち負け中央値・三分位バケット勝率・タグ別勝率、n<20は非表示、n<40は参考値)。
+
+## 2026-12-15  (config v1.1 → v2)
+- 本日 n=20 勝率30%(生30%) 平均-0.64R / 現世代 n=19 勝率37% 平均-0.55R / 累計 n=71 勝率34%
+- 変更: exit.stop_scale  1.25 → 1.35  | 理由: 損切りの67% が即逆行(MFE<0.3R)で平均-0.47R → 損切り幅を+0.1(サイズは縮小) | 根拠: {"n": 16, "sl_near_tp1_share": 0.0, "sl_instant_share": 0.667, "be_share_of_tp1": 0.857, "avg_r": -0.469}
+- メモ: ブロック中 flag:falling_24h の探索データ n=2/8 (勝率0% 平均-1.00R): 解除判断には不足
+- メモ: ブロック中 setup:counter_trend_bounce の探索データ n=1/8 (勝率0% 平均-1.00R): 解除判断には不足
+- メモ: ブロック中 setup:volume_breakout の探索データ n=1/8 (勝率0% 平均-1.00R): 解除判断には不足
+- メモ: 監視中 flag:buy_sell_skew: n=4/8 勝率25% 平均-0.65R (ブロック判断にはサンプル不足)
+
+## 2026-12-16  (config v2 → v2.1)  ※容量のみ・手動（出口ルール変更ではない）
+- 変更: limits.max_open_positions  40 → 150  | 理由: moved to 15-min GitHub Actions; 40-position cap was the binding limit on data collection
+- config_version は minor bump（v2 → v2.1）。history の kind は `manual_capacity`、変更の kind は `limits`（`exit` ではない）。exit 調整のサンプルカウンタは major（epoch = `config_version` のドット前）で数えるため v2 のままリセットしない。max_new_per_run=8、探索枠 50% / 1回4件 / 0.5R、出口・コスト・安全装置は不変。last_improve_date はボックスの 2026-12-15 のまま（この日の daily_improve は未実施）。
+- コード側の上限クランプ `min(60, max_open_positions)` は、150 が黙って 60 に丸められないよう `min(150, ...)` に引き上げた。これは容量の上限であり、RugCheck / honeypot 除外・価格サニティ・SL/TP 必須・15分足OHLC・コストモデル・日次損失上限には触れていない。
+- ledger.json のフォールバック `max_open_positions` / `max_new_per_run` はボックスの値（20 / 5）のまま。サイクルは learn_config.json の limits を先に読む。

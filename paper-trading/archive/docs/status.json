@@ -1,0 +1,5795 @@
+{
+  "updated_at": "2026-12-08T19:00+09:00",
+  "mode": "paper",
+  "badge": "PAPER MODE・実資金なし",
+  "rules": {
+    "fixed": "2026-12-08",
+    "chain": "Solana専用",
+    "paper_capital_jpy": 10000,
+    "auto_execute_risk_max_jpy": 300,
+    "human_approval_risk_above_jpy": 300,
+    "daily_loss_limit_jpy": 1000,
+    "daily_loss_warning_jpy": 800,
+    "alerts": [
+      "承認が必要なとき",
+      "含み損益±1,000円",
+      "日次損失が上限に接近（800円で警告）"
+    ]
+  },
+  "account": {
+    "cash_jpy": 10000,
+    "positions": 0,
+    "trades": 0,
+    "today_pnl_jpy": 0,
+    "loss_limit_used_jpy": 0,
+    "loss_limit_jpy": 1000,
+    "status": "稼働中（テスト中・発注なし）"
+  },
+  "schedule": [
+    {
+      "phase": "Phase 0",
+      "title": "連携テスト",
+      "state": "進行中",
+      "completion_criteria": "—",
+      "note": "各Botの報告フロー確認。発注なし"
+    },
+    {
+      "phase": "Phase 1",
+      "title": "",
+      "state": "未着手",
+      "completion_criteria": "未定義",
+      "note": "今日（2026-12-08）中にPhase 2まで完了予定"
+    },
+    {
+      "phase": "Phase 2",
+      "title": "",
+      "state": "未着手",
+      "completion_criteria": "未定義",
+      "note": "今日（2026-12-08）中に完了予定"
+    },
+    {
+      "phase": "Phase 3",
+      "title": "毎日の改善ループ（約1ヶ月）",
+      "state": "未着手",
+      "completion_criteria": "十分な黒字可能性の確認",
+      "note": "約1ヶ月"
+    },
+    {
+      "phase": "リアルマネー",
+      "title": "実資金への移行",
+      "state": "未着手",
+      "completion_criteria": "十分な黒字可能性を確認し、ユーザーが明示的に承認",
+      "note": "それまではペーパー専用"
+    }
+  ],
+  "pipeline": {
+    "oversight": "Head of Desk",
+    "order": [
+      "ScoutFilter",
+      "AnalystSkeptic",
+      "RiskExecutor",
+      "ExitLogger"
+    ],
+    "bots": {
+      "ScoutFilter": {
+        "status": "再スキャン2回目 完了・通過0件",
+        "scans": [
+          {
+            "id": 1,
+            "time": "14:29 JST",
+            "source": "DexScreener latest profiles/boosts",
+            "scope": "Solana新規ペア",
+            "state": "完了",
+            "scanned": 39,
+            "passed": 0,
+            "rejected": 39,
+            "reject_reasons": [
+              {
+                "reason": "流動性 $50k未満",
+                "count": 39,
+                "share": "全件"
+              },
+              {
+                "reason": "作成者のラグ歴",
+                "count": null,
+                "share": "一部に重複"
+              },
+              {
+                "reason": "束ね買いの疑い",
+                "count": null,
+                "share": "一部に重複"
+              },
+              {
+                "reason": "LPロック0%",
+                "count": null,
+                "share": "一部に重複"
+              }
+            ],
+            "data_gaps": [
+              "honeypotを直接判定できるソースなし",
+              "funding rate・清算クラスタ未スキャン"
+            ]
+          },
+          {
+            "id": 2,
+            "time": "14:41–14:48 JST",
+            "source": "DexScreener + GeckoTerminal OHLCV + RugCheck + GoPlus",
+            "scope": "新規ペア＋作成24時間以上・流動性$100k以上で出来高急増の銘柄",
+            "state": "完了",
+            "groups": [
+              {
+                "name": "新規ペア",
+                "scanned": 39,
+                "passed": 0,
+                "note": "全件が流動性$50k未満"
+              },
+              {
+                "name": "作成24h以上・流動性$100k以上・出来高急増",
+                "scanned": 111,
+                "passed": 3,
+                "note": "プール数"
+              }
+            ],
+            "scanned": 150,
+            "passed": 3,
+            "rejected": 147,
+            "passed_candidates": [
+              {
+                "pair": "NIO/SOL",
+                "dex": "PumpSwap",
+                "price_usd": 0.001394,
+                "liquidity_usd": 139458,
+                "volume": "1h $60,126",
+                "volume_spike": "1h 4.74x",
+                "buys_sells": "305/352",
+                "change": "24h +43.7%",
+                "lp_lock": "100%",
+                "holders": "上位10 約22.8%",
+                "review": "拒否"
+              },
+              {
+                "pair": "STONK/SOL",
+                "dex": "Orca",
+                "price_usd": 0.05332,
+                "liquidity_usd": 903326,
+                "volume": "6h $1,296,710",
+                "volume_spike": "6h 2.84x",
+                "buys_sells": null,
+                "change": null,
+                "lp_lock": null,
+                "holders": "最大ホルダー 5.87%",
+                "note": "スパイクは9〜10時にピーク、その後落ち着きつつある",
+                "review": "拒否"
+              },
+              {
+                "pair": "PsyopAnime/SOL",
+                "dex": "PumpSwap",
+                "price_usd": 0.0006843,
+                "liquidity_usd": 135569,
+                "volume": "1h $116,001",
+                "volume_spike": "1h 5.15x",
+                "buys_sells": null,
+                "change": "1h -12.7% / 24h +103%",
+                "lp_lock": null,
+                "holders": null,
+                "note": "ATR15m 約13%（非常に高ボラ）",
+                "review": "提案（低確度・サイズ縮小）"
+              }
+            ],
+            "notable_rejects": [
+              {
+                "token": "STRK",
+                "reason": "mint権限が残存、LPロックなし"
+              },
+              {
+                "token": "CASH",
+                "reason": "mint/freeze権限が残存、1ウォレットが60.8%保有"
+              },
+              {
+                "token": "GTR",
+                "reason": "1ウォレットが88.4%保有"
+              },
+              {
+                "token": "Poppy・GTA 7 VII・BackPay・SANTAHAT",
+                "reason": "作成間もないが流動性$50k以上の4銘柄。ウォッシュの強い疑いで見送り"
+              }
+            ]
+          }
+        ]
+      },
+      "AnalystSkeptic": {
+        "status": "判定完了（提案1・拒否2）→ RiskExecutorへ",
+        "reviews": [
+          {
+            "token": "GRINDOOR",
+            "verdict": "拒否",
+            "reason": "上位10ホルダーが各2.69%で揃う束ね買い、作成者のラグ歴"
+          },
+          {
+            "token": "Flokimas",
+            "verdict": "拒否",
+            "reason": "買い/売り 2,407:191（約12.6:1）と偏り、honeypot・ボットを否定できず",
+            "re_review": "比率3:1以内、売りシミュレーションで売却可、流動性$50k超"
+          },
+          {
+            "token": "MIM",
+            "verdict": "拒否",
+            "reason": "作成者ラグ歴がdanger判定、流動性$18kで薄すぎる"
+          }
+        ],
+        "requirement": "実際の提案は5分以内のデータを使う",
+        "proposals": 1,
+        "rejected": 2,
+        "under_review": [],
+        "data_refetched": "14:50:07 JST（鮮度OK）",
+        "scan2_reviews": [
+          {
+            "pair": "NIO/SOL",
+            "verdict": "拒否",
+            "reason": "RR 約0.6：意味のあるストップ -21% に対し24h高値まで +13%。直近の押し -3.9% はATRより狭い。売り優勢。約8%がシステムプログラム所有で未検証"
+          },
+          {
+            "pair": "STONK/SOL",
+            "verdict": "拒否",
+            "reason": "スパイクは9〜10時に終了、24h高値のすぐ下で売り優勢、RR 約0.3",
+            "re_review": "15分足が $0.05425 より上で確定したら再審査",
+            "note": "再取得時の最大プールはMeteora $510k（報告時はOrca $903k）"
+          },
+          {
+            "pair": "PsyopAnime/SOL",
+            "verdict": "提案（低確度・サイズ縮小）",
+            "side": "long",
+            "entry_usd": 0.00073,
+            "void_if_below_before_entry_usd": 0.00066,
+            "stop_usd": 0.00061,
+            "stop_pct": -16.4,
+            "tp1_usd": 0.00085,
+            "tp1_pct": 16,
+            "tp1_action": "半分利確、ストップを建値へ",
+            "tp2_usd": 0.00098,
+            "tp2_pct": 34,
+            "rr_to_tp2": 2.1,
+            "risk_target_jpy": 200,
+            "proposed_position_jpy": 1200,
+            "skeptic_concerns": [
+              "15分ATR 約13%",
+              "ストップは約1.25 ATRしかない",
+              "倍になったミームの押し目買い"
+            ]
+          }
+        ],
+        "freshness": "鮮度OK",
+        "scan1_test_rejected": 3
+      },
+      "RiskExecutor": {
+        "status": "仮想チケット作成済み（未執行）",
+        "rules_confirmed": true,
+        "tickets": 1,
+        "note": "Phase 0中は執行しない",
+        "approval_pending": 0,
+        "flow_note": "Scout → Analyst → Risk まで完了。ExitLoggerは未着手"
+      },
+      "ExitLogger": {
+        "status": "記録中（P0-TEST-001 失効を trades.jsonl に記録）",
+        "log": "/workspace/paper-desk/exit-logger/events.jsonl",
+        "events_logged": 5,
+        "trades_logged": 1
+      }
+    }
+  },
+  "phase3_metrics": [
+    {
+      "name": "勝率",
+      "value": null
+    },
+    {
+      "name": "平均利益 / 平均損失",
+      "value": null
+    },
+    {
+      "name": "1日確定損益",
+      "value": null
+    },
+    {
+      "name": "最大ドローダウン",
+      "value": null
+    },
+    {
+      "name": "連続損失回数",
+      "value": null
+    },
+    {
+      "name": "承認ルール遵守率",
+      "value": null
+    },
+    {
+      "name": "損失原因の質的分析",
+      "value": null
+    }
+  ],
+  "activity_log": [
+    {
+      "ts": "2026-12-08T14:32:26+09:00",
+      "trade_id": null,
+      "from": "ExitLogger",
+      "event": "correction",
+      "detail": "台帳を作成。Solana専用・ペーパーモードで運用開始（Phase 0 連携テスト）",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T14:32:46+09:00",
+      "trade_id": null,
+      "from": "Head",
+      "event": "correction",
+      "detail": "Phase0確定ルール受領: Solanaのみ／リスク300円以下は自動実行・300円超は人間承認／1日損失1000円で強制停止／ペーパーのみ。テスト中は発注なし、判断は記録対象",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T15:43:29+09:00",
+      "trade_id": "P0-TEST-001",
+      "from": "ScoutFilter",
+      "event": "kill",
+      "detail": "エントリー前の失効（無効化価格$0.00066割れ）。15:38 JSTの現在値$0.0006408（DexScreener）。損益0円",
+      "price": 0.0006408,
+      "unrealized_pnl_jpy": 0
+    },
+    {
+      "ts": "2026-12-08T15:43:29+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "veto",
+      "detail": "再スキャン2回目 15:36〜15:41 JST: 新規ペア33件と急増66プールで通過0件。前回の3候補NIO・STONK・PsyopAnimeは急増が終わって降格",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T15:43:29+09:00",
+      "trade_id": null,
+      "from": "Head",
+      "event": "correction",
+      "detail": "データ品質: STONKは前回すべてのプールを列挙せずに判定。NIOの『LPロック100%』は最大プール単体の値で、トークン全体では約67%。次回からScoutFilterは全プールを列挙し、LPロックを全体と最大プールで併記",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T16:02:05+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "proposal",
+      "detail": "第1サイクル 15:58〜16:01 JST: 122件をスキャンし、通過1件（MIM/SOL、要注意付き）",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T16:02:05+09:00",
+      "trade_id": null,
+      "from": "AnalystSkeptic",
+      "event": "veto",
+      "detail": "MIM/SOLは拒否。理由: (1)作成者リスクが未解消（RugCheckのdangerフラグが消えたことは根拠にならない） (2)押し安値とATRがなく無効化価格を置けない (3)板の薄さと過熱。再審査の条件: 作成者の過去トークンを確認できること、押し安値ができてATRを算出できること",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T16:02:05+09:00",
+      "trade_id": null,
+      "from": "RiskExecutor",
+      "event": "kill",
+      "detail": "第1サイクル: 提案がないので、チケットなし",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T16:54:43+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "correction",
+      "detail": "第1サイクルの件数を訂正: 68トークン＝通過1＋降格3＋拒否57＋その他7。前の記録の「122件」はトークン数とプール数の合算だった（元の行は残す）",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T16:54:43+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "proposal",
+      "detail": "第2サイクル 16:46〜16:48 JST: 81トークンをスキャン。通過2（Flokimas、FARTBOY）、降格3（NIO、STONK、PsyopAnime）、拒否66、その他10",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T16:54:43+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "veto",
+      "detail": "MIMは拒否継続: 作成者の過去トークン4件がすべてdanger、流動性$41k",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T16:54:43+09:00",
+      "trade_id": null,
+      "from": "AnalystSkeptic",
+      "event": "veto",
+      "detail": "Flokimasは拒否（16:53:58に再取得）: 高値への飛び乗りで混雑、売りが買いの3.4倍なのに上昇、流動性$57kで基準ぎりぎり",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T16:54:43+09:00",
+      "trade_id": null,
+      "from": "AnalystSkeptic",
+      "event": "veto",
+      "detail": "FARTBOYは拒否（16:53:58に再取得）: 1h出来高$4.4kで実体がない、24h安値の直上、15分足に欠損。再審査の条件: 1h出来高$10k超、15分足が$0.0103以上で確定、欠損なし",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T16:54:43+09:00",
+      "trade_id": null,
+      "from": "RiskExecutor",
+      "event": "kill",
+      "detail": "第2サイクル: 提案がないので、チケットなし",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T17:16:54+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "proposal",
+      "detail": "第3サイクル 17:11〜17:14 JST: 74トークンをスキャン。通過2（Flokimas、FARTBOY）、降格3、拒否64、その他5",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T17:16:54+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "veto",
+      "detail": "PsyopAnime: 押し安値$0.0006231を割り込み、現在値$0.0006229",
+      "price": 0.0006229,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T17:16:54+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "veto",
+      "detail": "STONK: RugCheckがエラーを返し、LPロックを確認できない",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T17:16:54+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "veto",
+      "detail": "MIMは拒否のまま",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T17:16:54+09:00",
+      "trade_id": null,
+      "from": "AnalystSkeptic",
+      "event": "veto",
+      "detail": "Flokimasは拒否（17:16:16に再取得）: 現在値$0.0006959で5分で-7.35%、高値更新に失敗。買い回数が売りの4.6倍あるのに下落していて分配（売り抜け）の疑い。流動性は$54.5kに減少。ストップをどこに置いてもRRが成り立たない。再審査の条件: 流動性$75k以上、売買回数の比率が3:1以内、$0.0006566への押しで15分足2本以上がその上で確定",
+      "price": 0.0006959,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T17:16:54+09:00",
+      "trade_id": null,
+      "from": "AnalystSkeptic",
+      "event": "veto",
+      "detail": "FARTBOYは拒否: 再審査の条件を3つとも満たしていない。極小の買いが並んでいて、ボットによる件数の水増しの疑い。監視リストから外すよう推奨",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T17:16:54+09:00",
+      "trade_id": null,
+      "from": "RiskExecutor",
+      "event": "kill",
+      "detail": "第3サイクル: チケットなし",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T17:45:04+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "proposal",
+      "detail": "第4サイクル 17:39〜17:41 JST: 62トークンをスキャン。通過1（DCTY/TTWO）、降格5、拒否52、その他4。新たに降格したのはFlokimasとFARTBOY",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T17:45:04+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "veto",
+      "detail": "押し安値割れ: NIO（$0.001235）、PsyopAnime（$0.0006168）",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T17:45:04+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "veto",
+      "detail": "STONK: RugCheckを再取得。全体のLPロックは0%、フラグなし",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T17:45:04+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "veto",
+      "detail": "MIM: dangerフラグが再び表示（フラグが出たり消えたりしている）。現在値$0.0002152、流動性$30.9k",
+      "price": 0.0002152,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T17:45:04+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "veto",
+      "detail": "参考枠（流動性$200k以上・作成7日以上）のAVAとBOMEは、どちらもホルダー集中で拒否",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T17:45:04+09:00",
+      "trade_id": null,
+      "from": "AnalystSkeptic",
+      "event": "veto",
+      "detail": "DCTY/TTWOは拒否（17:44:14に再取得）。理由: (1)RR約0.5。ストップ$0.00063（-10.5%）に対し、24時間高値までは+5.2%しかない (2)売り優勢（売り回数が買いの2.1倍） (3)ペア相手のTTWOはTake-Two株のトークン化商品で、mint・freeze権限とPermanent Controlがあり、DCTYのUSD価格が米国株価に連動する。再審査の条件: DCTY/SOLかDCTY/USDCのプールの流動性が$100kを超え、そのプールで24時間高値を15分足の確定で上抜けたあとの押し",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T17:45:04+09:00",
+      "trade_id": null,
+      "from": "RiskExecutor",
+      "event": "kill",
+      "detail": "第4サイクル: チケットなし。4サイクル連続で提案0件",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:20:27+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "proposal",
+      "detail": "第5サイクル 18:14〜18:17 JST: 83トークンをスキャン。通過1（DCTY、2回連続）、降格5、拒否71、その他6",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:20:27+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "veto",
+      "detail": "相手側トークンの権限: TTWOはmint・freeze・Permanent Controlがすべて残っている。SPYxも同じ",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:20:27+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "veto",
+      "detail": "PsyopAnime: 押し安値$0.0006125をいったん割ったあと上に戻した。現在値$0.0006230",
+      "price": 0.000623,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:20:27+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "veto",
+      "detail": "MIM: 現在値$0.00008206（-62%）、流動性$18.8k、フラグは出たまま",
+      "price": 8.206e-05,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:20:27+09:00",
+      "trade_id": null,
+      "from": "AnalystSkeptic",
+      "event": "veto",
+      "detail": "DCTYは拒否（18:19:51に再取得）。再審査の条件は2つとも未達。DCTY/SOLプールの流動性は$31.0k、価格は24時間高値の約5%下、RRは約0.55。出来高はScout時点の半分まで減少",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:20:27+09:00",
+      "trade_id": null,
+      "from": "RiskExecutor",
+      "event": "kill",
+      "detail": "第5サイクル: チケットなし。5サイクル連続で提案0件",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:20:27+09:00",
+      "trade_id": null,
+      "from": "Head",
+      "event": "correction",
+      "detail": "運用変更（判定基準は変更なし）: 次のサイクルから、拒否した銘柄は再審査の条件を満たすまでAnalystSkepticに回さない。ScoutFilterが条件を保持し、満たした銘柄だけを再送する",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:52:36+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "proposal",
+      "detail": "第6サイクル 18:39〜18:44 JST: 80トークンをスキャン。通過1（baton/PUMP、初出）、降格3、拒否70、その他6",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:52:36+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "veto",
+      "detail": "拒否70のうち4件は再審査待ち（DCTY、Flokimas、FARTBOY、MIM）で、4件とも条件未達のためAnalystSkepticには回さない",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:52:36+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "veto",
+      "detail": "MIM: 「作成者ラグ歴」フラグが18:40に再び消えた（作成者は同じで、過去トークン4件のフラグは残っている）。拒否を継続",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:52:36+09:00",
+      "trade_id": null,
+      "from": "ScoutFilter",
+      "event": "veto",
+      "detail": "PsyopAnime: 押し安値$0.0006125を再び割り込み、現在値$0.0005872",
+      "price": 0.0005872,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:52:36+09:00",
+      "trade_id": null,
+      "from": "AnalystSkeptic",
+      "event": "veto",
+      "detail": "batonは拒否（18:51:54に再取得、現在値$0.003396）。理由: (1)最大プールの取引が1時間で8件・$2.9kと少なく、急増に実体がない (2)24時間で-10%と下落中で、押し安値$0.003324までの距離は2.2% (3)価格がPUMP建て (4)プールのデータが不完全。再審査の条件: $0.003324を守って反発し、15分足が$0.003525を上抜けて確定すること、かつ最大プールの1時間出来高が$10k超。$0.003324を割り込んだら、新しい押し安値ができるまで対象外",
+      "price": 0.003396,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:52:36+09:00",
+      "trade_id": null,
+      "from": "RiskExecutor",
+      "event": "kill",
+      "detail": "第6サイクル: チケットなし。6サイクル連続で提案0件",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:55:00+09:00",
+      "trade_id": null,
+      "from": "Head",
+      "event": "correction",
+      "detail": "Analystの基準を緩和（Headの報告では、ユーザーの指示によるもの）。出来高は最大プールの1hで$2.5k以上、または24h平均の2倍以上。下落中でも構造が健全でRR1.5以上なら提案可。データ欠損は「未取得」と明記し、サイズを縮小して判断。安全チェックは変更なし",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:55:46+09:00",
+      "trade_id": null,
+      "from": "AnalystSkeptic",
+      "event": "proposal",
+      "detail": "batonを新基準で再審査し、条件付きで提案。価格$0.003510、1h出来高$3.0k、RR約1.76。欠損があるためサイズは半分を推奨。旧基準なら「実需なし」で拒否していた案",
+      "price": 0.00351,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:57:28+09:00",
+      "trade_id": "P0-BATON-A",
+      "from": "RiskExecutor",
+      "event": "entry",
+      "detail": "仮想チケットP0-BATON-Aを記録（発注・ペーパー約定なし、チケットの記録のみ）。$0.003510でエントリー、ストップ$0.003300、1,726トークン、約971円。リスク約100円で自動OK（300円以下）。Bとはどちらか一方だけ",
+      "price": 0.00351,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:57:28+09:00",
+      "trade_id": "P0-BATON-B",
+      "from": "RiskExecutor",
+      "event": "entry",
+      "detail": "仮想チケットP0-BATON-Bを記録（発注・ペーパー約定なし、チケットの記録のみ）。$0.00340の指値、ストップ$0.00330、2,890トークン、約1,576円。リスク約100円で自動OK（300円以下）。Aとはどちらか一方だけ",
+      "price": 0.0034,
+      "unrealized_pnl_jpy": null
+    },
+    {
+      "ts": "2026-12-08T18:57:28+09:00",
+      "trade_id": null,
+      "from": "ExitLogger",
+      "event": "correction",
+      "detail": "検算メモ: 名目額から逆算した為替（約160円/$）だと、ストップまでの損失はAが約58円、Bが約46円で、報告の「約100円」より小さい（手数料・スリッページ込みなら差は縮む）。どちらでも300円以下の自動OKに変わりはない。trades.jsonlへの追加は約定してから",
+      "price": null,
+      "unrealized_pnl_jpy": null
+    }
+  ],
+  "video_section": {
+    "title": "Botの動き（映像）— 準備中",
+    "state": "placeholder"
+  },
+  "trades": [
+    {
+      "trade_id": "P0-TEST-001",
+      "ts": "2026-12-08T15:43:29+09:00",
+      "status": "killed",
+      "chain": "solana",
+      "token": "PsyopAnime",
+      "mint": null,
+      "pair": "PsyopAnime/SOL",
+      "side": "long",
+      "proposal_id": "P0-TEST-001",
+      "entry_reason": "Phase0通しテスト用の仮想チケット（執行なし）",
+      "invalidation_price": 0.00066,
+      "entry_price": null,
+      "size": 0,
+      "risk_jpy": 0,
+      "stop_loss": null,
+      "take_profit": null,
+      "trail_pct": null,
+      "trail_high": null,
+      "exit_price": null,
+      "exit_reason": "invalidation",
+      "exit_detail": "エントリー前に失効。条件『発注前に$0.00066割れで無効』、15:38 JSTの現在値$0.0006408（ScoutFilter、DexScreener）",
+      "realized_pnl_jpy": 0,
+      "rule_followed": true,
+      "lesson": "発注前の無効化価格チェックが機能した"
+    }
+  ],
+  "positions": [],
+  "schema_notes": "更新手順: scans に scan3… を追加、reviews/trades/positions/activity_log に追記、phase3_metrics の value を埋める。Page はこのJSONと同じ値を埋め込みで表示するので、更新時はPageも合わせて編集する。",
+  "virtual_tickets": [
+    {
+      "ticket_id": "P0-TEST-001",
+      "status": "EXPIRED_BEFORE_ENTRY",
+      "chain": "solana",
+      "venue": "PumpSwap",
+      "pair": "PsyopAnime/SOL",
+      "mint": "2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump",
+      "side": "long",
+      "entry_usd": 0.00073,
+      "invalid_if_below_before_fill_usd": 0.00066,
+      "stop_usd": 0.00061,
+      "tp1_usd": 0.00085,
+      "tp1_action": "half off, stop to breakeven",
+      "tp2_usd": 0.00098,
+      "usdjpy": 160.357132,
+      "usdjpy_source": "open.er-api.com, updated 2026-12-08 09:02 JST",
+      "assumptions": {
+        "fee_per_side": 0.0025,
+        "slippage_entry": 0.01,
+        "slippage_stop_exit": 0.03
+      },
+      "unit_risk_usd": 0.00014895,
+      "unit_risk_jpy": 0.023885194811399998,
+      "qty_from_1200jpy": 10251,
+      "risk_at_1200jpy": 244.8471320116614,
+      "qty_capped_200jpy": 8373,
+      "sized_qty": 8373,
+      "notional_jpy": 980.14929435228,
+      "risk_jpy": 199.99073615585218,
+      "daily_used_jpy": 0,
+      "daily_remaining_jpy": 1000,
+      "remaining_after_jpy": 800.0092638441479,
+      "decision": "AUTO_OK (<=300)",
+      "decision_ja": "自動OK（リスク約200.0円 ≤300円）",
+      "executed": false,
+      "status_ja": "失効（エントリー前に無効化条件 $0.00066 割れ、15:38 $0.0006408）",
+      "realized_pnl_jpy": 0
+    },
+    {
+      "ticket_id": "P0-BATON-A",
+      "label": "成行・現在値エントリー",
+      "status": "VIRTUAL_TICKET_ONLY_NOT_EXECUTED",
+      "status_ja": "仮想チケット記録済み・未執行",
+      "venue": "pumpswap Cb7ZRgPL…",
+      "token": "baton",
+      "mint": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+      "side": "long",
+      "order_ja": "ロング（現在値）",
+      "entry_usd": 0.00351,
+      "stop_usd": 0.0033,
+      "tp1_usd": 0.0037,
+      "tp1_action": "half off, stop to breakeven",
+      "tp1_action_ja": "半分利確、ストップを建値へ",
+      "tp2_usd": 0.00388,
+      "skip_if_refetch_above_usd": 0.0036,
+      "condition_ja": "発注前の再取得が$0.00360を超えたら見送り",
+      "sized_qty": 1726,
+      "notional_jpy": 971.49,
+      "risk_jpy": 99.95,
+      "rr": "約1.76（TP2まで）",
+      "usdjpy": 160.357132,
+      "assumptions": {
+        "fee_per_side": 0.0025,
+        "slippage_entry": 0.01,
+        "slippage_stop_exit": 0.03
+      },
+      "daily_remaining_before": 1000,
+      "daily_remaining_after": 900.05,
+      "decision": "AUTO_OK (<=300)",
+      "decision_ja": "自動OK（リスク約100円 ≤300円）",
+      "executed": false,
+      "recorded_at": "2026-12-08T18:57:28+09:00",
+      "relation_ja": "AとBはどちらか一方だけ（同時には持たない）"
+    },
+    {
+      "ticket_id": "P0-BATON-B",
+      "label": "指値エントリー",
+      "status": "VIRTUAL_TICKET_ONLY_NOT_EXECUTED",
+      "status_ja": "仮想チケット記録済み・未執行",
+      "venue": "pumpswap Cb7ZRgPL…",
+      "token": "baton",
+      "mint": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+      "side": "long",
+      "order_ja": "指値ロング",
+      "entry_usd": 0.0034,
+      "stop_usd": 0.0033,
+      "tp1_usd": 0.0037,
+      "tp1_action": "half off, stop to breakeven",
+      "tp1_action_ja": "半分利確、ストップを建値へ",
+      "tp2_usd": 0.00388,
+      "cancel_if_15m_close_below_usd": 0.0033,
+      "condition_ja": "15分足が$0.00330を下回って確定したら取消",
+      "sized_qty": 2890,
+      "notional_jpy": 1575.67,
+      "risk_jpy": 99.99,
+      "rr": "約4.8（TP2まで）",
+      "usdjpy": 160.357132,
+      "assumptions": {
+        "fee_per_side": 0.0025,
+        "slippage_entry": 0.0,
+        "slippage_stop_exit": 0.03
+      },
+      "daily_remaining_before": 1000,
+      "daily_remaining_after": 900.01,
+      "decision": "AUTO_OK (<=300)",
+      "decision_ja": "自動OK（リスク約100円 ≤300円）",
+      "executed": false,
+      "recorded_at": "2026-12-08T18:57:28+09:00",
+      "relation_ja": "AとBはどちらか一方だけ（同時には持たない）"
+    }
+  ],
+  "pnl_curve": [
+    {
+      "label": "14:23 JST 開始",
+      "equity_jpy": 10000
+    },
+    {
+      "label": "現在",
+      "equity_jpy": 10000
+    }
+  ],
+  "pnl_curve_note": "取引なし（テスト中）",
+  "data_source": {
+    "kind": "paper_ledger",
+    "ledger": "/workspace/paper-trading/ledger.json",
+    "events": "/workspace/paper-desk/exit-logger/events.jsonl",
+    "tickets_glob": "/workspace/paper-trading/ticket_*.json",
+    "live_source": null,
+    "note": "mode は paper | live。live への切替はユーザーの明示承認後のみ。UI はこのファイルだけを読む。"
+  },
+  "mode_badges": {
+    "paper": "PAPER MODE・実資金なし",
+    "live": "LIVE MODE・実資金"
+  },
+  "market": {
+    "source": "GeckoTerminal public API（プール統計・15分足OHLCV）＋RugCheck＋GoPlus",
+    "fetched_at_jst": "2026-12-08T14:59:59+09:00",
+    "candidates": {
+      "NIO": {
+        "pool": "B4Wmjc6PvjCtU3qSVS3eTT9Mr4M5V5jBkRQctWANTc71",
+        "mint": "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump",
+        "dex": "NIO / SOL",
+        "fetched_at_jst": "2026-12-08T14:59:47+09:00",
+        "price_usd": 0.0014079739923033706,
+        "liquidity_usd": 139629.6459,
+        "fdv_usd": 1391584.254,
+        "volume_usd": {
+          "m5": 531.9232113617,
+          "m15": 4639.5135822997,
+          "m30": 6568.0799504192,
+          "h1": 31633.8329306064,
+          "h6": 126591.526188066,
+          "h24": 314730.033166734
+        },
+        "price_change_pct": {
+          "m5": -1.487,
+          "m15": -0.421,
+          "m30": 1.606,
+          "h1": -7.264,
+          "h6": 32.985,
+          "h24": 48.303
+        },
+        "transactions": {
+          "m5": {
+            "buys": 6,
+            "sells": 15,
+            "buyers": 6,
+            "sellers": 12
+          },
+          "m15": {
+            "buys": 22,
+            "sells": 51,
+            "buyers": 19,
+            "sellers": 32
+          },
+          "m30": {
+            "buys": 36,
+            "sells": 89,
+            "buyers": 29,
+            "sellers": 46
+          },
+          "h1": {
+            "buys": 208,
+            "sells": 229,
+            "buyers": 117,
+            "sellers": 121
+          },
+          "h6": {
+            "buys": 839,
+            "sells": 832,
+            "buyers": 353,
+            "sellers": 418
+          },
+          "h24": {
+            "buys": 2390,
+            "sells": 2179,
+            "buyers": 807,
+            "sellers": 893
+          }
+        },
+        "pool_created_at": "2026-10-21T15:58:26Z",
+        "rugcheck": {
+          "score_normalised": 1,
+          "risks": [],
+          "mint_authority": null,
+          "freeze_authority": null,
+          "rugged": false,
+          "transfer_fee_pct": 0,
+          "total_holders": 39525,
+          "lp_locked_pct": 67.13,
+          "top10_pct_raw": 26.32,
+          "top10_pct_ex_pool": 22.79,
+          "top1_pct_ex_pool": 3.23,
+          "insider_wallets_in_top20": 0,
+          "launchpad": {
+            "name": "Pump.Fun",
+            "logo": "https://api.rugcheck.xyz/public/logos/pump_fun.png",
+            "url": "https://x.com/pumpfun",
+            "platform": "pump_fun"
+          },
+          "creator_balance": 1094676997322
+        },
+        "goplus": {
+          "freezable": "0",
+          "mintable": "0",
+          "closable": "0",
+          "holder_count": "22083",
+          "non_transferable": "0",
+          "transfer_fee": {}
+        },
+        "candles_last_ts_jst": "2026-12-08T14:45+09:00",
+        "derived": {
+          "hi_usd": 0.0015850701589746631,
+          "lo_usd": 0.0008286258005168237,
+          "range_pct": 91.3,
+          "atr15m_pct": 6.1,
+          "candles": 96,
+          "vol_sum_usd": 317044
+        },
+        "candles_15m": {
+          "unit": 1e-07,
+          "t0": 1796622300,
+          "n": 97,
+          "rows": [
+            [
+              0,
+              9857,
+              9920,
+              9436,
+              9436,
+              2398
+            ],
+            [
+              1,
+              9436,
+              9509,
+              9254,
+              9482,
+              1401
+            ],
+            [
+              2,
+              9482,
+              9505,
+              9080,
+              9080,
+              1693
+            ],
+            [
+              3,
+              9080,
+              9288,
+              9080,
+              9190,
+              304
+            ],
+            [
+              4,
+              9190,
+              9339,
+              9173,
+              9253,
+              671
+            ],
+            [
+              5,
+              9253,
+              9774,
+              9171,
+              9652,
+              2360
+            ],
+            [
+              6,
+              9652,
+              9744,
+              9599,
+              9654,
+              721
+            ],
+            [
+              7,
+              9654,
+              9818,
+              9626,
+              9732,
+              528
+            ],
+            [
+              8,
+              9732,
+              10047,
+              9732,
+              10015,
+              1870
+            ],
+            [
+              9,
+              10015,
+              10138,
+              9871,
+              9984,
+              1719
+            ],
+            [
+              10,
+              9984,
+              10090,
+              9725,
+              9737,
+              1193
+            ],
+            [
+              11,
+              9737,
+              9970,
+              9737,
+              9959,
+              450
+            ],
+            [
+              12,
+              9959,
+              9959,
+              9773,
+              9932,
+              701
+            ],
+            [
+              13,
+              9932,
+              9932,
+              9205,
+              9678,
+              4619
+            ],
+            [
+              14,
+              9678,
+              9678,
+              9363,
+              9645,
+              1917
+            ],
+            [
+              15,
+              9645,
+              9751,
+              9636,
+              9643,
+              135
+            ],
+            [
+              16,
+              9643,
+              9688,
+              9565,
+              9688,
+              157
+            ],
+            [
+              17,
+              9688,
+              9689,
+              9572,
+              9572,
+              354
+            ],
+            [
+              18,
+              9572,
+              9741,
+              9303,
+              9395,
+              1692
+            ],
+            [
+              19,
+              9395,
+              9414,
+              9095,
+              9095,
+              833
+            ],
+            [
+              20,
+              9095,
+              9253,
+              9072,
+              9118,
+              454
+            ],
+            [
+              21,
+              9118,
+              9245,
+              9106,
+              9144,
+              140
+            ],
+            [
+              22,
+              9144,
+              9476,
+              9144,
+              9389,
+              1083
+            ],
+            [
+              23,
+              9389,
+              9405,
+              9319,
+              9405,
+              136
+            ],
+            [
+              25,
+              9405,
+              9406,
+              9263,
+              9399,
+              232
+            ],
+            [
+              26,
+              9399,
+              9446,
+              9300,
+              9359,
+              685
+            ],
+            [
+              27,
+              9359,
+              9470,
+              9312,
+              9337,
+              97
+            ],
+            [
+              28,
+              9337,
+              9451,
+              9297,
+              9385,
+              363
+            ],
+            [
+              29,
+              9385,
+              9527,
+              9050,
+              9145,
+              1764
+            ],
+            [
+              30,
+              9145,
+              9195,
+              9062,
+              9114,
+              298
+            ],
+            [
+              31,
+              9114,
+              9357,
+              8921,
+              9015,
+              1887
+            ],
+            [
+              32,
+              9015,
+              9035,
+              8865,
+              8946,
+              832
+            ],
+            [
+              33,
+              8946,
+              9285,
+              8853,
+              9269,
+              1438
+            ],
+            [
+              34,
+              9269,
+              9404,
+              9229,
+              9344,
+              781
+            ],
+            [
+              35,
+              9344,
+              9842,
+              9133,
+              9668,
+              2298
+            ],
+            [
+              36,
+              9668,
+              9731,
+              9029,
+              9283,
+              8001
+            ],
+            [
+              37,
+              9283,
+              9440,
+              9144,
+              9208,
+              1021
+            ],
+            [
+              38,
+              9208,
+              9269,
+              9045,
+              9219,
+              642
+            ],
+            [
+              39,
+              9219,
+              9304,
+              9174,
+              9258,
+              220
+            ],
+            [
+              40,
+              9258,
+              9258,
+              8911,
+              9177,
+              1364
+            ],
+            [
+              41,
+              9177,
+              9215,
+              8821,
+              8894,
+              2667
+            ],
+            [
+              42,
+              8894,
+              8894,
+              8648,
+              8672,
+              522
+            ],
+            [
+              43,
+              8672,
+              8788,
+              8286,
+              8486,
+              3082
+            ],
+            [
+              44,
+              8486,
+              8670,
+              8486,
+              8568,
+              1203
+            ],
+            [
+              45,
+              8568,
+              8997,
+              8527,
+              8997,
+              2748
+            ],
+            [
+              46,
+              8997,
+              8997,
+              8733,
+              8980,
+              1297
+            ],
+            [
+              47,
+              8980,
+              9457,
+              8786,
+              8877,
+              7624
+            ],
+            [
+              48,
+              8877,
+              8983,
+              8687,
+              8718,
+              1401
+            ],
+            [
+              49,
+              8718,
+              9014,
+              8399,
+              8927,
+              5978
+            ],
+            [
+              50,
+              8927,
+              8966,
+              8615,
+              8844,
+              2433
+            ],
+            [
+              51,
+              8844,
+              9264,
+              8781,
+              9240,
+              1946
+            ],
+            [
+              52,
+              9240,
+              9525,
+              9126,
+              9300,
+              2718
+            ],
+            [
+              53,
+              9300,
+              9701,
+              9267,
+              9701,
+              2442
+            ],
+            [
+              54,
+              9701,
+              9728,
+              9617,
+              9699,
+              182
+            ],
+            [
+              55,
+              9699,
+              10586,
+              9502,
+              9676,
+              16409
+            ],
+            [
+              56,
+              9676,
+              10075,
+              9644,
+              9827,
+              4751
+            ],
+            [
+              57,
+              9827,
+              10972,
+              9640,
+              10735,
+              9244
+            ],
+            [
+              58,
+              10735,
+              12143,
+              10666,
+              11520,
+              18611
+            ],
+            [
+              59,
+              11520,
+              11697,
+              11172,
+              11308,
+              3383
+            ],
+            [
+              60,
+              11308,
+              11353,
+              10992,
+              11125,
+              1993
+            ],
+            [
+              61,
+              11125,
+              11151,
+              10580,
+              10922,
+              4053
+            ],
+            [
+              62,
+              10922,
+              12093,
+              10765,
+              11853,
+              11948
+            ],
+            [
+              63,
+              11853,
+              12637,
+              11378,
+              12215,
+              12676
+            ],
+            [
+              64,
+              12215,
+              12371,
+              11601,
+              11774,
+              5028
+            ],
+            [
+              65,
+              11774,
+              11882,
+              11466,
+              11736,
+              3579
+            ],
+            [
+              66,
+              11736,
+              11856,
+              11570,
+              11573,
+              642
+            ],
+            [
+              67,
+              11573,
+              11677,
+              11207,
+              11273,
+              1549
+            ],
+            [
+              68,
+              11273,
+              11273,
+              10851,
+              11046,
+              1875
+            ],
+            [
+              69,
+              11046,
+              11438,
+              10905,
+              11272,
+              1675
+            ],
+            [
+              70,
+              11272,
+              11403,
+              10719,
+              10807,
+              2141
+            ],
+            [
+              71,
+              10807,
+              10807,
+              10036,
+              10547,
+              4151
+            ],
+            [
+              72,
+              10547,
+              10583,
+              10354,
+              10476,
+              1131
+            ],
+            [
+              73,
+              10476,
+              10934,
+              10344,
+              10843,
+              2163
+            ],
+            [
+              74,
+              10843,
+              11129,
+              10811,
+              11129,
+              885
+            ],
+            [
+              75,
+              11129,
+              11428,
+              10723,
+              11308,
+              5310
+            ],
+            [
+              76,
+              11308,
+              11506,
+              11278,
+              11397,
+              947
+            ],
+            [
+              77,
+              11397,
+              11479,
+              11288,
+              11378,
+              871
+            ],
+            [
+              78,
+              11378,
+              11632,
+              11377,
+              11429,
+              2025
+            ],
+            [
+              79,
+              11429,
+              11785,
+              11267,
+              11497,
+              3422
+            ],
+            [
+              80,
+              11497,
+              11526,
+              11016,
+              11184,
+              1722
+            ],
+            [
+              81,
+              11184,
+              11271,
+              11070,
+              11242,
+              461
+            ],
+            [
+              82,
+              11242,
+              11435,
+              11080,
+              11435,
+              880
+            ],
+            [
+              83,
+              11435,
+              11465,
+              11271,
+              11297,
+              651
+            ],
+            [
+              84,
+              11297,
+              11506,
+              11226,
+              11348,
+              829
+            ],
+            [
+              85,
+              11348,
+              11913,
+              11180,
+              11879,
+              3389
+            ],
+            [
+              86,
+              11879,
+              13277,
+              11879,
+              12815,
+              11859
+            ],
+            [
+              87,
+              12815,
+              12940,
+              12613,
+              12660,
+              1537
+            ],
+            [
+              88,
+              12660,
+              12979,
+              12417,
+              12715,
+              4254
+            ],
+            [
+              89,
+              12715,
+              13512,
+              12525,
+              13355,
+              5048
+            ],
+            [
+              90,
+              13355,
+              13668,
+              13036,
+              13231,
+              3764
+            ],
+            [
+              91,
+              13231,
+              14817,
+              13198,
+              13546,
+              10769
+            ],
+            [
+              92,
+              13546,
+              15851,
+              13285,
+              15165,
+              34172
+            ],
+            [
+              93,
+              15165,
+              15517,
+              14195,
+              14542,
+              15064
+            ],
+            [
+              94,
+              14542,
+              14709,
+              13439,
+              13703,
+              10002
+            ],
+            [
+              95,
+              13703,
+              14012,
+              13575,
+              13823,
+              1929
+            ],
+            [
+              96,
+              13823,
+              14544,
+              13817,
+              13959,
+              4555
+            ]
+          ]
+        },
+        "candles_note": "rows=[slot,open,high,low,close,volume_usd]; price=int*unit; time=t0+slot*900 (unix s); 取引のないスロットは欠番（補間しない）"
+      },
+      "STONK": {
+        "pool": "AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
+        "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+        "dex": "STONK / SOL",
+        "fetched_at_jst": "2026-12-08T14:59:53+09:00",
+        "price_usd": 0.05328084789303224,
+        "liquidity_usd": 905876.5088,
+        "fdv_usd": 41003290.3808703,
+        "volume_usd": {
+          "m5": 103.4398237501,
+          "m15": 1830.0330515286,
+          "m30": 11534.2655771589,
+          "h1": 76835.6668201076,
+          "h6": 1297261.71683296,
+          "h24": 1827007.47435688
+        },
+        "price_change_pct": {
+          "m5": 0.0,
+          "m15": 1.385,
+          "m30": 1.197,
+          "h1": 2.528,
+          "h6": 14.129,
+          "h24": 11.849
+        },
+        "transactions": {
+          "m5": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0
+          },
+          "m15": {
+            "buys": 3,
+            "sells": 15,
+            "buyers": 3,
+            "sellers": 13
+          },
+          "m30": {
+            "buys": 15,
+            "sells": 58,
+            "buyers": 14,
+            "sellers": 40
+          },
+          "h1": {
+            "buys": 124,
+            "sells": 257,
+            "buyers": 83,
+            "sellers": 144
+          },
+          "h6": {
+            "buys": 11403,
+            "sells": 10472,
+            "buyers": 2977,
+            "sellers": 2551
+          },
+          "h24": {
+            "buys": 12200,
+            "sells": 10988,
+            "buyers": 3220,
+            "sellers": 2752
+          }
+        },
+        "pool_created_at": "2026-08-05T03:58:13Z",
+        "rugcheck": {
+          "score_normalised": 1,
+          "risks": [],
+          "mint_authority": null,
+          "freeze_authority": null,
+          "rugged": false,
+          "transfer_fee_pct": 0,
+          "total_holders": 357900,
+          "lp_locked_pct": 0.0,
+          "top10_pct_raw": 20.99,
+          "top10_pct_ex_pool": 20.98,
+          "top1_pct_ex_pool": 5.87,
+          "insider_wallets_in_top20": 0,
+          "launchpad": {
+            "name": "StonkFun",
+            "logo": "https://api.rugcheck.xyz/public/logos/stonkfun.png",
+            "url": "https://www.stonkfun.xyz/",
+            "platform": "stonk_fun"
+          },
+          "creator_balance": 26285188801918
+        },
+        "goplus": {
+          "freezable": "0",
+          "mintable": "0",
+          "closable": "0",
+          "holder_count": "115694",
+          "non_transferable": "0",
+          "transfer_fee": {}
+        },
+        "candles_last_ts_jst": "2026-12-08T14:45+09:00",
+        "derived": {
+          "hi_usd": 0.0542448079071556,
+          "lo_usd": 0.04465132314461908,
+          "range_pct": 21.5,
+          "atr15m_pct": 2.1,
+          "candles": 96,
+          "vol_sum_usd": 1837539
+        },
+        "candles_15m": {
+          "unit": 1e-06,
+          "t0": 1796620500,
+          "n": 99,
+          "rows": [
+            [
+              0,
+              48692,
+              49041,
+              48692,
+              49041,
+              4783
+            ],
+            [
+              1,
+              49041,
+              49041,
+              47840,
+              47929,
+              4308
+            ],
+            [
+              2,
+              47929,
+              47929,
+              47901,
+              47901,
+              165
+            ],
+            [
+              3,
+              47901,
+              48474,
+              47901,
+              48474,
+              2923
+            ],
+            [
+              4,
+              48474,
+              48474,
+              48322,
+              48323,
+              132
+            ],
+            [
+              5,
+              48323,
+              48323,
+              48185,
+              48220,
+              1161
+            ],
+            [
+              7,
+              48220,
+              48309,
+              48220,
+              48309,
+              808
+            ],
+            [
+              8,
+              48309,
+              48309,
+              48135,
+              48135,
+              866
+            ],
+            [
+              9,
+              48135,
+              48180,
+              48087,
+              48087,
+              833
+            ],
+            [
+              10,
+              48087,
+              48087,
+              47023,
+              47023,
+              6553
+            ],
+            [
+              11,
+              47023,
+              47812,
+              47023,
+              47812,
+              1212
+            ],
+            [
+              12,
+              47812,
+              48664,
+              47812,
+              48664,
+              5773
+            ],
+            [
+              13,
+              48664,
+              50035,
+              48534,
+              49519,
+              10033
+            ],
+            [
+              14,
+              49519,
+              50261,
+              49519,
+              50261,
+              2075
+            ],
+            [
+              15,
+              50261,
+              50602,
+              50133,
+              50602,
+              5935
+            ],
+            [
+              16,
+              50602,
+              50602,
+              49811,
+              49811,
+              3978
+            ],
+            [
+              17,
+              49811,
+              49811,
+              48425,
+              49589,
+              29471
+            ],
+            [
+              19,
+              49589,
+              49589,
+              48791,
+              48792,
+              228
+            ],
+            [
+              20,
+              48792,
+              49148,
+              48403,
+              49034,
+              8267
+            ],
+            [
+              21,
+              49034,
+              49034,
+              47860,
+              48251,
+              10539
+            ],
+            [
+              22,
+              48251,
+              48251,
+              47349,
+              47988,
+              11213
+            ],
+            [
+              23,
+              47988,
+              47988,
+              47232,
+              47232,
+              3740
+            ],
+            [
+              24,
+              47232,
+              47232,
+              47191,
+              47191,
+              1025
+            ],
+            [
+              25,
+              47191,
+              47857,
+              47191,
+              47857,
+              662
+            ],
+            [
+              26,
+              47857,
+              48075,
+              47044,
+              47908,
+              6464
+            ],
+            [
+              27,
+              47908,
+              47908,
+              47073,
+              47073,
+              122
+            ],
+            [
+              28,
+              47073,
+              47957,
+              47073,
+              47181,
+              4100
+            ],
+            [
+              29,
+              47181,
+              47459,
+              46985,
+              47339,
+              9909
+            ],
+            [
+              30,
+              47339,
+              47339,
+              45615,
+              46152,
+              26829
+            ],
+            [
+              31,
+              46152,
+              46435,
+              45526,
+              45568,
+              10244
+            ],
+            [
+              32,
+              45568,
+              45568,
+              45293,
+              45293,
+              1114
+            ],
+            [
+              33,
+              45293,
+              46264,
+              45293,
+              46264,
+              14519
+            ],
+            [
+              35,
+              46264,
+              46264,
+              45238,
+              45238,
+              10067
+            ],
+            [
+              36,
+              45238,
+              45845,
+              45116,
+              45116,
+              2946
+            ],
+            [
+              37,
+              45116,
+              45472,
+              44651,
+              45472,
+              9395
+            ],
+            [
+              38,
+              45472,
+              46269,
+              45472,
+              45985,
+              14015
+            ],
+            [
+              39,
+              45985,
+              47467,
+              45985,
+              47467,
+              4925
+            ],
+            [
+              40,
+              47467,
+              48992,
+              46646,
+              48226,
+              70348
+            ],
+            [
+              41,
+              48226,
+              49415,
+              48218,
+              48979,
+              785
+            ],
+            [
+              42,
+              48979,
+              49285,
+              48445,
+              48445,
+              7756
+            ],
+            [
+              43,
+              48445,
+              49001,
+              48445,
+              48884,
+              6774
+            ],
+            [
+              44,
+              48884,
+              49111,
+              48260,
+              48791,
+              11088
+            ],
+            [
+              45,
+              48791,
+              48919,
+              47634,
+              47634,
+              10798
+            ],
+            [
+              46,
+              47634,
+              48295,
+              47634,
+              48277,
+              1732
+            ],
+            [
+              47,
+              48277,
+              48277,
+              47782,
+              47857,
+              2748
+            ],
+            [
+              48,
+              47857,
+              48328,
+              47209,
+              47209,
+              8840
+            ],
+            [
+              49,
+              47209,
+              47937,
+              47209,
+              47842,
+              2767
+            ],
+            [
+              50,
+              47842,
+              47842,
+              46825,
+              46825,
+              14560
+            ],
+            [
+              51,
+              46825,
+              47450,
+              46825,
+              47157,
+              10276
+            ],
+            [
+              52,
+              47157,
+              48503,
+              47135,
+              47952,
+              13325
+            ],
+            [
+              53,
+              47952,
+              49538,
+              47927,
+              49538,
+              32705
+            ],
+            [
+              54,
+              49538,
+              49538,
+              47453,
+              47453,
+              31673
+            ],
+            [
+              55,
+              47453,
+              47453,
+              47339,
+              47340,
+              0
+            ],
+            [
+              56,
+              47340,
+              47789,
+              47135,
+              47789,
+              7874
+            ],
+            [
+              57,
+              47789,
+              47980,
+              47208,
+              47306,
+              1952
+            ],
+            [
+              58,
+              47306,
+              47970,
+              47272,
+              47272,
+              1162
+            ],
+            [
+              59,
+              47272,
+              47642,
+              46767,
+              46933,
+              19769
+            ],
+            [
+              60,
+              46933,
+              47604,
+              46842,
+              47485,
+              1214
+            ],
+            [
+              61,
+              47485,
+              47485,
+              46689,
+              47485,
+              4485
+            ],
+            [
+              62,
+              47485,
+              47700,
+              47451,
+              47622,
+              2071
+            ],
+            [
+              63,
+              47622,
+              47622,
+              47611,
+              47618,
+              881
+            ],
+            [
+              64,
+              47618,
+              47796,
+              47106,
+              47758,
+              5161
+            ],
+            [
+              65,
+              47758,
+              47889,
+              47035,
+              47622,
+              10762
+            ],
+            [
+              66,
+              47622,
+              47633,
+              46986,
+              47015,
+              849
+            ],
+            [
+              67,
+              47015,
+              47999,
+              47015,
+              47999,
+              8367
+            ],
+            [
+              68,
+              47999,
+              47999,
+              47735,
+              47754,
+              2630
+            ],
+            [
+              69,
+              47754,
+              47918,
+              47289,
+              47918,
+              1078
+            ],
+            [
+              70,
+              47918,
+              48176,
+              47918,
+              48158,
+              7731
+            ],
+            [
+              71,
+              48158,
+              48158,
+              47279,
+              47496,
+              3571
+            ],
+            [
+              72,
+              47496,
+              48420,
+              47496,
+              48319,
+              1294
+            ],
+            [
+              73,
+              48319,
+              48376,
+              47561,
+              47561,
+              550
+            ],
+            [
+              74,
+              47561,
+              47561,
+              47536,
+              47536,
+              94
+            ],
+            [
+              75,
+              47536,
+              48460,
+              47279,
+              48424,
+              173588
+            ],
+            [
+              76,
+              48424,
+              49771,
+              47318,
+              49646,
+              177764
+            ],
+            [
+              77,
+              49646,
+              49764,
+              48592,
+              48595,
+              24898
+            ],
+            [
+              78,
+              48595,
+              49365,
+              48241,
+              48901,
+              33092
+            ],
+            [
+              79,
+              48901,
+              49321,
+              48122,
+              49321,
+              132520
+            ],
+            [
+              80,
+              49321,
+              51435,
+              48569,
+              50551,
+              227148
+            ],
+            [
+              81,
+              50551,
+              52110,
+              50551,
+              51429,
+              187311
+            ],
+            [
+              82,
+              51429,
+              52559,
+              51312,
+              52539,
+              59076
+            ],
+            [
+              83,
+              52539,
+              52653,
+              50261,
+              50675,
+              74922
+            ],
+            [
+              84,
+              50675,
+              51436,
+              50494,
+              51436,
+              8740
+            ],
+            [
+              85,
+              51436,
+              52045,
+              50569,
+              51350,
+              42090
+            ],
+            [
+              86,
+              51350,
+              52025,
+              50874,
+              51018,
+              26995
+            ],
+            [
+              87,
+              51018,
+              51860,
+              50887,
+              51730,
+              9896
+            ],
+            [
+              88,
+              51730,
+              52200,
+              51066,
+              52194,
+              7259
+            ],
+            [
+              89,
+              52194,
+              52194,
+              51169,
+              51237,
+              7293
+            ],
+            [
+              90,
+              51237,
+              52051,
+              51122,
+              51165,
+              4815
+            ],
+            [
+              91,
+              51165,
+              51165,
+              50765,
+              51139,
+              59
+            ],
+            [
+              92,
+              51139,
+              51946,
+              51048,
+              51048,
+              1686
+            ],
+            [
+              93,
+              51048,
+              52628,
+              51048,
+              52525,
+              14622
+            ],
+            [
+              94,
+              52525,
+              52697,
+              51916,
+              52673,
+              7930
+            ],
+            [
+              95,
+              52673,
+              52992,
+              51916,
+              52710,
+              14843
+            ],
+            [
+              96,
+              52710,
+              54245,
+              52710,
+              53652,
+              50459
+            ],
+            [
+              97,
+              53652,
+              53954,
+              53024,
+              53280,
+              9704
+            ],
+            [
+              98,
+              53280,
+              54035,
+              53201,
+              54010,
+              1830
+            ]
+          ]
+        },
+        "candles_note": "rows=[slot,open,high,low,close,volume_usd]; price=int*unit; time=t0+slot*900 (unix s); 取引のないスロットは欠番（補間しない）"
+      },
+      "PsyopAnime": {
+        "pool": "FpyosQzp5ijfrxqqBVNm67rfam7VsbVNAm7PUf8Yvt1c",
+        "mint": "2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump",
+        "dex": "PsyopAnime / SOL",
+        "fetched_at_jst": "2026-12-08T14:59:59+09:00",
+        "price_usd": 0.000688520176079953,
+        "liquidity_usd": 136273.4905,
+        "fdv_usd": 688455.895917532,
+        "volume_usd": {
+          "m5": 2519.6372399748,
+          "m15": 39686.8802183657,
+          "m30": 58365.1244423849,
+          "h1": 100199.62385918,
+          "h6": 371856.540650757,
+          "h24": 718769.104453004
+        },
+        "price_change_pct": {
+          "m5": -2.035,
+          "m15": -1.277,
+          "m30": 9.762,
+          "h1": -13.15,
+          "h6": 48.366,
+          "h24": 102.36
+        },
+        "transactions": {
+          "m5": {
+            "buys": 39,
+            "sells": 27,
+            "buyers": 27,
+            "sellers": 21
+          },
+          "m15": {
+            "buys": 396,
+            "sells": 274,
+            "buyers": 209,
+            "sellers": 179
+          },
+          "m30": {
+            "buys": 509,
+            "sells": 407,
+            "buyers": 267,
+            "sellers": 255
+          },
+          "h1": {
+            "buys": 1208,
+            "sells": 697,
+            "buyers": 487,
+            "sellers": 403
+          },
+          "h6": {
+            "buys": 4370,
+            "sells": 2975,
+            "buyers": 1553,
+            "sellers": 1253
+          },
+          "h24": {
+            "buys": 8096,
+            "sells": 5916,
+            "buyers": 2851,
+            "sellers": 2350
+          }
+        },
+        "pool_created_at": "2026-01-10T01:04:58Z",
+        "rugcheck": {
+          "score_normalised": 1,
+          "risks": [],
+          "mint_authority": null,
+          "freeze_authority": null,
+          "rugged": false,
+          "transfer_fee_pct": 0,
+          "total_holders": 45431,
+          "lp_locked_pct": 80.06,
+          "top10_pct_raw": 29.3,
+          "top10_pct_ex_pool": 20.67,
+          "top1_pct_ex_pool": 4.46,
+          "insider_wallets_in_top20": 0,
+          "launchpad": {
+            "name": "Pump.Fun",
+            "logo": "https://api.rugcheck.xyz/public/logos/pump_fun.png",
+            "url": "https://x.com/pumpfun",
+            "platform": "pump_fun"
+          },
+          "creator_balance": 0
+        },
+        "goplus": {
+          "freezable": "0",
+          "mintable": "0",
+          "closable": "0",
+          "holder_count": "10490",
+          "non_transferable": "0",
+          "transfer_fee": {}
+        },
+        "candles_last_ts_jst": "2026-12-08T14:45+09:00",
+        "derived": {
+          "hi_usd": 0.000996065059133734,
+          "lo_usd": 0.0002926907833110012,
+          "range_pct": 240.3,
+          "atr15m_pct": 12.6,
+          "candles": 96,
+          "vol_sum_usd": 720351
+        },
+        "candles_15m": {
+          "unit": 1e-08,
+          "t0": 1796610600,
+          "n": 110,
+          "rows": [
+            [
+              0,
+              35986,
+              35986,
+              35874,
+              35874,
+              0
+            ],
+            [
+              1,
+              35874,
+              36232,
+              35501,
+              35501,
+              500
+            ],
+            [
+              4,
+              35501,
+              35501,
+              35497,
+              35497,
+              5
+            ],
+            [
+              7,
+              35497,
+              35497,
+              34423,
+              34496,
+              762
+            ],
+            [
+              8,
+              34496,
+              34590,
+              33898,
+              34251,
+              301
+            ],
+            [
+              9,
+              34251,
+              34462,
+              34251,
+              34462,
+              0
+            ],
+            [
+              10,
+              34462,
+              34616,
+              34451,
+              34616,
+              41
+            ],
+            [
+              13,
+              34616,
+              34616,
+              33809,
+              34050,
+              138
+            ],
+            [
+              14,
+              34050,
+              34093,
+              33679,
+              33679,
+              14
+            ],
+            [
+              15,
+              33679,
+              34316,
+              33679,
+              34285,
+              1
+            ],
+            [
+              16,
+              34285,
+              34388,
+              34285,
+              34388,
+              1
+            ],
+            [
+              17,
+              34388,
+              34388,
+              34210,
+              34210,
+              1
+            ],
+            [
+              18,
+              34210,
+              34475,
+              34210,
+              34475,
+              0
+            ],
+            [
+              21,
+              34475,
+              34475,
+              33750,
+              34064,
+              141
+            ],
+            [
+              22,
+              34064,
+              34064,
+              34021,
+              34021,
+              31
+            ],
+            [
+              23,
+              34021,
+              34265,
+              33892,
+              34180,
+              31
+            ],
+            [
+              24,
+              34180,
+              34320,
+              33878,
+              34320,
+              165
+            ],
+            [
+              25,
+              34320,
+              34787,
+              33930,
+              34787,
+              668
+            ],
+            [
+              29,
+              34787,
+              34787,
+              29269,
+              31727,
+              11239
+            ],
+            [
+              30,
+              31727,
+              32683,
+              31323,
+              32406,
+              1907
+            ],
+            [
+              31,
+              32406,
+              32726,
+              32164,
+              32164,
+              115
+            ],
+            [
+              32,
+              32164,
+              32518,
+              32118,
+              32118,
+              7
+            ],
+            [
+              33,
+              32118,
+              32349,
+              31842,
+              32244,
+              147
+            ],
+            [
+              34,
+              32244,
+              32314,
+              31879,
+              32314,
+              114
+            ],
+            [
+              35,
+              32314,
+              32314,
+              31887,
+              31942,
+              27
+            ],
+            [
+              36,
+              31942,
+              32434,
+              31942,
+              32434,
+              54
+            ],
+            [
+              37,
+              32434,
+              32462,
+              32109,
+              32109,
+              33
+            ],
+            [
+              38,
+              32109,
+              32486,
+              31884,
+              32191,
+              66
+            ],
+            [
+              39,
+              32191,
+              32557,
+              32191,
+              32440,
+              404
+            ],
+            [
+              40,
+              32440,
+              32826,
+              32368,
+              32826,
+              38
+            ],
+            [
+              41,
+              32826,
+              32826,
+              32204,
+              32204,
+              0
+            ],
+            [
+              42,
+              32204,
+              32829,
+              32204,
+              32647,
+              306
+            ],
+            [
+              43,
+              32647,
+              32647,
+              32449,
+              32500,
+              103
+            ],
+            [
+              46,
+              32500,
+              32593,
+              32106,
+              32174,
+              47
+            ],
+            [
+              47,
+              32174,
+              32580,
+              32141,
+              32530,
+              39
+            ],
+            [
+              48,
+              32530,
+              32530,
+              32074,
+              32074,
+              3
+            ],
+            [
+              49,
+              32074,
+              32074,
+              31981,
+              31981,
+              8
+            ],
+            [
+              50,
+              31981,
+              32814,
+              31981,
+              32372,
+              9
+            ],
+            [
+              51,
+              32372,
+              32372,
+              31914,
+              32174,
+              401
+            ],
+            [
+              52,
+              32174,
+              32227,
+              32174,
+              32227,
+              2
+            ],
+            [
+              53,
+              32227,
+              32227,
+              31736,
+              31997,
+              222
+            ],
+            [
+              54,
+              31997,
+              32141,
+              31997,
+              32141,
+              191
+            ],
+            [
+              56,
+              32141,
+              32811,
+              31417,
+              32811,
+              848
+            ],
+            [
+              57,
+              32811,
+              33115,
+              32811,
+              33115,
+              311
+            ],
+            [
+              58,
+              33115,
+              33549,
+              33115,
+              33462,
+              452
+            ],
+            [
+              59,
+              33462,
+              51953,
+              33170,
+              46299,
+              116789
+            ],
+            [
+              60,
+              46299,
+              66796,
+              42343,
+              52281,
+              84804
+            ],
+            [
+              61,
+              52281,
+              57954,
+              49141,
+              50418,
+              24466
+            ],
+            [
+              62,
+              50418,
+              51145,
+              46771,
+              49262,
+              10608
+            ],
+            [
+              63,
+              49262,
+              49579,
+              43591,
+              45105,
+              8007
+            ],
+            [
+              64,
+              45105,
+              45832,
+              42941,
+              44458,
+              5304
+            ],
+            [
+              65,
+              44458,
+              44917,
+              43088,
+              44479,
+              3029
+            ],
+            [
+              66,
+              44479,
+              45926,
+              44225,
+              45754,
+              2406
+            ],
+            [
+              67,
+              45754,
+              45953,
+              43267,
+              45206,
+              4115
+            ],
+            [
+              68,
+              45206,
+              45206,
+              43640,
+              43655,
+              952
+            ],
+            [
+              69,
+              43655,
+              44123,
+              41180,
+              41674,
+              1962
+            ],
+            [
+              70,
+              41674,
+              42152,
+              41058,
+              41605,
+              1021
+            ],
+            [
+              71,
+              41605,
+              46041,
+              41503,
+              45539,
+              3676
+            ],
+            [
+              72,
+              45539,
+              45649,
+              43526,
+              44272,
+              1696
+            ],
+            [
+              73,
+              44272,
+              44296,
+              42073,
+              43440,
+              1688
+            ],
+            [
+              74,
+              43440,
+              49956,
+              43058,
+              44836,
+              9022
+            ],
+            [
+              75,
+              44836,
+              48733,
+              44836,
+              47444,
+              3343
+            ],
+            [
+              76,
+              47444,
+              48084,
+              45337,
+              45923,
+              2232
+            ],
+            [
+              77,
+              45923,
+              48566,
+              45574,
+              48566,
+              1821
+            ],
+            [
+              78,
+              48566,
+              51400,
+              47920,
+              49971,
+              5228
+            ],
+            [
+              79,
+              49971,
+              51354,
+              48395,
+              51354,
+              4198
+            ],
+            [
+              80,
+              51354,
+              54708,
+              50083,
+              52130,
+              7619
+            ],
+            [
+              81,
+              52130,
+              55867,
+              52130,
+              55025,
+              6930
+            ],
+            [
+              82,
+              55025,
+              55357,
+              52314,
+              52437,
+              3298
+            ],
+            [
+              83,
+              52437,
+              52437,
+              48545,
+              49436,
+              4067
+            ],
+            [
+              84,
+              49436,
+              49957,
+              43254,
+              45536,
+              8504
+            ],
+            [
+              85,
+              45536,
+              46290,
+              45022,
+              46012,
+              1982
+            ],
+            [
+              86,
+              46012,
+              46407,
+              45676,
+              46385,
+              301
+            ],
+            [
+              87,
+              46385,
+              46911,
+              45781,
+              46910,
+              616
+            ],
+            [
+              88,
+              46910,
+              46910,
+              45266,
+              45274,
+              1320
+            ],
+            [
+              89,
+              45274,
+              45274,
+              43057,
+              43923,
+              1487
+            ],
+            [
+              90,
+              43923,
+              44052,
+              43138,
+              43583,
+              313
+            ],
+            [
+              91,
+              43583,
+              44351,
+              43583,
+              43990,
+              548
+            ],
+            [
+              92,
+              43990,
+              44452,
+              43529,
+              44452,
+              300
+            ],
+            [
+              93,
+              44452,
+              44486,
+              43776,
+              44335,
+              54
+            ],
+            [
+              94,
+              44335,
+              45852,
+              44335,
+              45852,
+              764
+            ],
+            [
+              95,
+              45852,
+              46714,
+              45153,
+              46714,
+              872
+            ],
+            [
+              96,
+              46714,
+              46903,
+              44707,
+              45189,
+              1034
+            ],
+            [
+              97,
+              45189,
+              45580,
+              44576,
+              45580,
+              345
+            ],
+            [
+              98,
+              45580,
+              45580,
+              44871,
+              44904,
+              183
+            ],
+            [
+              99,
+              44904,
+              45517,
+              44879,
+              45473,
+              12
+            ],
+            [
+              100,
+              45473,
+              45502,
+              44249,
+              44625,
+              506
+            ],
+            [
+              101,
+              44625,
+              44625,
+              43832,
+              43832,
+              203
+            ],
+            [
+              102,
+              43832,
+              66891,
+              43439,
+              65953,
+              82841
+            ],
+            [
+              103,
+              65953,
+              74884,
+              57887,
+              63415,
+              76841
+            ],
+            [
+              104,
+              63415,
+              70763,
+              56332,
+              69927,
+              33728
+            ],
+            [
+              105,
+              69927,
+              99607,
+              68852,
+              80212,
+              69390
+            ],
+            [
+              106,
+              80212,
+              80221,
+              70537,
+              72349,
+              21253
+            ],
+            [
+              107,
+              72349,
+              72648,
+              61766,
+              62586,
+              20581
+            ],
+            [
+              108,
+              62586,
+              72371,
+              61247,
+              69722,
+              18678
+            ],
+            [
+              109,
+              69722,
+              79231,
+              67193,
+              68767,
+              39522
+            ]
+          ]
+        },
+        "candles_note": "rows=[slot,open,high,low,close,volume_usd]; price=int*unit; time=t0+slot*900 (unix s); 取引のないスロットは欠番（補間しない）"
+      }
+    },
+    "raw_snapshot_file": "/workspace/paper-trading/market/geckoterminal_snapshot.json",
+    "note": "実データのみ。ストップ/TP等のラインはAnalystSkeptic/RiskExecutorの報告値。"
+  },
+  "decision_tape": [
+    {
+      "stage": "scan1",
+      "time": "14:29–14:31 JST",
+      "token": "GRINDOOR",
+      "verdict": "除外",
+      "reason": "流動性$46k／上位10が各2.69%で束ね買い疑い／作成者ラグ歴",
+      "tags": [
+        "流動性不足",
+        "ウォッシュ・束ね疑い",
+        "作成者ラグ歴"
+      ],
+      "detail": [
+        [
+          "作成から",
+          "約1.1時間"
+        ],
+        [
+          "1h出来高",
+          "$709k"
+        ],
+        [
+          "mint/freeze",
+          "放棄済み"
+        ],
+        [
+          "取得元",
+          "DexScreener latest profiles/boosts＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan1",
+      "time": "14:29–14:31 JST",
+      "token": "Flokimas",
+      "verdict": "除外",
+      "reason": "流動性$49,645（基準に$355不足）／買い2,407:売り191",
+      "tags": [
+        "流動性不足",
+        "ウォッシュ・束ね疑い"
+      ],
+      "detail": [
+        [
+          "LPロック",
+          "100%"
+        ],
+        [
+          "リスクフラグ",
+          "なし"
+        ],
+        [
+          "1h売買",
+          "買い2,407／売り191（約12.6:1）"
+        ],
+        [
+          "取得元",
+          "DexScreener latest profiles/boosts＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan1",
+      "time": "14:29–14:31 JST",
+      "token": "MIM",
+      "verdict": "除外",
+      "reason": "流動性$18k／作成者ラグ歴（RugCheck danger）",
+      "tags": [
+        "流動性不足",
+        "作成者ラグ歴"
+      ],
+      "detail": [
+        [
+          "作成から",
+          "約0.4時間"
+        ],
+        [
+          "1h出来高",
+          "$384k"
+        ],
+        [
+          "取得元",
+          "DexScreener latest profiles/boosts＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan1",
+      "time": "14:29–14:31 JST",
+      "token": "DUDU",
+      "verdict": "除外",
+      "reason": "流動性$50k未満／LPロック0%／上位10が約68%",
+      "tags": [
+        "流動性不足",
+        "LPロック欠如",
+        "保有集中"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener latest profiles/boosts＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan1",
+      "time": "14:29–14:31 JST",
+      "token": "BOC",
+      "verdict": "除外",
+      "reason": "流動性$50k未満／作成者が17.5%保有",
+      "tags": [
+        "流動性不足",
+        "保有集中"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener latest profiles/boosts＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan1",
+      "time": "14:29–14:31 JST",
+      "token": "CORGI",
+      "verdict": "除外",
+      "reason": "流動性$50k未満／作成者ラグ歴",
+      "tags": [
+        "流動性不足",
+        "作成者ラグ歴"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener latest profiles/boosts＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan1",
+      "time": "14:29–14:31 JST",
+      "token": "Thriller",
+      "verdict": "除外",
+      "reason": "流動性$50k未満／インサイダーとみられるウォッシュ多数",
+      "tags": [
+        "流動性不足",
+        "インサイダー疑い"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener latest profiles/boosts＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan1",
+      "time": "14:29–14:31 JST",
+      "token": "Lucy",
+      "verdict": "除外",
+      "reason": "流動性$50k未満／インサイダーとみられるウォッシュ多数",
+      "tags": [
+        "流動性不足",
+        "インサイダー疑い"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener latest profiles/boosts＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan1",
+      "time": "14:29–14:31 JST",
+      "token": "$BROKE",
+      "verdict": "除外",
+      "reason": "流動性$50k未満／インサイダーとみられるウォッシュ多数",
+      "tags": [
+        "流動性不足",
+        "インサイダー疑い"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener latest profiles/boosts＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan1",
+      "time": "14:29–14:31 JST",
+      "token": "他30件",
+      "verdict": "除外",
+      "reason": "全件 流動性$50k未満（多くは$1k〜$23k）",
+      "tags": [],
+      "detail": [
+        [
+          "内訳",
+          "個別の銘柄名は未報告（要求すれば1行理由を取得可）"
+        ],
+        [
+          "取得元",
+          "DexScreener latest profiles/boosts＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan2",
+      "time": "14:41–14:48 JST",
+      "token": "STRK",
+      "verdict": "除外",
+      "reason": "mint権限が残存／LPロックなし",
+      "tags": [
+        "権限残存",
+        "LPロック欠如"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener＋GeckoTerminal OHLCV＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan2",
+      "time": "14:41–14:48 JST",
+      "token": "CASH",
+      "verdict": "除外",
+      "reason": "mint/freeze権限が残存／1ウォレットが60.8%保有",
+      "tags": [
+        "権限残存",
+        "保有集中"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener＋GeckoTerminal OHLCV＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan2",
+      "time": "14:41–14:48 JST",
+      "token": "GTR",
+      "verdict": "除外",
+      "reason": "1ウォレットが88.4%保有",
+      "tags": [
+        "保有集中"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener＋GeckoTerminal OHLCV＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan2",
+      "time": "14:41–14:48 JST",
+      "token": "Poppy",
+      "verdict": "見送り",
+      "reason": "作成間もないが流動性$50k以上／ウォッシュの強い疑い",
+      "tags": [
+        "ウォッシュ・束ね疑い"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener＋GeckoTerminal OHLCV＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan2",
+      "time": "14:41–14:48 JST",
+      "token": "GTA 7 VII",
+      "verdict": "見送り",
+      "reason": "作成間もないが流動性$50k以上／ウォッシュの強い疑い",
+      "tags": [
+        "ウォッシュ・束ね疑い"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener＋GeckoTerminal OHLCV＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan2",
+      "time": "14:41–14:48 JST",
+      "token": "BackPay",
+      "verdict": "見送り",
+      "reason": "作成間もないが流動性$50k以上／ウォッシュの強い疑い",
+      "tags": [
+        "ウォッシュ・束ね疑い"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener＋GeckoTerminal OHLCV＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan2",
+      "time": "14:41–14:48 JST",
+      "token": "SANTAHAT",
+      "verdict": "見送り",
+      "reason": "作成間もないが流動性$50k以上／ウォッシュの強い疑い",
+      "tags": [
+        "ウォッシュ・束ね疑い"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener＋GeckoTerminal OHLCV＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan2",
+      "time": "14:41–14:48 JST",
+      "token": "プール群",
+      "verdict": "記録",
+      "reason": "111プールをスキャン → 3通過／108除外（STRK・CASH・GTRを個別記録）",
+      "tags": [],
+      "detail": [
+        [
+          "新規ペア",
+          "39件→0通過（全件 流動性$50k未満）"
+        ],
+        [
+          "作成24h以上・流動性$100k以上・出来高急増",
+          "111プール→3通過"
+        ],
+        [
+          "取得元",
+          "DexScreener＋GeckoTerminal OHLCV＋RugCheck＋GoPlus"
+        ]
+      ]
+    },
+    {
+      "stage": "scan2",
+      "time": "14:41–14:48 JST",
+      "token": "NIO/SOL",
+      "verdict": "通過",
+      "reason": "流動性$139,458／1hスパイク4.74x／LPロック100%／上位10約22.8%",
+      "tags": [],
+      "detail": [
+        [
+          "DEX",
+          "PumpSwap"
+        ],
+        [
+          "価格",
+          "$0.001394"
+        ],
+        [
+          "1h出来高",
+          "$60,126"
+        ],
+        [
+          "買い/売り",
+          "305/352"
+        ],
+        [
+          "24h",
+          "+43.7%"
+        ]
+      ]
+    },
+    {
+      "stage": "scan2",
+      "time": "14:41–14:48 JST",
+      "token": "STONK/SOL",
+      "verdict": "通過",
+      "reason": "流動性$903,326／6hスパイク2.84x／最大ホルダー5.87%",
+      "tags": [],
+      "detail": [
+        [
+          "DEX",
+          "Orca"
+        ],
+        [
+          "価格",
+          "$0.05332"
+        ],
+        [
+          "6h出来高",
+          "$1,296,710"
+        ],
+        [
+          "備考",
+          "スパイクは9〜10時にピーク、その後落ち着きつつある"
+        ]
+      ]
+    },
+    {
+      "stage": "scan2",
+      "time": "14:41–14:48 JST",
+      "token": "PsyopAnime/SOL",
+      "verdict": "通過",
+      "reason": "流動性$135,569／1hスパイク5.15x／24h+103%／ATR15m約13%",
+      "tags": [],
+      "detail": [
+        [
+          "DEX",
+          "PumpSwap"
+        ],
+        [
+          "価格",
+          "$0.0006843"
+        ],
+        [
+          "1h出来高",
+          "$116,001"
+        ],
+        [
+          "1h",
+          "-12.7%"
+        ],
+        [
+          "備考",
+          "非常に高ボラ"
+        ]
+      ]
+    },
+    {
+      "stage": "analyst",
+      "time": "14:50:07 JST（再取得・鮮度OK）",
+      "token": "NIO/SOL",
+      "verdict": "拒否",
+      "reason": "RR約0.6／ストップ-21%に対し24h高値まで+13%／売り優勢",
+      "tags": [],
+      "detail": [
+        [
+          "押し",
+          "直近-3.9%（ATRより狭い）"
+        ],
+        [
+          "保有",
+          "約8%がシステムプログラム所有で未検証"
+        ]
+      ]
+    },
+    {
+      "stage": "analyst",
+      "time": "14:50:07 JST（再取得・鮮度OK）",
+      "token": "STONK/SOL",
+      "verdict": "拒否",
+      "reason": "スパイク終了／24h高値直下で売り優勢／RR約0.3",
+      "tags": [],
+      "detail": [
+        [
+          "再審査条件",
+          "15分足が$0.05425より上で確定"
+        ],
+        [
+          "備考",
+          "再取得時の最大プールはMeteora $510k（報告時はOrca $903k）"
+        ]
+      ]
+    },
+    {
+      "stage": "analyst",
+      "time": "14:50:07 JST（再取得・鮮度OK）",
+      "token": "PsyopAnime/SOL",
+      "verdict": "提案",
+      "reason": "ロング（低確度・サイズ縮小）エントリー$0.000730／ストップ$0.000610／TP2まで RR約2.1",
+      "tags": [],
+      "detail": [
+        [
+          "エントリー前無効",
+          "$0.00066未満"
+        ],
+        [
+          "TP1",
+          "$0.00085（+16%・半分利確→ストップ建値）"
+        ],
+        [
+          "TP2",
+          "$0.00098（+34%）"
+        ],
+        [
+          "懸念",
+          "15分ATR約13%／ストップは約1.25 ATR／倍になったミームの押し目買い"
+        ]
+      ]
+    },
+    {
+      "stage": "analyst",
+      "time": "テスト審査（Phase 0）",
+      "token": "GRINDOOR",
+      "verdict": "拒否",
+      "reason": "束ね買いの典型＋作成者ラグ歴（致命的理由2つ）",
+      "tags": [],
+      "detail": [
+        [
+          "区分",
+          "連携テスト"
+        ]
+      ]
+    },
+    {
+      "stage": "analyst",
+      "time": "テスト審査（Phase 0）",
+      "token": "Flokimas",
+      "verdict": "拒否",
+      "reason": "買い:売り約12.6:1／honeypot・ボットを否定できず",
+      "tags": [],
+      "detail": [
+        [
+          "再審査条件",
+          "比率3:1以内・売却シミュ可・流動性$50k超"
+        ]
+      ]
+    },
+    {
+      "stage": "analyst",
+      "time": "テスト審査（Phase 0）",
+      "token": "MIM",
+      "verdict": "拒否",
+      "reason": "作成者ラグ歴danger／流動性$18kで薄すぎ",
+      "tags": [],
+      "detail": [
+        [
+          "区分",
+          "連携テスト"
+        ]
+      ]
+    },
+    {
+      "stage": "risk",
+      "time": "14:51 JST",
+      "token": "P0-TEST-001",
+      "verdict": "自動OK",
+      "reason": "リスク約200.0円 ≤300円／数量8,373／ポジション約980円／未執行（仮想チケットのみ）",
+      "tags": [],
+      "detail": [
+        [
+          "銘柄",
+          "PsyopAnime/SOL ロング"
+        ],
+        [
+          "日次損失 残り",
+          "約800円（予約後）"
+        ],
+        [
+          "仮定",
+          "USD/JPY 160.357／手数料0.25%片道／スリッページ 1%・3%"
+        ]
+      ]
+    },
+    {
+      "stage": "rescan2",
+      "time": "15:36–15:41 JST",
+      "token": "STRK",
+      "verdict": "除外",
+      "reason": "mint権限が残存",
+      "tags": [
+        "権限残存"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener＋GeckoTerminal＋RugCheck"
+        ]
+      ]
+    },
+    {
+      "stage": "rescan2",
+      "time": "15:36–15:41 JST",
+      "token": "CASH",
+      "verdict": "除外",
+      "reason": "mint＋freeze権限／ウォレット集中",
+      "tags": [
+        "権限残存",
+        "保有集中"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener＋GeckoTerminal＋RugCheck"
+        ]
+      ]
+    },
+    {
+      "stage": "rescan2",
+      "time": "15:36–15:41 JST",
+      "token": "GTR",
+      "verdict": "除外",
+      "reason": "1ウォレットが88%保有",
+      "tags": [
+        "保有集中"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener＋GeckoTerminal＋RugCheck"
+        ]
+      ]
+    },
+    {
+      "stage": "rescan2",
+      "time": "15:36–15:41 JST",
+      "token": "ANSEM",
+      "verdict": "除外",
+      "reason": "1ウォレットが49%保有",
+      "tags": [
+        "保有集中"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener＋GeckoTerminal＋RugCheck"
+        ]
+      ]
+    },
+    {
+      "stage": "rescan2",
+      "time": "15:36–15:41 JST",
+      "token": "AVA",
+      "verdict": "除外",
+      "reason": "上位ホルダーへの集中",
+      "tags": [
+        "保有集中"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener＋GeckoTerminal＋RugCheck"
+        ]
+      ]
+    },
+    {
+      "stage": "rescan2",
+      "time": "15:36–15:41 JST",
+      "token": "BOME",
+      "verdict": "除外",
+      "reason": "1ウォレットが29%保有／LPロック0%",
+      "tags": [
+        "保有集中",
+        "LPロック欠如"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener＋GeckoTerminal＋RugCheck"
+        ]
+      ]
+    },
+    {
+      "stage": "rescan2",
+      "time": "15:36–15:41 JST",
+      "token": "SI",
+      "verdict": "除外",
+      "reason": "1%の転送手数料＋手数料権限あり",
+      "tags": [
+        "手数料・権限"
+      ],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener＋GeckoTerminal＋RugCheck"
+        ]
+      ]
+    },
+    {
+      "stage": "rescan2",
+      "time": "15:36–15:41 JST",
+      "token": "新規ペア群",
+      "verdict": "記録",
+      "reason": "33件スキャン → 0通過（全件 流動性$50k未満、最大はMIM $49.5k）",
+      "tags": [],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener＋GeckoTerminal＋RugCheck"
+        ]
+      ]
+    },
+    {
+      "stage": "rescan2",
+      "time": "15:36–15:41 JST",
+      "token": "急増プール群",
+      "verdict": "記録",
+      "reason": "66プールスキャン → 0通過",
+      "tags": [],
+      "detail": [
+        [
+          "取得元",
+          "DexScreener＋GeckoTerminal＋RugCheck"
+        ]
+      ]
+    },
+    {
+      "stage": "rescan2",
+      "time": "15:38 JST",
+      "token": "NIO/SOL",
+      "verdict": "降格",
+      "reason": "$0.001328／流動性$136k／1hスパイク0.68x／買い67:売り144／15:15に押し安値$0.0013439割れ",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "前回の通過候補の再確認"
+        ]
+      ]
+    },
+    {
+      "stage": "rescan2",
+      "time": "15:38 JST",
+      "token": "STONK/SOL",
+      "verdict": "降格",
+      "reason": "1h出来高$9.6k／スパイク0.13x／買い8:売り59",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "前回の通過候補の再確認"
+        ]
+      ]
+    },
+    {
+      "stage": "rescan2",
+      "time": "15:38 JST",
+      "token": "PsyopAnime/SOL",
+      "verdict": "降格",
+      "reason": "$0.0006408／流動性$131k／スパイク1.58x／ATR15m 16%",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "前回の通過候補の再確認"
+        ],
+        [
+          "備考",
+          "無効化価格$0.00066を下回る"
+        ]
+      ]
+    },
+    {
+      "stage": "exit",
+      "time": "15:38 JST（記録 15:43:29）",
+      "token": "P0-TEST-001",
+      "verdict": "失効",
+      "reason": "エントリー前に無効化条件$0.00066割れ（15:38 現在値$0.0006408）／損益0円／未執行",
+      "tags": [],
+      "detail": [
+        [
+          "記録元",
+          "ExitLogger trades.jsonl（status=killed）／events.jsonl（kill）"
+        ],
+        [
+          "Risk→Exit",
+          "仮想チケットが失効として記録された"
+        ]
+      ]
+    },
+    {
+      "stage": "quality",
+      "time": "15:43:29 JST",
+      "token": "STONK/SOL",
+      "verdict": "訂正",
+      "reason": "前回は全プールを列挙せずに判定。最大プールはRaydium CLMM STONK/SPYx $920k、Meteora 約$508k、以前のOrca $903k",
+      "tags": [
+        "データ品質"
+      ],
+      "detail": [
+        [
+          "対応",
+          "今後ScoutFilterは全プールを列挙"
+        ]
+      ]
+    },
+    {
+      "stage": "quality",
+      "time": "15:37 JST",
+      "token": "NIO/SOL",
+      "verdict": "訂正",
+      "reason": "LPロックを67.5%（トークン全体・RugCheck 15:37）に訂正。『100%』は最大プール単体の値",
+      "tags": [
+        "データ品質"
+      ],
+      "detail": [
+        [
+          "対応",
+          "今後LPロックは全体と最大プールで併記"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle1",
+      "time": "15:58:54–16:00:19 JST",
+      "token": "MIM/SOL",
+      "verdict": "通過",
+      "reason": "新規ペア54件中の唯一の通過／流動性$59,726／1hスパイク3.66x／6h 4.00x",
+      "tags": [],
+      "detail": [
+        [
+          "価格",
+          "$0.0007752"
+        ],
+        [
+          "出来高",
+          "1h $159,730／6h・24h $1,043,199"
+        ],
+        [
+          "買い/売り",
+          "11,589/3,496"
+        ],
+        [
+          "直近高値から",
+          "約-37%（高値$0.001231）"
+        ],
+        [
+          "LPロック",
+          "100%／100%（全体／最大プール）"
+        ],
+        [
+          "上位10／最大単体",
+          "21.0%／2.2%"
+        ],
+        [
+          "mint",
+          "6AJ1bDKRAabChS8UkLj2bc2zYdFVUketp6BmYJufpump"
+        ],
+        [
+          "プール",
+          "PumpSwap 2zxdJf35pxRRHWANdaV7qbi6xFpsw8cuN86oQzXFrKK8"
+        ],
+        [
+          "注意",
+          "RugCheckの作成者ラグdangerは14:29に存在、現在は消失"
+        ],
+        [
+          "作成者",
+          "他に4トークンを発行"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle1",
+      "time": "15:58:54–16:00:19 JST",
+      "token": "スキャン全体（訂正後）",
+      "verdict": "記録",
+      "reason": "68トークン＝通過1＋降格3＋拒否57＋その他7（件数訂正済み）",
+      "tags": [],
+      "detail": [
+        [
+          "訂正",
+          "以前の「122」は新規ペアのトークン54件と既存プール68件の合算で単位が混在"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle1",
+      "time": "15:58:54–16:00:19 JST",
+      "token": "拒否57＋その他7",
+      "verdict": "除外",
+      "reason": "pump.fun未卒業（流動性なし）32／流動性$50k未満24／急増なし・持続せず7／ALM 1（大口の未ロックLP・danger）",
+      "tags": [
+        "未卒業",
+        "流動性不足",
+        "急増なし",
+        "LPロック欠如"
+      ],
+      "detail": [
+        [
+          "内訳",
+          "拒否: pump.fun未卒業32＋流動性$50k未満24＋ALM 1＝57／その他: 急増なし・持続せず7"
+        ],
+        [
+          "訂正",
+          "以前の「64」は拒否57＋その他7の合計"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle1",
+      "time": "15:58:54–16:00:19 JST",
+      "token": "ALM",
+      "verdict": "除外",
+      "reason": "大口の未ロックLP・danger",
+      "tags": [
+        "LPロック欠如"
+      ],
+      "detail": []
+    },
+    {
+      "stage": "analyst",
+      "time": "16:02:05 JST",
+      "token": "MIM/SOL",
+      "verdict": "拒否",
+      "reason": "作成者リスク未解消（フラグ消失≠安全）／無効化価格なし（押し安値・ATR未形成）／流動性が薄く過熱（24h出来高≈流動性の17倍）",
+      "tags": [
+        "作成者リスク"
+      ],
+      "detail": [
+        [
+          "再審査条件",
+          "作成者の過去トークンがクリーンと確認できること＋15分足の押し安値とATRが得られること"
+        ]
+      ]
+    },
+    {
+      "stage": "risk",
+      "time": "16:02:05 JST",
+      "token": "第1サイクル",
+      "verdict": "チケットなし",
+      "reason": "提案がないので、チケットなし",
+      "tags": [],
+      "detail": []
+    },
+    {
+      "stage": "cycle1",
+      "time": "15:58:54–16:00:19 JST",
+      "token": "NIO/SOL",
+      "verdict": "降格",
+      "reason": "$0.001373／1h 0.68x／LPロック 全体67.6%・最大プール100%",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中3銘柄"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle1",
+      "time": "15:58:54–16:00:19 JST",
+      "token": "STONK/SOL",
+      "verdict": "降格",
+      "reason": "$0.05261（Orca）／1h 0.31x／最大プール Raydium CLMM STONK/SPYx $916k",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中3銘柄"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle1",
+      "time": "15:58:54–16:00:19 JST",
+      "token": "PsyopAnime/SOL",
+      "verdict": "降格",
+      "reason": "$0.0006847／1h 0.85x／LPロック 80.5%／100%",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中3銘柄"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle1",
+      "time": "16:54:43 JST",
+      "token": "Cycle 1 件数",
+      "verdict": "訂正",
+      "reason": "68トークン＝通過1＋降格3＋拒否57＋その他7。以前の「122」は新規ペアのトークン54件と既存プール68件の合算（単位が混在）。「64」は拒否57＋その他7",
+      "tags": [
+        "訂正"
+      ],
+      "detail": [
+        [
+          "記録元",
+          "events.jsonl（ScoutFilter correction 16:54:43 JST）"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle2",
+      "time": "16:46–16:48 JST",
+      "token": "スキャン全体",
+      "verdict": "記録",
+      "reason": "81トークン＝通過2＋降格3＋拒否66＋その他10",
+      "tags": [],
+      "detail": [
+        [
+          "拒否66",
+          "フィルター該当65＋MIM"
+        ],
+        [
+          "その他10",
+          "出来高スパイクのない既存トークン"
+        ],
+        [
+          "GeckoTerminal参考",
+          "ユニークプール158・既存66・スパイク候補15"
+        ],
+        [
+          "ルーティン起動",
+          "16:43 JST"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle2",
+      "time": "16:46–16:48 JST",
+      "token": "拒否理由",
+      "verdict": "除外",
+      "reason": "流動性なし・pump.fun未卒業 36／流動性$50k未満 28／上位ホルダー集中 2（CASH・AVA）／AnalystSkeptic拒否 1（MIM）",
+      "tags": [
+        "流動性なし・未卒業",
+        "流動性不足",
+        "保有集中"
+      ],
+      "detail": [
+        [
+          "重複",
+          "1トークンが複数の理由に該当しうる"
+        ],
+        [
+          "CASH",
+          "mint/freeze権限とPermanent Controlが残存、danger"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle2",
+      "time": "16:46–16:48 JST",
+      "token": "Flokimas/SOL",
+      "verdict": "通過",
+      "reason": "新規ペア／最大プール PumpSwap $54,935／価格$0.0007069（16:46）／LPロック 全体100%・最大100%／1h 買い1,223:売り4,663",
+      "tags": [],
+      "detail": [
+        [
+          "区分",
+          "Cycle 2 の通過（新規ペア）"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle2",
+      "time": "16:46–16:48 JST",
+      "token": "FARTBOY/SOL",
+      "verdict": "通過",
+      "reason": "既存トークン・出来高スパイク／Raydium 流動性$367.7k／価格$0.01004／1hスパイク2.13x／1h出来高$4.4k／直近5分 0取引／押し安値$0.009847",
+      "tags": [],
+      "detail": [
+        [
+          "区分",
+          "Cycle 2 の通過（既存トークン）"
+        ]
+      ]
+    },
+    {
+      "stage": "analyst",
+      "time": "16:53:58 JST",
+      "token": "Flokimas/SOL",
+      "verdict": "拒否",
+      "reason": "高値への飛び乗りで混雑、上に構造がない／価格上昇中なのに売り件数は買いの3.4倍／流動性が基準ぎりぎり",
+      "tags": [],
+      "detail": [
+        [
+          "再取得",
+          "価格$0.0007615／流動性$57.1k／1h +43.9%／6h +1,349%"
+        ]
+      ]
+    },
+    {
+      "stage": "analyst",
+      "time": "16:53:58 JST",
+      "token": "FARTBOY/SOL",
+      "verdict": "拒否",
+      "reason": "実体のある出来高がない／24h安値の直上／15分足に欠損",
+      "tags": [],
+      "detail": [
+        [
+          "構造のみの場合",
+          "ストップ$0.00980／TP1 $0.01079／RR 約3.1"
+        ],
+        [
+          "再審査条件",
+          "1h出来高$10k超／15分足が$0.0103以上で確定／欠損なし"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle2",
+      "time": "16:46–16:48 JST",
+      "token": "NIO/SOL",
+      "verdict": "降格",
+      "reason": "$0.001369／1h 0.56x／LPロック 全体67.5%・最大プール100%",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle2",
+      "time": "16:46–16:48 JST",
+      "token": "STONK/SOL",
+      "verdict": "降格",
+      "reason": "$0.05186／1h 0.28x／最大プール Raydium CLMM STONK/SPYx $910k／LPロック 全体0%",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle2",
+      "time": "16:46–16:48 JST",
+      "token": "PsyopAnime/SOL",
+      "verdict": "降格",
+      "reason": "$0.0006533／1h 0.74x／LPロック 81.5%／100%",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle2",
+      "time": "16:46–16:48 JST",
+      "token": "MIM/SOL",
+      "verdict": "拒否",
+      "reason": "$0.0003781（-51%）／流動性$41k／RugCheckフラグ消失／作成者の過去トークン4件すべてdanger（作成者ラグ歴）",
+      "tags": [
+        "作成者ラグ歴"
+      ],
+      "detail": [
+        [
+          "提案",
+          "AnalystSkepticは作成者のブラックリスト化を推奨（人間の承認待ち）"
+        ]
+      ]
+    },
+    {
+      "stage": "risk",
+      "time": "16:54:43 JST",
+      "token": "第2サイクル",
+      "verdict": "チケットなし",
+      "reason": "提案がないので、チケットなし",
+      "tags": [],
+      "detail": []
+    },
+    {
+      "stage": "cycle3",
+      "time": "17:11–17:14 JST",
+      "token": "スキャン全体",
+      "verdict": "記録",
+      "reason": "74トークン＝通過2＋降格3＋拒否64＋その他5",
+      "tags": [],
+      "detail": [
+        [
+          "拒否64",
+          "フィルター該当63＋MIM"
+        ],
+        [
+          "その他5",
+          "スパイクのない既存トークン4＋ペアなし1"
+        ],
+        [
+          "ルーティン起動",
+          "17:10 JST"
+        ],
+        [
+          "まとめ",
+          "3サイクル連続で提案0件"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle3",
+      "time": "17:11–17:14 JST",
+      "token": "拒否理由",
+      "verdict": "除外",
+      "reason": "流動性なし（pump.fun未卒業）34／流動性$50k未満 26／上位10ホルダー集中 3（CASH・AVA・BOME）／単一ホルダー集中 2（CASH・BOME）／最大プールのLPロック低下 2（UBF・BOME）／AnalystSkeptic拒否 1（MIM）",
+      "tags": [
+        "流動性なし・未卒業",
+        "流動性不足",
+        "保有集中",
+        "LPロック欠如"
+      ],
+      "detail": [
+        [
+          "重複",
+          "件数は重複しうる"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle3",
+      "time": "17:11–17:14 JST",
+      "token": "Flokimas/SOL",
+      "verdict": "通過",
+      "reason": "$0.0007576／最大プール PumpSwap $56.9k／1h出来高$25.9k／買い1,787:売り350／押し安値$0.0005029／ATR15m 9.2%／LPロック 100%／100%",
+      "tags": [],
+      "detail": [
+        [
+          "区分",
+          "Cycle 3 の通過（Scout）"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle3",
+      "time": "17:11–17:14 JST",
+      "token": "FARTBOY/SOL",
+      "verdict": "通過",
+      "reason": "$0.01012／1h出来高$4.7k",
+      "tags": [],
+      "detail": [
+        [
+          "区分",
+          "Cycle 3 の通過（Scout）"
+        ]
+      ]
+    },
+    {
+      "stage": "analyst",
+      "time": "17:16:16 JST",
+      "token": "Flokimas/SOL",
+      "verdict": "拒否",
+      "reason": "$0.0006959（5分で-7.35%）／高値更新に失敗／混雑が未解消／買いが売りの4.6倍なのに下落（分配の疑い）／流動性$54.5kに悪化／どのストップ位置でもRRが成立しない（$0.00064はATR内、$0.00049でRR約0.4）",
+      "tags": [],
+      "detail": [
+        [
+          "再審査条件",
+          "流動性$75k以上／売買回数の比率が3:1以内／押しで15分足2本以上が$0.0006566の上で確定"
+        ]
+      ]
+    },
+    {
+      "stage": "analyst",
+      "time": "17:16:16 JST",
+      "token": "FARTBOY/SOL",
+      "verdict": "拒否",
+      "reason": "再審査の3条件をすべて未達／15分スロット12本中7本が欠損／直近5分 買い44・売り0・$286のみ（ボットによる件数水増しの疑い）",
+      "tags": [],
+      "detail": [
+        [
+          "推奨",
+          "Analystは監視リストから外すことを推奨"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle3",
+      "time": "17:11–17:14 JST",
+      "token": "NIO/SOL",
+      "verdict": "降格",
+      "reason": "$0.001318／1h 0.37x／LPロック 67.3%／100%",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle3",
+      "time": "17:11–17:14 JST",
+      "token": "STONK/SOL",
+      "verdict": "降格",
+      "reason": "$0.05273／1h 0.29x／RugCheckがエラーのためLPロックは今回不明",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle3",
+      "time": "17:11–17:14 JST",
+      "token": "PsyopAnime/SOL",
+      "verdict": "降格",
+      "reason": "$0.0006229／押し安値$0.0006231を割り込み／次のサポート$0.0006125",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle3",
+      "time": "17:11–17:14 JST",
+      "token": "MIM/SOL",
+      "verdict": "拒否",
+      "reason": "$0.0003592／流動性$40.3k／拒否のまま",
+      "tags": [],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "risk",
+      "time": "17:16:54 JST",
+      "token": "第3サイクル",
+      "verdict": "チケットなし",
+      "reason": "チケットなし",
+      "tags": [],
+      "detail": []
+    },
+    {
+      "stage": "cycle4",
+      "time": "17:39–17:41 JST",
+      "token": "スキャン全体",
+      "verdict": "記録",
+      "reason": "62トークン＝通過1（DCTY/TTWO）＋降格5＋拒否52＋その他4",
+      "tags": [],
+      "detail": [
+        [
+          "降格5",
+          "NIO・STONK・PsyopAnime（継続）／Flokimas・FARTBOY（新たに降格）"
+        ],
+        [
+          "拒否52",
+          "フィルター該当51＋MIM"
+        ],
+        [
+          "フラグ消失",
+          "今サイクルはなし"
+        ],
+        [
+          "ルーティン起動",
+          "17:38 JST"
+        ],
+        [
+          "まとめ",
+          "4サイクル連続で提案0件"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle4",
+      "time": "17:39–17:41 JST",
+      "token": "拒否理由",
+      "verdict": "除外",
+      "reason": "流動性$50k未満 26／流動性なし（pump.fun未卒業）23／上位10ホルダー集中 3（USBC・AVA・BOME）／単一ホルダー集中 2（USBC・BOME）／AnalystSkeptic拒否 1（MIM）",
+      "tags": [
+        "流動性不足",
+        "流動性なし・未卒業",
+        "保有集中"
+      ],
+      "detail": [
+        [
+          "重複",
+          "件数は重複しうる"
+        ],
+        [
+          "USBC",
+          "LPの大半が未ロック、danger"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle4",
+      "time": "17:39–17:41 JST",
+      "token": "USBC",
+      "verdict": "除外",
+      "reason": "LPの大半が未ロック、danger／上位10ホルダー集中・単一ホルダー集中",
+      "tags": [
+        "LPロック欠如",
+        "保有集中"
+      ],
+      "detail": []
+    },
+    {
+      "stage": "cycle4",
+      "time": "17:39–17:41 JST",
+      "token": "DCTY/TTWO",
+      "verdict": "通過",
+      "reason": "最大プール PumpSwap DChXQ4… $134.7k（9プール中）／価格$0.0007123／1h出来高$10.5k／1hスパイク2.05x／押し安値$0.0006394（15分足）／24h高値$0.0007403／ATR15m 3.9%／LPロック 全体77.6%・最大100%",
+      "tags": [],
+      "detail": [
+        [
+          "mint",
+          "9hjB…pump"
+        ],
+        [
+          "2番目のプール",
+          "Meteora DCTY/SOL $30.4k"
+        ],
+        [
+          "区分",
+          "Cycle 4 の通過（Scout）"
+        ]
+      ]
+    },
+    {
+      "stage": "analyst",
+      "time": "17:44:14 JST",
+      "token": "DCTY/TTWO",
+      "verdict": "拒否",
+      "reason": "(1)RR約0.5：ストップ$0.00063（-10.5%）に対し24h高値まで+5.2% (2)売り回数が買いの2.1倍、スパイクはぎりぎり (3)相手トークンTTWOはTake-Two株のトークン化商品（Backpack Securities）で、mint・freeze権限とPermanent Controlがあり、LPも未ロック（すべてdanger）",
+      "tags": [
+        "相手トークンのリスク"
+      ],
+      "detail": [
+        [
+          "再取得",
+          "$0.0007040／1h 買い40:売り85"
+        ],
+        [
+          "補足",
+          "DCTYのUSD価格はTake-Twoの米国株価を引き継ぐため、取引時間外は値が止まり、寄り付きでギャップしうる。退出は2ホップ必要"
+        ],
+        [
+          "再審査条件",
+          "流動性$100k超のDCTY/SOLまたはDCTY/USDCプール→24h高値を15分足の確定で上抜け→押しでエントリー"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle4",
+      "time": "17:39–17:41 JST",
+      "token": "NIO/SOL",
+      "verdict": "降格",
+      "reason": "押し安値を割り込み、現在$0.001235／次のサポート$0.001102",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle4",
+      "time": "17:39–17:41 JST",
+      "token": "STONK/SOL",
+      "verdict": "降格",
+      "reason": "$0.05179／RugCheck取得成功：LPロック 全体0%、フラグなし／最大プールの値は取得できず",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle4",
+      "time": "17:39–17:41 JST",
+      "token": "PsyopAnime/SOL",
+      "verdict": "降格",
+      "reason": "$0.0006231と$0.0006125を割り込み、現在$0.0006168／1h出来高$13.5k→$3.2k",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle4",
+      "time": "17:39–17:41 JST",
+      "token": "MIM/SOL",
+      "verdict": "拒否",
+      "reason": "dangerフラグが再び表示（出たり消えたりしている）／$0.0002152／流動性$30.9k",
+      "tags": [
+        "作成者ラグ歴"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle4",
+      "time": "17:39–17:41 JST",
+      "token": "Flokimas/SOL",
+      "verdict": "降格",
+      "reason": "$0.0007282／スパイク 1h 1.22x・6h 1.65x（新たに降格）",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle4",
+      "time": "17:39–17:41 JST",
+      "token": "FARTBOY/SOL",
+      "verdict": "降格",
+      "reason": "1h出来高$1,122（新たに降格）",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle4",
+      "time": "17:39–17:41 JST",
+      "token": "参考枠",
+      "verdict": "記録",
+      "reason": "流動性$200k以上・作成7日以上（判定には使わない）：44トークンを確認、2件ヒット、どちらも本スキャンで拒否",
+      "tags": [],
+      "detail": [
+        [
+          "AVA",
+          "流動性$986k／1hスパイク3.04x／上位10ホルダー71.7%／danger"
+        ],
+        [
+          "BOME",
+          "流動性$8.4M／1hスパイク2.08x／LPロック0%／単一ホルダー28.9%"
+        ]
+      ]
+    },
+    {
+      "stage": "risk",
+      "time": "17:45:04 JST",
+      "token": "第4サイクル",
+      "verdict": "チケットなし",
+      "reason": "チケットなし。4サイクル連続で提案0件",
+      "tags": [],
+      "detail": []
+    },
+    {
+      "stage": "cycle5",
+      "time": "18:14–18:17 JST",
+      "token": "スキャン全体",
+      "verdict": "記録",
+      "reason": "83トークン＝通過1＋降格5＋拒否71＋その他6",
+      "tags": [],
+      "detail": [
+        [
+          "フラグ",
+          "消失・再出現なし"
+        ],
+        [
+          "取得エラー",
+          "0件"
+        ],
+        [
+          "ルーティン起動",
+          "18:11 JST"
+        ],
+        [
+          "まとめ",
+          "5サイクル連続で提案0件"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle5",
+      "time": "18:14–18:17 JST",
+      "token": "拒否理由",
+      "verdict": "除外",
+      "reason": "流動性なし（pump.fun未卒業）35／流動性$50k未満 31／ほかにLPロック低下・ホルダー集中が少数",
+      "tags": [
+        "流動性なし・未卒業",
+        "流動性不足"
+      ],
+      "detail": []
+    },
+    {
+      "stage": "cycle5",
+      "time": "18:14–18:17 JST",
+      "token": "DCTY/TTWO",
+      "verdict": "通過",
+      "reason": "2サイクル連続で通過／最大プール PumpSwap $133.6k／DCTY/SOLプール（Meteora 3v3sLe2m…）$31.3k／価格$0.0007010／1h出来高$10.5k／1h 買い44:売り87／スパイク2.21x／押し安値$0.0006394／24h高値$0.0007403／ATR15m 3.0%／LPロック 全体77.5%・最大100%／上位10 18.9%",
+      "tags": [],
+      "detail": [
+        [
+          "相手トークン（参考枠B）",
+          "TTWOはmint・freeze権限とPermanent Controlが残存（2cVYpagT…）。SPYx（STONKの相手）も3つとも残存"
+        ],
+        [
+          "区分",
+          "Cycle 5 の通過（Scout）"
+        ]
+      ]
+    },
+    {
+      "stage": "analyst",
+      "time": "18:19:51 JST",
+      "token": "DCTY/TTWO",
+      "verdict": "拒否",
+      "reason": "再審査の条件が2つとも未達：SOLプール$31.0k・USDCプール$1.4kで、必要な$100kに届かない／価格は24h高値の約5%下のまま",
+      "tags": [],
+      "detail": [
+        [
+          "RR",
+          "約0.55"
+        ],
+        [
+          "出来高",
+          "1h出来高はTTWOプールで$5.3k、全プール合計で約$9kに減少"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle5",
+      "time": "18:14–18:17 JST",
+      "token": "NIO/SOL",
+      "verdict": "降格",
+      "reason": "$0.001249／1hスパイク1.29x／安値$0.001156を維持",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle5",
+      "time": "18:14–18:17 JST",
+      "token": "STONK/SOL",
+      "verdict": "降格",
+      "reason": "$0.05373／1hスパイク0.47x／LPロック 全体0%／最大プール$921k",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle5",
+      "time": "18:14–18:17 JST",
+      "token": "PsyopAnime/SOL",
+      "verdict": "降格",
+      "reason": "$0.0006230／$0.0006125をいったん割ったあと回復（18:00の足は$0.0006204で確定）／1hスパイク0.18x",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle5",
+      "time": "18:14–18:17 JST",
+      "token": "MIM/SOL",
+      "verdict": "拒否",
+      "reason": "$0.00008206（-62%）／流動性$18.8k／フラグは出たまま",
+      "tags": [],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle5",
+      "time": "18:14–18:17 JST",
+      "token": "Flokimas/SOL",
+      "verdict": "降格",
+      "reason": "$0.0006539",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle5",
+      "time": "18:14–18:17 JST",
+      "token": "FARTBOY/SOL",
+      "verdict": "降格",
+      "reason": "1h出来高$862",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle5",
+      "time": "18:14–18:17 JST",
+      "token": "参考枠A",
+      "verdict": "記録",
+      "reason": "43トークンを確認、2件ヒット：AVA（2.29x）・BOME（2.13x）",
+      "tags": [],
+      "detail": [
+        [
+          "注意",
+          "15トークンはDexScreenerの30プール上限に達したため、出来高が過小計上の可能性"
+        ]
+      ]
+    },
+    {
+      "stage": "risk",
+      "time": "18:20:27 JST",
+      "token": "第5サイクル",
+      "verdict": "チケットなし",
+      "reason": "チケットなし。5サイクル連続で提案0件",
+      "tags": [],
+      "detail": []
+    },
+    {
+      "stage": "process",
+      "time": "18:20:27 JST",
+      "token": "運用変更（Head判断）",
+      "verdict": "記録",
+      "reason": "次のサイクルから有効。Analystが拒否した銘柄は、再審査の条件を満たすまでAnalystに再送しない。Scoutが条件を保持し、該当銘柄は「拒否（再審査待ち）」として報告する",
+      "tags": [],
+      "detail": [
+        [
+          "判定基準",
+          "変更なし（保留中の提案ではない）"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle6",
+      "time": "18:39–18:44 JST",
+      "token": "スキャン全体",
+      "verdict": "記録",
+      "reason": "80トークン＝通過1＋降格3＋拒否70＋その他6",
+      "tags": [],
+      "detail": [
+        [
+          "拒否70の内訳",
+          "フィルター該当66＋拒否（再審査待ち）4（DCTY・Flokimas・FARTBOY・MIM、4件とも条件未達）"
+        ],
+        [
+          "取得エラー",
+          "0件"
+        ],
+        [
+          "ルーティン起動",
+          "18:38 JST"
+        ],
+        [
+          "まとめ",
+          "6サイクル連続で提案0件"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle6",
+      "time": "18:39–18:44 JST",
+      "token": "拒否理由（フィルター）",
+      "verdict": "除外",
+      "reason": "流動性なし 39／流動性$50k未満 26／LPロック低下 2／LP大量アンロック 1／ホルダー集中 2（重複あり）",
+      "tags": [
+        "流動性なし・未卒業",
+        "流動性不足"
+      ],
+      "detail": []
+    },
+    {
+      "stage": "cycle6",
+      "time": "18:39–18:44 JST",
+      "token": "baton/PUMP",
+      "verdict": "通過",
+      "reason": "今サイクル初出／mint Hg5Ja55T…pump、作成から約90日／最大プール PumpSwap Cb7ZRgPL… $274.4k／12プール検出（30プール上限に達したため取りこぼしの可能性）／LPロック 全体64.3%・最大100%／権限なし・手数料0%／上位10 16.8%・最大単一 3.0%／全プール1h出来高$7.9k、スパイク2.02x、1h 買い4:売り4／価格$0.003494／押し安値$0.003324／直近高値$0.003525／24h高値$0.003882／ATR 15m 1.7%・1h 2.3%",
+      "tags": [],
+      "detail": [
+        [
+          "相手トークン",
+          "PUMPは権限なし（参考枠B）"
+        ],
+        [
+          "区分",
+          "Cycle 6 の通過（Scout）"
+        ]
+      ]
+    },
+    {
+      "stage": "analyst",
+      "time": "18:51:54 JST",
+      "token": "baton/PUMP",
+      "verdict": "拒否",
+      "reason": "(1)急増に実体がない：最大プールの1h取引は8件のみ (2)押し安値$0.003324へ下落中、距離2.2% (3)価格がPUMP建て (4)プールのデータが不完全",
+      "tags": [],
+      "detail": [
+        [
+          "Analyst再取得",
+          "価格$0.003396／最大プール1h出来高$2.9k／24h -10.3%"
+        ],
+        [
+          "机上の設定",
+          "ストップ$0.00330／TP1 $0.003525／TP2 $0.003882（RR TP1まで1.3、TP2まで5.0）"
+        ],
+        [
+          "再審査の条件",
+          "$0.003324を維持し、15分足が$0.003525を上抜けて確定し、最大プールの1h出来高が$10k超。$0.003324を割ったら新しい押し安値ができるまで対象外"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle6",
+      "time": "18:39–18:44 JST",
+      "token": "DCTY/TTWO",
+      "verdict": "拒否（再審査待ち）",
+      "reason": "条件未達：SOLプール$31.3k（必要$100k）／最良の確定足$0.0007171で$0.0007403に届かず／1hスパイク0.58x",
+      "tags": [],
+      "detail": [
+        [
+          "区分",
+          "Analystには回さない"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle6",
+      "time": "18:39–18:44 JST",
+      "token": "Flokimas/SOL",
+      "verdict": "拒否（再審査待ち）",
+      "reason": "条件未達：流動性$54.2k／買い売り比率4.69:1／必要な2本のうち確定は1本だけ",
+      "tags": [],
+      "detail": [
+        [
+          "区分",
+          "Analystには回さない"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle6",
+      "time": "18:39–18:44 JST",
+      "token": "FARTBOY/SOL",
+      "verdict": "拒否（再審査待ち）",
+      "reason": "条件未達：取引なし／96本中38本の足が欠落",
+      "tags": [],
+      "detail": [
+        [
+          "区分",
+          "Analystには回さない"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle6",
+      "time": "18:39–18:44 JST",
+      "token": "MIM/SOL",
+      "verdict": "拒否（再審査待ち）",
+      "reason": "条件未達：流動性$39.7k、価格$0.0003399／作成者ラグ歴フラグが18:40に再び消えたが、拒否を継続",
+      "tags": [],
+      "detail": [
+        [
+          "区分",
+          "Analystには回さない"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle6",
+      "time": "18:39–18:44 JST",
+      "token": "NIO/SOL",
+      "verdict": "降格",
+      "reason": "$0.001231、降格を継続",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle6",
+      "time": "18:39–18:44 JST",
+      "token": "STONK/SOL",
+      "verdict": "降格",
+      "reason": "$0.05698／1hスパイク1.36x、降格を継続",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle6",
+      "time": "18:39–18:44 JST",
+      "token": "PsyopAnime/SOL",
+      "verdict": "降格",
+      "reason": "$0.0006125を再び割り込み、現在$0.0005872／次のサポート$0.0004344",
+      "tags": [
+        "急増終了"
+      ],
+      "detail": [
+        [
+          "区分",
+          "追跡中"
+        ]
+      ]
+    },
+    {
+      "stage": "cycle6",
+      "time": "18:39–18:44 JST",
+      "token": "参考枠A・B",
+      "verdict": "記録",
+      "reason": "参考枠A：batonとBOME（AVAは1.43xで外れた）",
+      "tags": [],
+      "detail": [
+        [
+          "参考枠B",
+          "PUMPは3つの権限すべてなし。TTWOとSPYxは3つとも残存"
+        ]
+      ]
+    },
+    {
+      "stage": "risk",
+      "time": "18:52:36 JST",
+      "token": "第6サイクル",
+      "verdict": "チケットなし",
+      "reason": "チケットなし。6サイクル連続で提案0件",
+      "tags": [],
+      "detail": []
+    },
+    {
+      "stage": "rereview",
+      "time": "18:55 JST",
+      "token": "基準変更（ユーザー指示）",
+      "verdict": "記録",
+      "reason": "ユーザーがAnalystの判断基準を緩和した（18:55 JST）",
+      "tags": [
+        "再審査"
+      ],
+      "detail": [
+        [
+          "出来高",
+          "最大プールの1h出来高 ≥$2.5k、または24h平均の2倍以上"
+        ],
+        [
+          "下落中の銘柄",
+          "構造が健全でRR ≥1.5なら提案可"
+        ],
+        [
+          "データ欠損",
+          "拒否せず「未取得」と明記し、サイズを縮小"
+        ],
+        [
+          "安全チェック",
+          "変更なし（権限・LPロック・ホルダー集中・honeypot・相手トークン・鮮度5分・日次損失1000円・300円超は承認）"
+        ]
+      ]
+    },
+    {
+      "stage": "rereview",
+      "time": "18:55:46 JST",
+      "token": "baton/PUMP",
+      "verdict": "条件付き提案",
+      "reason": "AnalystSkepticが新基準で再審査し、条件付きで提案。当日初の提案。価格$0.003510／流動性$275.2k／1h出来高$3.0k／1h 買い5:売り3／24h -7.3%",
+      "tags": [
+        "再審査"
+      ],
+      "detail": [
+        [
+          "未取得",
+          "他の11プール／PUMP/USD換算のずれ／honeypotの売りシミュレーション"
+        ],
+        [
+          "ExitLogger記録",
+          "欠損があるためサイズは半分を推奨。旧基準なら「実需なし」で拒否していた案"
+        ]
+      ]
+    },
+    {
+      "stage": "risk",
+      "time": "18:57:28 JST",
+      "token": "P0-BATON-A",
+      "verdict": "自動OK",
+      "reason": "$0.003510でロング（発注前の再取得が$0.00360を超えたら見送り）／ストップ$0.003300／TP1 $0.003700（半分利確、ストップを建値へ）／TP2 $0.003880／1,726トークン／約971円／最大損失約100円／RR 約1.76（TP2まで）",
+      "tags": [
+        "再審査"
+      ],
+      "detail": [
+        [
+          "状態",
+          "仮想チケット記録済み・未執行"
+        ],
+        [
+          "関係",
+          "Bとどちらか一方だけ"
+        ],
+        [
+          "前提",
+          "USD/JPY 160.357／手数料 片道0.25%（仮定）／ストップのスリッページ3%"
+        ],
+        [
+          "検算メモ（ExitLogger）",
+          "名目額からの逆算ではストップまでの損失はA約58円・B約46円で、報告の約100円より小さい（手数料・スリッページ込みなら差は縮む）。どちらでも300円以下の自動OKに変わりはない"
+        ]
+      ]
+    },
+    {
+      "stage": "risk",
+      "time": "18:57:28 JST",
+      "token": "P0-BATON-B",
+      "verdict": "自動OK",
+      "reason": "$0.00340の指値ロング／ストップ$0.00330／TPはAと同じ（TP1 $0.003700、TP2 $0.003880）／15分足が$0.00330を下回って確定したら取消／2,890トークン／約1,576円／最大損失約100円／RR 約4.8",
+      "tags": [
+        "再審査"
+      ],
+      "detail": [
+        [
+          "状態",
+          "仮想チケット記録済み・未執行"
+        ],
+        [
+          "関係",
+          "Aとどちらか一方だけ"
+        ],
+        [
+          "前提",
+          "USD/JPY 160.357／手数料 片道0.25%（仮定）／ストップのスリッページ3%"
+        ]
+      ]
+    }
+  ],
+  "decision_tape_note": "判断テープ＝パイプライン各段の判断の記録。取引ではない（実約定0件）。",
+  "flow_runs": [
+    {
+      "run": "Run 1",
+      "time": "14:29–14:51 JST",
+      "steps": [
+        "150 スキャン",
+        "3 通過",
+        "1 提案／2 拒否",
+        "1 仮想チケット 自動OK（約200円）"
+      ]
+    },
+    {
+      "run": "Run 2",
+      "time": "15:36–15:41 JST",
+      "steps": [
+        "99 スキャン（新規33＋急増66）",
+        "0 通過",
+        "提案なし",
+        "P0-TEST-001 失効（損益0円）"
+      ]
+    },
+    {
+      "run": "Cycle 1",
+      "time": "15:58:54–16:00:19 JST",
+      "steps": [
+        "68 トークン（通過1＋降格3＋拒否57＋その他7）",
+        "1 通過（MIM）",
+        "Analyst 拒否（提案なし）",
+        "チケットなし"
+      ],
+      "note": "件数を訂正（16:54:43 JST）: 以前の「122」は新規ペアのトークン54件と既存プール68件の合算で、単位が混在。「64」は拒否57＋その他7。"
+    },
+    {
+      "run": "Cycle 2",
+      "time": "ルーティン起動 16:43／Scout取得 16:46–16:48／Analyst再取得 16:53:58 JST",
+      "steps": [
+        "81 トークン（通過2＋降格3＋拒否66＋その他10）",
+        "2 通過（Flokimas・FARTBOY）",
+        "Analyst 拒否2（提案なし）",
+        "チケットなし"
+      ]
+    },
+    {
+      "run": "Cycle 3",
+      "time": "ルーティン起動 17:10／Scout取得 17:11–17:14／Analyst再取得 17:16:16 JST",
+      "steps": [
+        "74 トークン（通過2＋降格3＋拒否64＋その他5）",
+        "2 通過（Flokimas・FARTBOY）",
+        "Analyst 拒否2（提案なし）",
+        "チケットなし"
+      ],
+      "end": "none",
+      "note": "3サイクル連続で提案0件。"
+    },
+    {
+      "run": "Cycle 4",
+      "time": "ルーティン起動 17:38／Scout取得 17:39–17:41／Analyst再取得 17:44:14 JST",
+      "steps": [
+        "62 トークン（通過1＋降格5＋拒否52＋その他4）",
+        "1 通過（DCTY/TTWO）",
+        "Analyst 拒否1（提案なし）",
+        "チケットなし"
+      ],
+      "end": "none",
+      "note": "4サイクル連続で提案0件。"
+    },
+    {
+      "run": "Cycle 5",
+      "time": "ルーティン起動 18:11／Scout取得 18:14–18:17／Analyst再取得 18:19:51 JST",
+      "steps": [
+        "83 トークン（通過1＋降格5＋拒否71＋その他6）",
+        "1 通過（DCTY/TTWO・2回連続）",
+        "Analyst 拒否1（提案なし）",
+        "チケットなし"
+      ],
+      "end": "none",
+      "note": "5サイクル連続で提案0件。"
+    },
+    {
+      "run": "Cycle 6",
+      "time": "ルーティン起動 18:38／Scout取得 18:39–18:44／Analyst再取得 18:51:54 JST",
+      "steps": [
+        "80 トークン（通過1＋降格3＋拒否70＋その他6）",
+        "1 通過（baton/PUMP・初出）",
+        "Analyst 拒否1（提案なし）",
+        "チケットなし"
+      ],
+      "end": "none",
+      "note": "6サイクル連続で提案0件。拒否70のうち4件は拒否（再審査待ち）：DCTY・Flokimas・FARTBOY・MIM（4件とも条件未達、Analystには回さない）。"
+    },
+    {
+      "run": "再審査（基準緩和後）",
+      "time": "18:55–18:57 JST（基準変更 18:55／Analyst再審査 18:55:46／Risk記録 18:57:28）",
+      "steps": [
+        "基準変更（ユーザー指示）18:55",
+        "baton/PUMP Analyst 条件付き提案（当日初の提案）",
+        "2 仮想チケット P0-BATON-A／B 自動OK（どちらか一方）"
+      ],
+      "end": "ticket",
+      "note": "仮想チケット記録済み・未執行。約定なし。"
+    }
+  ],
+  "data_quality_notes": [
+    {
+      "item": "STONK プール不一致",
+      "cause": "前回すべてのプールを列挙せずに判定していた",
+      "detail": "最大プールは Raydium CLMM STONK/SPYx $920k、Meteora 約$508k、以前の報告は Orca $903k",
+      "fix": "今後 ScoutFilter は全プールを列挙する"
+    },
+    {
+      "item": "NIO LPロック",
+      "cause": "『100%』は最大プール単体の値",
+      "detail": "トークン全体では 67.5%（RugCheck 15:37 JST）",
+      "fix": "今後 LPロックは全体と最大プールの両方を報告する"
+    }
+  ],
+  "auto_cycle": {
+    "label": "自動サイクル: 30分毎 16:00–21:30",
+    "note": "本日16:00–21:30 JST、30分ごとにルーティンがサイクルを実行"
+  },
+  "scout_pass_rule": {
+    "pass": "全プールの1hスパイク ≥2.0、または 6h ≥2.0 かつ 1h ≥1.0",
+    "demote": "6hのみの急増は降格"
+  },
+  "pending_proposals": [
+    {
+      "item": "スパイク判定に1h出来高の絶対下限 ≥$10k を追加",
+      "state": "人間のOK待ち",
+      "annotation": "注記：AnalystSkepticは、全プール合計ではなく最大プールの1h出来高で測ることを提案（未適用）。"
+    },
+    {
+      "item": "MIMの作成者をブラックリスト化",
+      "state": "人間のOK待ち"
+    },
+    {
+      "item": "Scoutの対象を、流動性$200k以上・作成7日以上のSolanaトークンの出来高スパイクまで広げる",
+      "state": "人間のOK待ち"
+    },
+    {
+      "item": "相手トークンがSOL・USDC・USDT以外のペアは、相手トークンもラグチェックする、またはそのペアを除外する",
+      "state": "人間のOK待ち"
+    },
+    {
+      "item": "RugCheckフラグが一度でも付いた作成者を恒久的に除外する",
+      "state": "人間のOK待ち"
+    }
+  ],
+  "process_changes": [
+    {
+      "title": "運用変更（Head判断）",
+      "effective": "次のサイクルから",
+      "detail": "Analystが拒否した銘柄は、再審査の条件を満たすまでAnalystに再送しない。Scoutが条件を保持し、該当銘柄は「拒否（再審査待ち）」として報告する。",
+      "note": "判定基準の変更ではない（保留中の提案ではない）"
+    },
+    {
+      "title": "基準変更（ユーザー指示）",
+      "effective": "18:55 JST",
+      "detail": "ユーザーがAnalystの判断基準を緩和した。",
+      "points": [
+        "最大プールの1h出来高 ≥$2.5k、または24h平均の2倍以上",
+        "下落中の銘柄でも、構造が健全でRR ≥1.5なら提案可",
+        "データ欠損は拒否せず「未取得」と明記し、サイズを縮小",
+        "安全チェックは変更なし：権限・LPロック・ホルダー集中・honeypot・相手トークン・鮮度5分・日次損失1000円・300円超は人間承認"
+      ],
+      "note": "運用変更（Head判断）とは別の変更。保留中の提案5件はそのまま人間のOK待ち。"
+    }
+  ],
+  "baton_tickets_summary": {
+    "relation_ja": "P0-BATON-A と P0-BATON-B はどちらか一方だけ",
+    "status_ja": "仮想チケット記録済み・未執行",
+    "daily_loss_realized_jpy": 0,
+    "daily_remaining_if_one_fills_jpy": "約900円",
+    "assumptions_ja": "USD/JPY 160.357／手数料 片道0.25%（仮定）／ストップのスリッページ3%",
+    "check_note_ja": "ExitLogger検算メモ（18:57:28）: 名目額から逆算したストップまでの損失はA約58円・B約46円で、報告の約100円より小さい（手数料・スリッページ込みなら差は縮む）。どちらでも300円以下の自動OKに変わりはない。trades.jsonlへの追加は約定してから。"
+  }
+}

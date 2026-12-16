@@ -1,0 +1,42 @@
+# Paper-only learning cycle. Public market data, local JSON state, no secrets.
+# Schedule is UTC. */15 lines up with the 15-minute OHLC bars the exit simulator already records.
+name: Paper learn cycle
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Do not cancel a cycle that is already running. GitHub keeps the in-progress
+# run and at most one pending run in this group; a newer pending run replaces
+# an older one that has not started. The same group is shared with the daily
+# improver so the two jobs never write state at the same time.
+concurrency:
+  group: paper-trading-state
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Run one paper learn cycle
+        env:
+          PAPER_BASE: ${{ github.workspace }}/paper-trading
+          PAPER_REPO: ${{ github.workspace }}
+          PAPER_TRADES: ${{ github.workspace }}/paper-desk/exit-logger/trades_learn.jsonl
+          PAPER_STATUS: ${{ github.workspace }}/STATUS.md
+        run: python3 paper-trading/run_learn_cycle.py
+
+      - name: Commit state to main
+        run: bash .github/scripts/commit_state.sh cycle

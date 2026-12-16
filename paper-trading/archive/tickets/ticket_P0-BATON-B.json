@@ -1,0 +1,33 @@
+{
+ "ticket_id": "P0-BATON-B",
+ "status": "VIRTUAL_TICKET_ONLY_NOT_EXECUTED",
+ "chain": "solana",
+ "venue": "pumpswap Cb7ZRgPL…",
+ "token": "baton",
+ "mint": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+ "side": "long",
+ "entry_usd": 0.0034,
+ "stop_usd": 0.0033,
+ "tp1_usd": 0.0037,
+ "tp1_action": "half off, stop to breakeven",
+ "tp2_usd": 0.00388,
+ "order_type": "limit",
+ "cancel_if_15m_close_below_usd": 0.0033,
+ "usdjpy": 160.357132,
+ "usdjpy_source": "open.er-api.com, updated Tue, 08 Dec 2026 00:02:31 +0000",
+ "assumptions": {
+  "fee_per_side": 0.0025,
+  "slippage_entry": 0.0,
+  "slippage_stop_exit": 0.03
+ },
+ "unit_risk_jpy": 0.034597051228999975,
+ "qty_by_1650jpy": 3026,
+ "risk_at_1650jpy": 104.69067701895392,
+ "qty_by_100jpy_risk": 2890,
+ "sized_qty": 2890,
+ "notional_jpy": 1575.6691790319999,
+ "risk_jpy": 99.98547805180993,
+ "daily_remaining_before": 1000,
+ "daily_remaining_after": 900.0145219481901,
+ "decision": "AUTO_OK (<=300)"
+}

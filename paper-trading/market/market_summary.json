@@ -1,0 +1,308 @@
+{
+ "NIO": {
+  "pool": "B4Wmjc6PvjCtU3qSVS3eTT9Mr4M5V5jBkRQctWANTc71",
+  "mint": "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump",
+  "dex": "NIO / SOL",
+  "fetched_at_jst": "2026-12-08T14:59:47+09:00",
+  "price_usd": 0.0014079739923033706,
+  "liquidity_usd": 139629.6459,
+  "fdv_usd": 1391584.254,
+  "volume_usd": {
+   "m5": 531.9232113617,
+   "m15": 4639.5135822997,
+   "m30": 6568.0799504192,
+   "h1": 31633.8329306064,
+   "h6": 126591.526188066,
+   "h24": 314730.033166734
+  },
+  "price_change_pct": {
+   "m5": -1.487,
+   "m15": -0.421,
+   "m30": 1.606,
+   "h1": -7.264,
+   "h6": 32.985,
+   "h24": 48.303
+  },
+  "transactions": {
+   "m5": {
+    "buys": 6,
+    "sells": 15,
+    "buyers": 6,
+    "sellers": 12
+   },
+   "m15": {
+    "buys": 22,
+    "sells": 51,
+    "buyers": 19,
+    "sellers": 32
+   },
+   "m30": {
+    "buys": 36,
+    "sells": 89,
+    "buyers": 29,
+    "sellers": 46
+   },
+   "h1": {
+    "buys": 208,
+    "sells": 229,
+    "buyers": 117,
+    "sellers": 121
+   },
+   "h6": {
+    "buys": 839,
+    "sells": 832,
+    "buyers": 353,
+    "sellers": 418
+   },
+   "h24": {
+    "buys": 2390,
+    "sells": 2179,
+    "buyers": 807,
+    "sellers": 893
+   }
+  },
+  "pool_created_at": "2026-10-21T15:58:26Z",
+  "rugcheck": {
+   "score_normalised": 1,
+   "risks": [],
+   "mint_authority": null,
+   "freeze_authority": null,
+   "rugged": false,
+   "transfer_fee_pct": 0,
+   "total_holders": 39525,
+   "lp_locked_pct": 67.13,
+   "top10_pct_raw": 26.32,
+   "top10_pct_ex_pool": 22.79,
+   "top1_pct_ex_pool": 3.23,
+   "insider_wallets_in_top20": 0,
+   "launchpad": {
+    "name": "Pump.Fun",
+    "logo": "https://api.rugcheck.xyz/public/logos/pump_fun.png",
+    "url": "https://x.com/pumpfun",
+    "platform": "pump_fun"
+   },
+   "creator_balance": 1094676997322
+  },
+  "goplus": {
+   "freezable": "0",
+   "mintable": "0",
+   "closable": "0",
+   "holder_count": "22083",
+   "non_transferable": "0",
+   "transfer_fee": {}
+  },
+  "candles_last_ts_jst": "2026-12-08T14:45+09:00",
+  "derived": {
+   "hi_usd": 0.0015850701589746631,
+   "lo_usd": 0.0008286258005168237,
+   "range_pct": 91.3,
+   "atr15m_pct": 6.1,
+   "candles": 96,
+   "vol_sum_usd": 317044
+  }
+ },
+ "STONK": {
+  "pool": "AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
+  "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+  "dex": "STONK / SOL",
+  "fetched_at_jst": "2026-12-08T14:59:53+09:00",
+  "price_usd": 0.05328084789303224,
+  "liquidity_usd": 905876.5088,
+  "fdv_usd": 41003290.3808703,
+  "volume_usd": {
+   "m5": 103.4398237501,
+   "m15": 1830.0330515286,
+   "m30": 11534.2655771589,
+   "h1": 76835.6668201076,
+   "h6": 1297261.71683296,
+   "h24": 1827007.47435688
+  },
+  "price_change_pct": {
+   "m5": 0.0,
+   "m15": 1.385,
+   "m30": 1.197,
+   "h1": 2.528,
+   "h6": 14.129,
+   "h24": 11.849
+  },
+  "transactions": {
+   "m5": {
+    "buys": 1,
+    "sells": 0,
+    "buyers": 1,
+    "sellers": 0
+   },
+   "m15": {
+    "buys": 3,
+    "sells": 15,
+    "buyers": 3,
+    "sellers": 13
+   },
+   "m30": {
+    "buys": 15,
+    "sells": 58,
+    "buyers": 14,
+    "sellers": 40
+   },
+   "h1": {
+    "buys": 124,
+    "sells": 257,
+    "buyers": 83,
+    "sellers": 144
+   },
+   "h6": {
+    "buys": 11403,
+    "sells": 10472,
+    "buyers": 2977,
+    "sellers": 2551
+   },
+   "h24": {
+    "buys": 12200,
+    "sells": 10988,
+    "buyers": 3220,
+    "sellers": 2752
+   }
+  },
+  "pool_created_at": "2026-08-05T03:58:13Z",
+  "rugcheck": {
+   "score_normalised": 1,
+   "risks": [],
+   "mint_authority": null,
+   "freeze_authority": null,
+   "rugged": false,
+   "transfer_fee_pct": 0,
+   "total_holders": 357900,
+   "lp_locked_pct": 0.0,
+   "top10_pct_raw": 20.99,
+   "top10_pct_ex_pool": 20.98,
+   "top1_pct_ex_pool": 5.87,
+   "insider_wallets_in_top20": 0,
+   "launchpad": {
+    "name": "StonkFun",
+    "logo": "https://api.rugcheck.xyz/public/logos/stonkfun.png",
+    "url": "https://www.stonkfun.xyz/",
+    "platform": "stonk_fun"
+   },
+   "creator_balance": 26285188801918
+  },
+  "goplus": {
+   "freezable": "0",
+   "mintable": "0",
+   "closable": "0",
+   "holder_count": "115694",
+   "non_transferable": "0",
+   "transfer_fee": {}
+  },
+  "candles_last_ts_jst": "2026-12-08T14:45+09:00",
+  "derived": {
+   "hi_usd": 0.0542448079071556,
+   "lo_usd": 0.04465132314461908,
+   "range_pct": 21.5,
+   "atr15m_pct": 2.1,
+   "candles": 96,
+   "vol_sum_usd": 1837539
+  }
+ },
+ "PsyopAnime": {
+  "pool": "FpyosQzp5ijfrxqqBVNm67rfam7VsbVNAm7PUf8Yvt1c",
+  "mint": "2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump",
+  "dex": "PsyopAnime / SOL",
+  "fetched_at_jst": "2026-12-08T14:59:59+09:00",
+  "price_usd": 0.000688520176079953,
+  "liquidity_usd": 136273.4905,
+  "fdv_usd": 688455.895917532,
+  "volume_usd": {
+   "m5": 2519.6372399748,
+   "m15": 39686.8802183657,
+   "m30": 58365.1244423849,
+   "h1": 100199.62385918,
+   "h6": 371856.540650757,
+   "h24": 718769.104453004
+  },
+  "price_change_pct": {
+   "m5": -2.035,
+   "m15": -1.277,
+   "m30": 9.762,
+   "h1": -13.15,
+   "h6": 48.366,
+   "h24": 102.36
+  },
+  "transactions": {
+   "m5": {
+    "buys": 39,
+    "sells": 27,
+    "buyers": 27,
+    "sellers": 21
+   },
+   "m15": {
+    "buys": 396,
+    "sells": 274,
+    "buyers": 209,
+    "sellers": 179
+   },
+   "m30": {
+    "buys": 509,
+    "sells": 407,
+    "buyers": 267,
+    "sellers": 255
+   },
+   "h1": {
+    "buys": 1208,
+    "sells": 697,
+    "buyers": 487,
+    "sellers": 403
+   },
+   "h6": {
+    "buys": 4370,
+    "sells": 2975,
+    "buyers": 1553,
+    "sellers": 1253
+   },
+   "h24": {
+    "buys": 8096,
+    "sells": 5916,
+    "buyers": 2851,
+    "sellers": 2350
+   }
+  },
+  "pool_created_at": "2026-01-10T01:04:58Z",
+  "rugcheck": {
+   "score_normalised": 1,
+   "risks": [],
+   "mint_authority": null,
+   "freeze_authority": null,
+   "rugged": false,
+   "transfer_fee_pct": 0,
+   "total_holders": 45431,
+   "lp_locked_pct": 80.06,
+   "top10_pct_raw": 29.3,
+   "top10_pct_ex_pool": 20.67,
+   "top1_pct_ex_pool": 4.46,
+   "insider_wallets_in_top20": 0,
+   "launchpad": {
+    "name": "Pump.Fun",
+    "logo": "https://api.rugcheck.xyz/public/logos/pump_fun.png",
+    "url": "https://x.com/pumpfun",
+    "platform": "pump_fun"
+   },
+   "creator_balance": 0
+  },
+  "goplus": {
+   "freezable": "0",
+   "mintable": "0",
+   "closable": "0",
+   "holder_count": "10490",
+   "non_transferable": "0",
+   "transfer_fee": {}
+  },
+  "candles_last_ts_jst": "2026-12-08T14:45+09:00",
+  "derived": {
+   "hi_usd": 0.000996065059133734,
+   "lo_usd": 0.0002926907833110012,
+   "range_pct": 240.3,
+   "atr15m_pct": 12.6,
+   "candles": 96,
+   "vol_sum_usd": 720351
+  }
+ }
+}
