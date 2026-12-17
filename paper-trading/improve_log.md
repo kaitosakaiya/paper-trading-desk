@@ -46,3 +46,8 @@
 - 変更: exit.tp2_mult  2.0 → 1.75  | 理由: TP1到達後の70% が建値止まりでTP2に届かない → TP2を0.25近づける | 根拠: {"n": 21, "sl_near_tp1_share": 0.091, "sl_instant_share": 0.273, "be_share_of_tp1": 0.7, "avg_r": -0.57}
 - メモ: ブロック中 setup:counter_trend_bounce の探索データ n=4/8 (勝率50% 平均-0.34R): 解除判断には不足
 - メモ: ブロック中 setup:volume_breakout の探索データ n=2/8 (勝率50% 平均-0.17R): 解除判断には不足
+
+## 2026-12-18  (config v3 → v3.1)
+- 本日 n=4 勝率0%(生0%) 平均-2.53R / 現世代 n=6 勝率0% 平均-2.96R / 累計 n=142 勝率38%
+- 変更: entry.blocked_flags  ["falling_24h", "rugcheck_unverified", "buy_sell_skew"] → ["falling_24h", "rugcheck_unverified"]  | 理由: 探索枠で n=8 勝率88% 平均+0.11R と好成績のためブロック解除(卒業) | 根拠: {"n": 8, "win": 0.875, "avg_r": 0.107}
+- メモ: Exit調整: 現config世代の通常取引 n=5/15 のため据え置き
