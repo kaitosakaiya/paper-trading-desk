@@ -51,3 +51,10 @@
 - 本日 n=4 勝率0%(生0%) 平均-2.53R / 現世代 n=6 勝率0% 平均-2.96R / 累計 n=142 勝率38%
 - 変更: entry.blocked_flags  ["falling_24h", "rugcheck_unverified", "buy_sell_skew"] → ["falling_24h", "rugcheck_unverified"]  | 理由: 探索枠で n=8 勝率88% 平均+0.11R と好成績のためブロック解除(卒業) | 根拠: {"n": 8, "win": 0.875, "avg_r": 0.107}
 - メモ: Exit調整: 現config世代の通常取引 n=5/15 のため据え置き
+
+## 2026-12-19  (config v3.1 → v3.2)
+- 本日 n=9 勝率22%(生22%) 平均-0.69R / 現世代 n=19 勝率11% 平均-2.06R / 累計 n=168 勝率38%
+- 変更: entry.blocked_flags  ["falling_24h", "rugcheck_unverified"] → ["falling_24h", "rugcheck_unverified", "buy_sell_skew"]  | 理由: n=22 勝率27%(上限45%) 平均-1.10R でブロック基準(n>=8, 勝率<=35%, 平均R<=-0.4)を満たす → 探索枠のみ許可 | 根拠: {"n": 22, "win": 0.273, "avg_r": -1.098, "wilson_upper": 0.447}
+- メモ: ブロック中 setup:counter_trend_bounce の探索データ n=6/8 (勝率67% 平均-0.08R): 解除判断には不足
+- メモ: ブロック中 setup:volume_breakout の探索データ n=6/8 (勝率50% 平均-0.42R): 解除判断には不足
+- メモ: Exit調整: 発動条件(TP1手前反転>=30% / 即逆行>=60%&赤字 / TP1後建値止まり>=70%)に該当なし (TP1手前0% 即逆行7% BE止まり0%)

@@ -1,5 +1,5 @@
 {
-  "config_version": "v3.1",
+  "config_version": "v3.2",
   "entry": {
     "min_liq": 15000.0,
     "min_vol_h1": 1000.0,
@@ -11,7 +11,8 @@
     ],
     "blocked_flags": [
       "falling_24h",
-      "rugcheck_unverified"
+      "rugcheck_unverified",
+      "buy_sell_skew"
     ],
     "flag_penalties": {
       "falling_24h": 0.8,
@@ -362,6 +363,36 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "from": "v3.1",
+      "to": "v3.2",
+      "kind": "auto_daily_improve",
+      "changes": [
+        {
+          "kind": "entry",
+          "param": "entry.blocked_flags",
+          "op": "add",
+          "value": "buy_sell_skew",
+          "before": [
+            "falling_24h",
+            "rugcheck_unverified"
+          ],
+          "reason": "n=22 勝率27%(上限45%) 平均-1.10R でブロック基準(n>=8, 勝率<=35%, 平均R<=-0.4)を満たす → 探索枠のみ許可",
+          "evidence": {
+            "n": 22,
+            "win": 0.273,
+            "avg_r": -1.098,
+            "wilson_upper": 0.447
+          },
+          "after": [
+            "falling_24h",
+            "rugcheck_unverified",
+            "buy_sell_skew"
+          ]
+        }
+      ]
     }
   ],
   "_doc": {
@@ -371,7 +402,7 @@
     "exploration": "Blocked setup_types/flags still get <=max_share (20%) of the last share_window(40) entries, max 1 per run, at risk_mult 0.5R, tagged exploration=true so blocked patterns can be re-evaluated (graduation needs n>=8 and positive expectancy).",
     "data_first": "v1.1: data-first. Safety unchanged (RugCheck, price sanity, SL/TP, 15m OHLC sim, cost model impact_v1, daily loss guard). Blocked patterns still blocked for the normal flow but get <=50% exploration share at 0.5R."
   },
-  "last_improve_date": "2026-12-18",
+  "last_improve_date": "2026-12-19",
   "limits": {
     "max_new_per_run": 8,
     "max_open_positions": 150
