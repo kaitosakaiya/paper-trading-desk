@@ -1,15 +1,15 @@
 {
-  "generated_at_jst": "2026-12-19 20:51 JST",
+  "generated_at_jst": "2026-12-20 01:40 JST",
   "mode": "paper",
   "learning_mode": "100m_high_volume",
   "overall": {
-    "n": 183,
-    "wins": 70,
-    "losses": 113,
-    "win_rate": 0.383,
-    "raw_win_rate": 0.42,
-    "avg_r": -0.662,
-    "total_pnl_jpy": -3958136.85
+    "n": 186,
+    "wins": 71,
+    "losses": 115,
+    "win_rate": 0.382,
+    "raw_win_rate": 0.418,
+    "avg_r": -0.669,
+    "total_pnl_jpy": -4009025.35
   },
   "by_setup_type": {
     "new_pair_momentum": {
@@ -22,22 +22,22 @@
       "total_pnl_jpy": -1177545.2
     },
     "counter_trend_bounce": {
-      "n": 13,
+      "n": 14,
       "wins": 5,
-      "losses": 8,
-      "win_rate": 0.385,
-      "raw_win_rate": 0.667,
-      "avg_r": -0.478,
-      "total_pnl_jpy": -337637.99
+      "losses": 9,
+      "win_rate": 0.357,
+      "raw_win_rate": 0.571,
+      "avg_r": -0.577,
+      "total_pnl_jpy": -372339.63
     },
     "trend_continuation": {
-      "n": 44,
-      "wins": 18,
+      "n": 45,
+      "wins": 19,
       "losses": 26,
-      "win_rate": 0.409,
-      "raw_win_rate": 0.467,
-      "avg_r": -0.523,
-      "total_pnl_jpy": -1270594.5
+      "win_rate": 0.422,
+      "raw_win_rate": 0.484,
+      "avg_r": -0.505,
+      "total_pnl_jpy": -1259383.09
     },
     "dip_rebound": {
       "n": 20,
@@ -49,13 +49,13 @@
       "total_pnl_jpy": -331198.95
     },
     "volume_breakout": {
-      "n": 9,
+      "n": 10,
       "wins": 4,
-      "losses": 5,
-      "win_rate": 0.444,
-      "raw_win_rate": 0.571,
-      "avg_r": -0.907,
-      "total_pnl_jpy": -302917.12
+      "losses": 6,
+      "win_rate": 0.4,
+      "raw_win_rate": 0.5,
+      "avg_r": -0.98,
+      "total_pnl_jpy": -330315.39
     },
     "uncategorized": {
       "n": 38,
@@ -78,49 +78,49 @@
       "total_pnl_jpy": -1267231.69
     },
     "high_volatility": {
-      "n": 82,
+      "n": 83,
       "wins": 27,
-      "losses": 55,
-      "win_rate": 0.329,
-      "raw_win_rate": 0.373,
-      "avg_r": -1.007,
-      "total_pnl_jpy": -2024262.66
+      "losses": 56,
+      "win_rate": 0.325,
+      "raw_win_rate": 0.365,
+      "avg_r": -1.015,
+      "total_pnl_jpy": -2051660.93
     },
     "thin_liquidity": {
-      "n": 91,
+      "n": 93,
       "wins": 33,
-      "losses": 58,
-      "win_rate": 0.363,
-      "raw_win_rate": 0.377,
-      "avg_r": -0.851,
-      "total_pnl_jpy": -1274314.08
+      "losses": 60,
+      "win_rate": 0.355,
+      "raw_win_rate": 0.365,
+      "avg_r": -0.87,
+      "total_pnl_jpy": -1336413.99
     },
     "falling_24h": {
-      "n": 26,
+      "n": 27,
       "wins": 8,
-      "losses": 18,
-      "win_rate": 0.308,
-      "raw_win_rate": 0.429,
-      "avg_r": -0.72,
-      "total_pnl_jpy": -798608.08
+      "losses": 19,
+      "win_rate": 0.296,
+      "raw_win_rate": 0.4,
+      "avg_r": -0.762,
+      "total_pnl_jpy": -833309.72
     },
     "buy_sell_skew": {
-      "n": 41,
+      "n": 42,
       "wins": 17,
-      "losses": 24,
-      "win_rate": 0.415,
-      "raw_win_rate": 0.471,
-      "avg_r": -0.88,
-      "total_pnl_jpy": -1202508.1
+      "losses": 25,
+      "win_rate": 0.405,
+      "raw_win_rate": 0.457,
+      "avg_r": -0.903,
+      "total_pnl_jpy": -1237209.74
     },
     "low_1h_vol": {
-      "n": 24,
-      "wins": 11,
-      "losses": 13,
-      "win_rate": 0.458,
-      "raw_win_rate": 0.588,
-      "avg_r": -0.551,
-      "total_pnl_jpy": -478229.1
+      "n": 26,
+      "wins": 12,
+      "losses": 14,
+      "win_rate": 0.462,
+      "raw_win_rate": 0.579,
+      "avg_r": -0.57,
+      "total_pnl_jpy": -501719.33
     },
     "rugcheck_unverified": {
       "n": 3,
@@ -132,13 +132,13 @@
       "total_pnl_jpy": -346802.11
     },
     "non_sol_quote": {
-      "n": 34,
-      "wins": 13,
-      "losses": 21,
-      "win_rate": 0.382,
-      "raw_win_rate": 0.429,
-      "avg_r": -0.469,
-      "total_pnl_jpy": -497070.6
+      "n": 36,
+      "wins": 14,
+      "losses": 22,
+      "win_rate": 0.389,
+      "raw_win_rate": 0.433,
+      "avg_r": -0.487,
+      "total_pnl_jpy": -520560.83
     }
   },
   "by_config_version": {
@@ -206,20 +206,20 @@
       "total_pnl_jpy": -463083.2
     },
     "v3.2": {
-      "n": 6,
-      "wins": 3,
-      "losses": 3,
-      "win_rate": 0.5,
-      "raw_win_rate": 0.5,
-      "avg_r": -1.147,
-      "total_pnl_jpy": -142672.74
+      "n": 9,
+      "wins": 4,
+      "losses": 5,
+      "win_rate": 0.444,
+      "raw_win_rate": 0.444,
+      "avg_r": -1.124,
+      "total_pnl_jpy": -193561.24
     }
   },
   "config_version_in_effect": "v3.2",
-  "open_positions": 16,
-  "cash_jpy": 92295837.38,
-  "open_risk_jpy": 645792.49,
-  "unrealized_jpy_est": 24079.32,
+  "open_positions": 15,
+  "cash_jpy": 92778546.92,
+  "open_risk_jpy": 590756.8,
+  "unrealized_jpy_est": 24654.76,
   "daily_pnl": {
     "2026-12-13": -772446.12,
     "2026-12-14": -565977.59,
@@ -227,46 +227,47 @@
     "2026-12-16": -147886.24,
     "2026-12-17": -890458.5,
     "2026-12-18": -603451.45,
-    "2026-12-19": -317947.95
+    "2026-12-19": -317947.95,
+    "2026-12-20": -50888.5
   },
   "last_run": {
-    "at": "2026-12-19 20:51 JST",
-    "usdjpy": 161.557492,
-    "exits_checked": 19,
-    "exit_fallbacks": 15,
+    "at": "2026-12-20 01:40 JST",
+    "usdjpy": 161.702652,
+    "exits_checked": 18,
+    "exit_fallbacks": 16,
     "closed": 3,
     "scan": {
-      "scanned_mints": 169,
-      "pairs_found": 134,
-      "passed_filters": 24,
+      "scanned_mints": 139,
+      "pairs_found": 88,
+      "passed_filters": 20,
       "rejected": {
-        "liq": 60,
-        "vol": 34,
-        "symbol": 15,
+        "liq": 22,
+        "vol": 28,
+        "symbol": 17,
         "no_setup": 0,
         "no_price": 1,
         "max_h1": 0,
-        "price_mismatch": 0,
+        "price_mismatch": 1,
         "no_ohlcv": 0,
         "stale_ohlcv": 0,
-        "rate_limited": 2,
-        "blocked_to_explore": 19
+        "rate_limited": 0,
+        "blocked_to_explore": 16
       },
       "rugcheck_scam": 1,
       "rugcheck_unverified": 0,
-      "explore_allowed": 2,
-      "explore_picked": 2,
+      "explore_allowed": 0,
+      "explore_picked": 0,
       "config_version": "v3.2"
     },
-    "opened": 4,
+    "opened": 2,
     "skipped": [],
-    "http_calls": 52,
-    "http_errors": 9,
-    "http_429": 9,
+    "http_calls": 43,
+    "http_errors": 3,
+    "http_429": 3,
     "ohlc_cache_hits": 0,
-    "ohlc_not_due": 4,
+    "ohlc_not_due": 2,
     "exit_gecko_paused": 1,
-    "open_after": 16,
-    "elapsed_sec": 25.1
+    "open_after": 15,
+    "elapsed_sec": 16.9
   }
 }
