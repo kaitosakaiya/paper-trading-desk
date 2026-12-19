@@ -2,33 +2,34 @@
 
 Paper only. Simulated fills against public market data. No wallets, no exchange keys, no real orders.
 
-- Last run: 2026-12-19 14:58 JST
+- Last run: 2026-12-19 20:51 JST
 - Config: v3.2
-- Open positions: 15 / 150
-- Cumulative closes: 180
-- Win rate (cost-inclusive): 37.2%
-- Avg R: -0.680
-- Total PnL: -4013843 JPY
-- Cash: 92,677,998 JPY
-- This run: closed 2, opened 5, exit fallbacks 12, HTTP errors 42, HTTP 429 42, elapsed 56.0s
+- Open positions: 16 / 150
+- Cumulative closes: 183
+- Win rate (cost-inclusive): 38.3%
+- Avg R: -0.662
+- Total PnL: -3958137 JPY
+- Cash: 92,295,837 JPY
+- This run: closed 3, opened 4, exit fallbacks 15, HTTP errors 9, HTTP 429 9, elapsed 25.1s
 
 ## Open positions
 
 | Token | Setup | Opened (JST) | Risk JPY | Unrealized JPY | Exploration |
 | --- | --- | --- | ---: | ---: | --- |
-| TRUMP | uncategorized | 2026-12-18 01:49 JST | 50000 | -18574 | yes |
-| USELESS | uncategorized | 2026-12-18 09:25 JST | 50000 | +21810 | yes |
-| CATE | uncategorized | 2026-12-18 09:25 JST | 50000 | +24875 | yes |
-| 67 | uncategorized | 2026-12-18 09:25 JST | 34891 | +9275 | yes |
-| Punch | volume_breakout | 2026-12-18 21:11 JST | 50000 | +36407 | yes |
+| TRUMP | uncategorized | 2026-12-18 01:49 JST | 50000 | -17368 | yes |
+| USELESS | uncategorized | 2026-12-18 09:25 JST | 50000 | +12450 | yes |
+| CATE | uncategorized | 2026-12-18 09:25 JST | 50000 | +26870 | yes |
+| Punch | volume_breakout | 2026-12-18 21:11 JST | 50000 | +30718 | yes |
 | SOLANA | uncategorized | 2026-12-18 21:11 JST | 50000 | -6056 | yes |
-| DMR | trend_continuation | 2026-12-19 02:44 JST | 19713 | +1399 | no |
-| ANSEM | volume_breakout | 2026-12-19 06:21 JST | 50000 | +25232 | yes |
-| CBUCKS | trend_continuation | 2026-12-19 09:50 JST | 43073 | +9510 | no |
-| SAKURA  | dip_rebound | 2026-12-19 09:50 JST | 31597 | -17658 | no |
-| SOL-USDC | uncategorized | 2026-12-19 14:58 JST | 50000 | +0 | yes |
-| three | volume_breakout | 2026-12-19 14:58 JST | 50000 | +0 | yes |
-| ZOGE | counter_trend_bounce | 2026-12-19 14:58 JST | 18705 | +0 | yes |
-| EARTH | uncategorized | 2026-12-19 14:58 JST | 10521 | +0 | yes |
-| AgenC | trend_continuation | 2026-12-19 14:58 JST | 53381 | +0 | no |
+| DMR | trend_continuation | 2026-12-19 02:44 JST | 19713 | -6149 | no |
+| ANSEM | volume_breakout | 2026-12-19 06:21 JST | 50000 | +22857 | yes |
+| CBUCKS | trend_continuation | 2026-12-19 09:50 JST | 43073 | +8031 | no |
+| SAKURA  | dip_rebound | 2026-12-19 09:50 JST | 31597 | -19822 | no |
+| SOL-USDC | uncategorized | 2026-12-19 14:58 JST | 50000 | -4425 | yes |
+| ZOGE | counter_trend_bounce | 2026-12-19 14:58 JST | 18705 | -14555 | yes |
+| EARTH | uncategorized | 2026-12-19 14:58 JST | 10521 | -8473 | yes |
+| Achi | volume_breakout | 2026-12-19 20:51 JST | 16735 | +0 | yes |
+| SOLANA | uncategorized | 2026-12-19 20:51 JST | 50000 | +0 | yes |
+| WHOSRIGHT | new_pair_momentum | 2026-12-19 20:51 JST | 10919 | +0 | no |
+| FODF | trend_continuation | 2026-12-19 20:51 JST | 94529 | +0 | no |
 
