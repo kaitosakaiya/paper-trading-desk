@@ -58,3 +58,9 @@
 - メモ: ブロック中 setup:counter_trend_bounce の探索データ n=6/8 (勝率67% 平均-0.08R): 解除判断には不足
 - メモ: ブロック中 setup:volume_breakout の探索データ n=6/8 (勝率50% 平均-0.42R): 解除判断には不足
 - メモ: Exit調整: 発動条件(TP1手前反転>=30% / 即逆行>=60%&赤字 / TP1後建値止まり>=70%)に該当なし (TP1手前0% 即逆行7% BE止まり0%)
+
+## 2026-12-20  (config v3.2 → v3.3)
+- 本日 n=3 勝率33%(生33%) 平均-1.08R / 現世代 n=34 勝率29% 平均-1.60R / 累計 n=186 勝率38%
+- 変更: entry.blocked_flags  ["falling_24h", "rugcheck_unverified", "buy_sell_skew"] → ["falling_24h", "rugcheck_unverified", "buy_sell_skew", "high_volatility"]  | 理由: n=37 勝率32%(上限46%) 平均-1.31R でブロック基準(n>=8, 勝率<=35%, 平均R<=-0.4)を満たす → 探索枠のみ許可 | 根拠: {"n": 37, "win": 0.324, "avg_r": -1.306, "wilson_upper": 0.459}
+- メモ: ブロック中 setup:counter_trend_bounce の探索データ n=7/8 (勝率57% 平均-0.33R): 解除判断には不足
+- メモ: Exit調整: 発動条件(TP1手前反転>=30% / 即逆行>=60%&赤字 / TP1後建値止まり>=70%)に該当なし (TP1手前0% 即逆行6% BE止まり0%)
