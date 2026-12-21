@@ -70,3 +70,10 @@
 - 変更: entry.blocked_setup_types  ["counter_trend_bounce", "volume_breakout", "uncategorized"] → ["counter_trend_bounce", "volume_breakout", "uncategorized", "new_pair_momentum"]  | 理由: n=39 勝率31%(上限44%) 平均-1.29R でブロック基準(n>=8, 勝率<=35%, 平均R<=-0.4)を満たす → 探索枠のみ許可 | 根拠: {"n": 39, "win": 0.308, "avg_r": -1.288, "wilson_upper": 0.438}
 - メモ: ブロック中 setup:counter_trend_bounce の探索データ n=7/8 (勝率57% 平均-0.33R): 解除判断には不足
 - メモ: Exit調整: 発動条件(TP1手前反転>=30% / 即逆行>=60%&赤字 / TP1後建値止まり>=70%)に該当なし (TP1手前0% 即逆行14% BE止まり14%)
+
+## 2026-12-22  (config v3.4 → v3.4)
+- 本日 n=5 勝率0%(生0%) 平均-1.07R / 現世代 n=68 勝率32% 平均-1.26R / 累計 n=220 勝率38%
+- 変更なし
+- メモ: ブロック中 setup:counter_trend_bounce の探索データ n=7/8 (勝率57% 平均-0.33R): 解除判断には不足
+- メモ: setup:dip_rebound は不調だが、許可するsetupが2未満になるためブロックせず
+- メモ: Exit調整: 発動条件(TP1手前反転>=30% / 即逆行>=60%&赤字 / TP1後建値止まり>=70%)に該当なし (TP1手前0% 即逆行14% BE止まり12%)
