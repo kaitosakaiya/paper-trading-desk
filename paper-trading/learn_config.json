@@ -468,7 +468,7 @@
     "exploration": "Blocked setup_types/flags still get <=max_share (20%) of the last share_window(40) entries, max 1 per run, at risk_mult 0.5R, tagged exploration=true so blocked patterns can be re-evaluated (graduation needs n>=8 and positive expectancy).",
     "data_first": "v1.1: data-first. Safety unchanged (RugCheck, price sanity, SL/TP, 15m OHLC sim, cost model impact_v1, daily loss guard). Blocked patterns still blocked for the normal flow but get <=50% exploration share at 0.5R."
   },
-  "last_improve_date": "2026-12-24",
+  "last_improve_date": "2026-12-25",
   "limits": {
     "max_new_per_run": 8,
     "max_open_positions": 150
