@@ -1,15 +1,15 @@
 {
-  "generated_at_jst": "2026-12-24 07:04 JST",
+  "generated_at_jst": "2026-12-24 11:40 JST",
   "mode": "paper",
   "learning_mode": "100m_high_volume",
   "overall": {
-    "n": 247,
+    "n": 248,
     "wins": 92,
-    "losses": 155,
-    "win_rate": 0.372,
-    "raw_win_rate": 0.4,
-    "avg_r": -0.736,
-    "total_pnl_jpy": -5542719.66
+    "losses": 156,
+    "win_rate": 0.371,
+    "raw_win_rate": 0.398,
+    "avg_r": -0.739,
+    "total_pnl_jpy": -5563808.57
   },
   "by_setup_type": {
     "new_pair_momentum": {
@@ -40,13 +40,13 @@
       "total_pnl_jpy": -2162590.7
     },
     "dip_rebound": {
-      "n": 28,
+      "n": 29,
       "wins": 8,
-      "losses": 20,
-      "win_rate": 0.286,
-      "raw_win_rate": 0.211,
-      "avg_r": -0.682,
-      "total_pnl_jpy": -525212.74
+      "losses": 21,
+      "win_rate": 0.276,
+      "raw_win_rate": 0.2,
+      "avg_r": -0.711,
+      "total_pnl_jpy": -546301.65
     },
     "volume_breakout": {
       "n": 16,
@@ -87,13 +87,13 @@
       "total_pnl_jpy": -2324415.27
     },
     "thin_liquidity": {
-      "n": 125,
+      "n": 126,
       "wins": 43,
-      "losses": 82,
-      "win_rate": 0.344,
-      "raw_win_rate": 0.347,
-      "avg_r": -0.987,
-      "total_pnl_jpy": -1815579.67
+      "losses": 83,
+      "win_rate": 0.341,
+      "raw_win_rate": 0.344,
+      "avg_r": -0.991,
+      "total_pnl_jpy": -1836668.58
     },
     "falling_24h": {
       "n": 27,
@@ -224,20 +224,20 @@
       "total_pnl_jpy": -300419.13
     },
     "v3.4": {
-      "n": 29,
+      "n": 30,
       "wins": 9,
-      "losses": 20,
-      "win_rate": 0.31,
-      "raw_win_rate": 0.345,
-      "avg_r": -1.026,
-      "total_pnl_jpy": -509471.57
+      "losses": 21,
+      "win_rate": 0.3,
+      "raw_win_rate": 0.333,
+      "avg_r": -1.042,
+      "total_pnl_jpy": -530560.48
     }
   },
   "config_version_in_effect": "v3.4",
-  "open_positions": 13,
-  "cash_jpy": 88567950.36,
-  "open_risk_jpy": 697721.5,
-  "unrealized_jpy_est": -58176.53,
+  "open_positions": 15,
+  "cash_jpy": 86818537.32,
+  "open_risk_jpy": 901897.38,
+  "unrealized_jpy_est": 8583.62,
   "daily_pnl": {
     "2026-12-13": -772446.12,
     "2026-12-14": -565977.59,
@@ -250,30 +250,30 @@
     "2026-12-21": -851447.65,
     "2026-12-22": -232176.32,
     "2026-12-23": -354283.73,
-    "2026-12-24": -58369.6
+    "2026-12-24": -79458.51
   },
   "last_run": {
-    "at": "2026-12-24 07:04 JST",
+    "at": "2026-12-24 11:40 JST",
     "usdjpy": 161.641948,
-    "exits_checked": 14,
-    "exit_fallbacks": 10,
+    "exits_checked": 16,
+    "exit_fallbacks": 12,
     "closed": 1,
     "scan": {
-      "scanned_mints": 169,
-      "pairs_found": 135,
-      "passed_filters": 35,
+      "scanned_mints": 196,
+      "pairs_found": 154,
+      "passed_filters": 58,
       "rejected": {
-        "liq": 52,
-        "vol": 26,
-        "symbol": 22,
+        "liq": 51,
+        "vol": 35,
+        "symbol": 7,
         "no_setup": 0,
-        "no_price": 0,
+        "no_price": 3,
         "max_h1": 0,
         "price_mismatch": 0,
         "no_ohlcv": 0,
         "stale_ohlcv": 0,
         "rate_limited": 0,
-        "blocked_to_explore": 33
+        "blocked_to_explore": 49
       },
       "rugcheck_scam": 0,
       "rugcheck_unverified": 0,
@@ -281,15 +281,15 @@
       "explore_picked": 0,
       "config_version": "v3.4"
     },
-    "opened": 2,
+    "opened": 3,
     "skipped": [],
-    "http_calls": 36,
+    "http_calls": 40,
     "http_errors": 3,
     "http_429": 3,
     "ohlc_cache_hits": 0,
-    "ohlc_not_due": 2,
+    "ohlc_not_due": 3,
     "exit_gecko_paused": 1,
-    "open_after": 13,
-    "elapsed_sec": 19.6
+    "open_after": 15,
+    "elapsed_sec": 18.5
   }
 }
