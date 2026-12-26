@@ -2,7 +2,7 @@
   "mode": "paper",
   "learning_mode": "100m_high_volume",
   "initial_capital_jpy": 100000000,
-  "cash_jpy": 87227927.63,
+  "cash_jpy": 88664332.37,
   "daily_loss_limit_jpy": 10000000,
   "unit_risk_jpy": 100000,
   "max_open_positions": 20,
@@ -28105,7 +28105,7 @@
     {
       "position_id": "POS-L202612241826-FARTCOIN-01",
       "trade_id": "L202612241826-FARTCOIN-01",
-      "status": "OPEN",
+      "status": "CLOSED",
       "mode": "paper",
       "config_version": "v3.4",
       "exploration": false,
@@ -28124,7 +28124,7 @@
       "timeout_sec": 172800.0,
       "tp1_r": 0.843,
       "raw_cost_usd": 5660.689305674298,
-      "raw_proceeds_usd": 0.0,
+      "raw_proceeds_usd": 5655.247669543953,
       "opened_at_ts": 1798104401.559725,
       "opened_at_jst": "2026-12-24 18:26 JST",
       "chain": "solana",
@@ -28137,7 +28137,7 @@
       "setup_type": "trend_continuation",
       "skeptic_flags": [],
       "qty": 84173.818672,
-      "remaining_qty": 84173.818672,
+      "remaining_qty": 0.0,
       "spot_price_at_fill_usd": 0.06725,
       "entry_fill_price_usd": 0.06771362753257779,
       "stop_usd": 0.061802750000000004,
@@ -28148,15 +28148,15 @@
       "tp1_hit": false,
       "stop_pct": 8.1,
       "cost_basis_jpy": 923697.08,
-      "proceeds_jpy": 0.0,
+      "proceeds_jpy": 905062.43,
       "risk_jpy": 100000.0,
       "target_risk_jpy": 100000.0,
       "size_capped_by_pool": false,
       "notional_usd": 5713.96,
       "pool_liquidity_usd": 3948713.37,
       "usdjpy_at_entry": 161.641948,
-      "mfe_r": 0.24808033313840666,
-      "mae_r": 0.3694252707051914,
+      "mfe_r": 0.36464916165189826,
+      "mae_r": 0.4412906107665555,
       "features": {
         "liq_usd": 3948713.4,
         "fdv_usd": 67250335.0,
@@ -28203,13 +28203,22 @@
         "age_h": 19131.3,
         "score": 7.11
       },
-      "last_checked_ts": 1798104600,
+      "last_checked_ts": 1798276500,
       "last_checked_at": "2026-12-26 17:18 JST",
-      "max_high_usd": 0.06918,
-      "min_low_usd": 0.06553,
-      "mfe_ts": 1798249761.9815977,
-      "last_close_usd": 0.06671,
-      "unrealized_jpy": -16667.96
+      "max_high_usd": 0.06986902406945932,
+      "min_low_usd": 0.06510521277606023,
+      "mfe_ts": 1798247700,
+      "last_close_usd": 0.06718535239063762,
+      "unrealized_jpy": -16667.96,
+      "exit_fee_jpy": 2268.5297710578075,
+      "exit_slip_jpy": 8139.2497965729635,
+      "n_sales": 1,
+      "last_exit_fill_usd": 0.06658807460788486,
+      "closed_at_ts": 1798277400,
+      "closed_at_jst": "2026-12-26 18:30 JST",
+      "exit_reason": "timeout_48h",
+      "realized_pnl_jpy": -18634.65,
+      "result_r": -0.186
     },
     {
       "position_id": "POS-L202612241826-RYOSHI-02",
@@ -28338,7 +28347,7 @@
     {
       "position_id": "POS-L202612241826-1WIN-03",
       "trade_id": "L202612241826-1WIN-03",
-      "status": "OPEN",
+      "status": "CLOSED",
       "mode": "paper",
       "config_version": "v3.4",
       "exploration": false,
@@ -28357,7 +28366,7 @@
       "timeout_sec": 172800.0,
       "tp1_r": 0.616,
       "raw_cost_usd": 4650.032391851126,
-      "raw_proceeds_usd": 0.0,
+      "raw_proceeds_usd": 4273.379768104323,
       "opened_at_ts": 1798104401.5599287,
       "opened_at_jst": "2026-12-24 18:26 JST",
       "chain": "solana",
@@ -28370,7 +28379,7 @@
       "setup_type": "trend_continuation",
       "skeptic_flags": [],
       "qty": 182640.706671,
-      "remaining_qty": 182640.706671,
+      "remaining_qty": 0.0,
       "spot_price_at_fill_usd": 0.02546,
       "entry_fill_price_usd": 0.02595012402304536,
       "stop_usd": 0.02339774,
@@ -28381,7 +28390,7 @@
       "tp1_hit": false,
       "stop_pct": 8.1,
       "cost_basis_jpy": 768106.03,
-      "proceeds_jpy": 0.0,
+      "proceeds_jpy": 669148.7,
       "risk_jpy": 100000.0,
       "target_risk_jpy": 100000.0,
       "size_capped_by_pool": false,
@@ -28389,7 +28398,7 @@
       "pool_liquidity_usd": 623396.89,
       "usdjpy_at_entry": 161.641948,
       "mfe_r": 0.0,
-      "mae_r": 0.8423983239324434,
+      "mae_r": 1.3059459150167334,
       "features": {
         "liq_usd": 623396.9,
         "fdv_usd": 25449126.0,
@@ -28436,12 +28445,21 @@
         "age_h": 1236.6,
         "score": 4.66
       },
-      "last_checked_ts": 1798104600,
+      "last_checked_ts": 1798118100,
       "last_checked_at": "2026-12-26 17:18 JST",
-      "max_high_usd": 0.02454,
-      "min_low_usd": 0.0238,
-      "last_close_usd": 0.02454,
-      "unrealized_jpy": -44127.99
+      "max_high_usd": 0.025687630898336606,
+      "min_low_usd": 0.022616848534595297,
+      "last_close_usd": 0.023180052673559232,
+      "unrealized_jpy": -44127.99,
+      "exit_fee_jpy": 1677.267274384213,
+      "exit_slip_jpy": 20928.006207836064,
+      "n_sales": 1,
+      "last_exit_fill_usd": 0.022689958365,
+      "closed_at_ts": 1798119000,
+      "closed_at_jst": "2026-12-24 22:30 JST",
+      "exit_reason": "stop_loss",
+      "realized_pnl_jpy": -98957.33,
+      "result_r": -0.99
     },
     {
       "position_id": "POS-L202612250146-KEKIUS-01",
@@ -29606,7 +29624,7 @@
       "pool_liquidity_usd": 8737860.14,
       "usdjpy_at_entry": 161.81486,
       "mfe_r": 0.0,
-      "mae_r": 0.5061216397131779,
+      "mae_r": 0.6178364893819452,
       "features": {
         "liq_usd": 8737860.1,
         "fdv_usd": 30745220.0,
@@ -29654,11 +29672,11 @@
         "score": 8.27
       },
       "last_checked_ts": 1798190100,
-      "last_checked_at": "2026-12-26 17:18 JST",
+      "last_checked_at": "2026-12-27 00:06 JST",
       "max_high_usd": 0.0004371,
-      "min_low_usd": 0.0004287,
-      "last_close_usd": 0.0004287,
-      "unrealized_jpy": -45145.29
+      "min_low_usd": 0.0004244,
+      "last_close_usd": 0.0004244,
+      "unrealized_jpy": -54428.01
     },
     {
       "position_id": "POS-L202612251808-NOAF-02",
@@ -29715,7 +29733,7 @@
       "notional_usd": 3962.78,
       "pool_liquidity_usd": 396278.47,
       "usdjpy_at_entry": 161.81486,
-      "mfe_r": 0.15585317460317394,
+      "mfe_r": 0.3604662698412693,
       "mae_r": 0.030158730158731734,
       "features": {
         "liq_usd": 396278.5,
@@ -29766,12 +29784,12 @@
         "score": 5.87
       },
       "last_checked_ts": 1798190100,
-      "last_checked_at": "2026-12-26 17:18 JST",
-      "max_high_usd": 0.01598,
+      "last_checked_at": "2026-12-27 00:06 JST",
+      "max_high_usd": 0.01631,
       "min_low_usd": 0.01568,
-      "last_close_usd": 0.01598,
-      "unrealized_jpy": 7398.16,
-      "mfe_ts": 1798273113.941132
+      "last_close_usd": 0.01631,
+      "unrealized_jpy": 20627.97,
+      "mfe_ts": 1798297600.6342938
     },
     {
       "position_id": "POS-L202612260138-SOLANA-01",
@@ -29879,11 +29897,11 @@
         "score": 18.04
       },
       "last_checked_ts": 1798217100,
-      "last_checked_at": "2026-12-26 17:18 JST",
+      "last_checked_at": "2026-12-27 00:06 JST",
       "max_high_usd": 56.31,
       "min_low_usd": 56.31,
       "last_close_usd": 56.31,
-      "unrealized_jpy": -4419.13
+      "unrealized_jpy": -4539.99
     },
     {
       "position_id": "POS-L202612260138-SANT-02",
@@ -30482,12 +30500,12 @@
         "score": 6.7
       },
       "last_checked_ts": 1798235100,
-      "last_checked_at": "2026-12-26 17:18 JST",
+      "last_checked_at": "2026-12-27 00:06 JST",
       "max_high_usd": 0.0189,
       "min_low_usd": 0.01759,
       "mfe_ts": 1798249762.8592854,
-      "last_close_usd": 0.01759,
-      "unrealized_jpy": -15931.9
+      "last_close_usd": 0.01773,
+      "unrealized_jpy": -10285.9
     },
     {
       "position_id": "POS-L202612260638-1-03",
@@ -30718,11 +30736,11 @@
         "score": 18.13
       },
       "last_checked_ts": 1798250400,
-      "last_checked_at": "2026-12-26 17:18 JST",
+      "last_checked_at": "2026-12-27 00:06 JST",
       "max_high_usd": 1.0002,
       "min_low_usd": 1.0002,
       "last_close_usd": 1.0002,
-      "unrealized_jpy": -4424.85
+      "unrealized_jpy": -4545.68
     },
     {
       "position_id": "POS-L202612261049-SOLUSD1-02",
@@ -30830,11 +30848,11 @@
         "score": 17.79
       },
       "last_checked_ts": 1798250400,
-      "last_checked_at": "2026-12-26 17:18 JST",
+      "last_checked_at": "2026-12-27 00:06 JST",
       "max_high_usd": 1.0002,
       "min_low_usd": 1.0002,
       "last_close_usd": 1.0002,
-      "unrealized_jpy": -4428.54
+      "unrealized_jpy": -4549.35
     },
     {
       "position_id": "POS-L202612261049-USDCSOL-03",
@@ -30942,11 +30960,11 @@
         "score": 17.79
       },
       "last_checked_ts": 1798250400,
-      "last_checked_at": "2026-12-26 17:18 JST",
+      "last_checked_at": "2026-12-27 00:06 JST",
       "max_high_usd": 1.0002,
       "min_low_usd": 1.0002,
       "last_close_usd": 1.0002,
-      "unrealized_jpy": -4428.54
+      "unrealized_jpy": -4549.35
     },
     {
       "position_id": "POS-L202612261049-SOLUSDT-04",
@@ -31054,11 +31072,11 @@
         "score": 17.79
       },
       "last_checked_ts": 1798250400,
-      "last_checked_at": "2026-12-26 17:18 JST",
+      "last_checked_at": "2026-12-27 00:06 JST",
       "max_high_usd": 1.0001,
       "min_low_usd": 1.0001,
       "last_close_usd": 1.0001,
-      "unrealized_jpy": -4428.55
+      "unrealized_jpy": -4549.36
     },
     {
       "position_id": "POS-L202612261049-PIE-05",
@@ -31116,7 +31134,7 @@
       "pool_liquidity_usd": 104495.33,
       "usdjpy_at_entry": 161.934861,
       "mfe_r": 0.14893038433647623,
-      "mae_r": 0.0,
+      "mae_r": 0.3337563451776647,
       "features": {
         "liq_usd": 104495.3,
         "fdv_usd": 936895.0,
@@ -31166,12 +31184,12 @@
         "score": 6.37
       },
       "last_checked_ts": 1798250400,
-      "last_checked_at": "2026-12-26 17:18 JST",
+      "last_checked_at": "2026-12-27 00:06 JST",
       "max_high_usd": 2.083,
-      "min_low_usd": 2.083,
+      "min_low_usd": 1.87,
       "mfe_ts": 1798273114.9744496,
-      "last_close_usd": 2.083,
-      "unrealized_jpy": 4560.33
+      "last_close_usd": 1.87,
+      "unrealized_jpy": -13256.81
     },
     {
       "position_id": "POS-L202612261718-NETCHY-01",
@@ -31195,7 +31213,7 @@
       "timeout_sec": 172800.0,
       "tp1_r": 0.778,
       "raw_cost_usd": 232.31179862842893,
-      "raw_proceeds_usd": 0.0,
+      "raw_proceeds_usd": 221.5670991677081,
       "opened_at_ts": 1798273107.0194345,
       "opened_at_jst": "2026-12-26 17:18 JST",
       "chain": "solana",
@@ -31210,25 +31228,25 @@
         "thin_liquidity"
       ],
       "qty": 1758605.591434,
-      "remaining_qty": 1758605.591434,
+      "remaining_qty": 351721.1182868,
       "spot_price_at_fill_usd": 0.0001321,
       "entry_fill_price_usd": 0.00013527040000000003,
-      "stop_usd": 0.0001067122294,
+      "stop_usd": 0.00013527040000000003,
       "initial_stop_usd": 0.0001067122294,
-      "stop_is_breakeven": false,
+      "stop_is_breakeven": true,
       "tp1_usd": 0.0001574877706,
       "tp2_usd": 0.00017652859855000002,
-      "tp1_hit": false,
+      "tp1_hit": true,
       "stop_pct": 19.22,
       "cost_basis_jpy": 38699.52,
-      "proceeds_jpy": 0.0,
+      "proceeds_jpy": 34841.04,
       "risk_jpy": 9527.97,
       "target_risk_jpy": 100000.0,
       "size_capped_by_pool": true,
       "notional_usd": 238.48,
       "pool_liquidity_usd": 23848.2,
       "usdjpy_at_entry": 161.934861,
-      "mfe_r": 0.0,
+      "mfe_r": 1.0550255624567197,
       "mae_r": 0.0,
       "features": {
         "liq_usd": 23848.2,
@@ -31279,7 +31297,122 @@
         "score": 3.92
       },
       "last_checked_ts": 1798273800,
-      "last_checked_at": "2026-12-26 17:18 JST"
+      "last_checked_at": "2026-12-27 00:06 JST",
+      "max_high_usd": 0.0001654,
+      "min_low_usd": 0.0001654,
+      "mfe_ts": 1798297602.0767264,
+      "last_close_usd": 0.0001654,
+      "exit_fee_jpy": 87.52378387874673,
+      "exit_slip_jpy": 860.8896774958732,
+      "n_sales": 1,
+      "tp1_hit_at_jst": "2026-12-27 00:06 JST",
+      "tp1_hit_ts": 1798297602.0767264,
+      "last_exit_fill_usd": 0.0001537080641056,
+      "unrealized_jpy": 5536.11
+    },
+    {
+      "position_id": "POS-L202612270006-IMAGINE-01",
+      "trade_id": "L202612270006-IMAGINE-01",
+      "status": "OPEN",
+      "mode": "paper",
+      "config_version": "v3.4",
+      "exploration": false,
+      "explore_reason": null,
+      "cost_model": "impact_v1",
+      "fee_rate": 0.0025,
+      "tx_cost_usd": 0.5,
+      "slips": {
+        "entry": 0.024,
+        "tp": 0.024,
+        "stop": 0.035,
+        "be": 0.028,
+        "to": 0.026
+      },
+      "tp1_fraction": 0.8,
+      "timeout_sec": 172800.0,
+      "tp1_r": 0.658,
+      "raw_cost_usd": 1038.3436915523691,
+      "raw_proceeds_usd": 0.0,
+      "opened_at_ts": 1798297591.4154103,
+      "opened_at_jst": "2026-12-27 00:06 JST",
+      "chain": "solana",
+      "pair": "Imagine/SOL",
+      "token": "Imagine",
+      "mint": "EpFTb2XcGiMyGLykZ9VYmyPWz2AHEwAggqSbwJpypump",
+      "pool": "4uUZpgTTnksnD8cwAD3wxsxPcPpxcKvoYwyKHLDfmon1",
+      "dex": "pumpswap",
+      "side": "long",
+      "setup_type": "trend_continuation",
+      "skeptic_flags": [],
+      "qty": 754062.230612,
+      "remaining_qty": 754062.230612,
+      "spot_price_at_fill_usd": 0.001377,
+      "entry_fill_price_usd": 0.001410048,
+      "stop_usd": 0.0012166841519999998,
+      "initial_stop_usd": 0.0012166841519999998,
+      "stop_is_breakeven": false,
+      "tp1_usd": 0.0015373158480000001,
+      "tp2_usd": 0.0016575527340000002,
+      "tp1_hit": false,
+      "stop_pct": 11.64,
+      "cost_basis_jpy": 172647.43,
+      "proceeds_jpy": 0.0,
+      "risk_jpy": 29754.65,
+      "target_risk_jpy": 100000.0,
+      "size_capped_by_pool": true,
+      "notional_usd": 1065.92,
+      "pool_liquidity_usd": 106592.21,
+      "usdjpy_at_entry": 161.894087,
+      "mfe_r": 0.0,
+      "mae_r": 0.0,
+      "features": {
+        "liq_usd": 106592.2,
+        "fdv_usd": 1305799.0,
+        "mcap_usd": 1305799.0,
+        "fdv_liq_ratio": 12.25,
+        "age_h": 3212.19,
+        "pc_m5": 1.31,
+        "pc_h1": 10.78,
+        "pc_h6": 17.36,
+        "pc_h24": 39.74,
+        "vol_m5": 138.68,
+        "vol_h1": 7634.3,
+        "vol_h6": 25196.4,
+        "vol_h24": 300023.75,
+        "buys_m5": 2.0,
+        "sells_m5": 5.0,
+        "buys_h1": 54.0,
+        "sells_h1": 108.0,
+        "buys_h24": 1965.0,
+        "sells_h24": 2636.0,
+        "buy_ratio_h1": 0.333,
+        "vol_liq_h1": 0.072,
+        "vol_ratio_1h": 0.61,
+        "score": 5.66,
+        "setup_type": "trend_continuation",
+        "flags": [],
+        "hour_jst": 0,
+        "weekday_jst": 6,
+        "stop_pct": 11.64,
+        "tp1_r": 0.658,
+        "size_capped_by_pool": true,
+        "exploration": false,
+        "config_version": "v3.4",
+        "dex": "pumpswap",
+        "quote": "SOL",
+        "notional_usd": 1065.92,
+        "entry_slip_pct": 2.4
+      },
+      "entry_context": {
+        "h1": 10.78,
+        "h6": 17.36,
+        "h24": 39.74,
+        "vol_ratio_1h": 0.61,
+        "age_h": 3212.2,
+        "score": 5.66
+      },
+      "last_checked_ts": 1798298100,
+      "last_checked_at": "2026-12-27 00:06 JST"
     }
   ],
   "trades": [
@@ -36302,6 +36435,32 @@
       "reason": "tp2",
       "pnl_jpy": 54667.3,
       "result_r": 0.547
+    },
+    {
+      "type": "OPEN",
+      "trade_id": "L202612270006-IMAGINE-01",
+      "at": "2026-12-27 00:06 JST",
+      "token": "Imagine",
+      "setup_type": "trend_continuation",
+      "risk_jpy": 29754.65,
+      "config_version": "v3.4",
+      "exploration": false
+    },
+    {
+      "type": "CLOSE",
+      "trade_id": "L202612241826-FARTCOIN-01",
+      "at": "2026-12-26 18:30 JST",
+      "reason": "timeout_48h",
+      "pnl_jpy": -18634.65,
+      "result_r": -0.186
+    },
+    {
+      "type": "CLOSE",
+      "trade_id": "L202612241826-1WIN-03",
+      "at": "2026-12-24 22:30 JST",
+      "reason": "stop_loss",
+      "pnl_jpy": -98957.33,
+      "result_r": -0.99
     }
   ],
   "daily_pnl": {
@@ -36316,10 +36475,10 @@
     "2026-12-21": -851447.65,
     "2026-12-22": -232176.32,
     "2026-12-23": -354283.73,
-    "2026-12-24": -211692.72,
+    "2026-12-24": -310650.05,
     "2026-12-25": -210145.05,
-    "2026-12-26": -206496.85
+    "2026-12-26": -225131.5
   },
   "created": "2026-12-12",
-  "last_run_at": "2026-12-26 17:18 JST"
+  "last_run_at": "2026-12-27 00:06 JST"
 }
