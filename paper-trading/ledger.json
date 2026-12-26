@@ -2,7 +2,7 @@
   "mode": "paper",
   "learning_mode": "100m_high_volume",
   "initial_capital_jpy": 100000000,
-  "cash_jpy": 86175224.43,
+  "cash_jpy": 87227927.63,
   "daily_loss_limit_jpy": 10000000,
   "unit_risk_jpy": 100000,
   "max_open_positions": 20,
@@ -27741,7 +27741,7 @@
     {
       "position_id": "POS-L202612241140-USELESS-01",
       "trade_id": "L202612241140-USELESS-01",
-      "status": "OPEN",
+      "status": "CLOSED",
       "mode": "paper",
       "config_version": "v3.4",
       "exploration": false,
@@ -27760,7 +27760,7 @@
       "timeout_sec": 172800.0,
       "tp1_r": 0.819,
       "raw_cost_usd": 5545.3221919319785,
-      "raw_proceeds_usd": 4795.594631609689,
+      "raw_proceeds_usd": 5907.801127339284,
       "opened_at_ts": 1798080009.4293063,
       "opened_at_jst": "2026-12-24 11:40 JST",
       "chain": "solana",
@@ -27773,7 +27773,7 @@
       "setup_type": "trend_continuation",
       "skeptic_flags": [],
       "qty": 47681.188237,
-      "remaining_qty": 9536.2376474,
+      "remaining_qty": 0.0,
       "spot_price_at_fill_usd": 0.1163,
       "entry_fill_price_usd": 0.11723934137371145,
       "stop_usd": 0.11723934137371145,
@@ -27784,7 +27784,7 @@
       "tp1_hit": true,
       "stop_pct": 8.1,
       "cost_basis_jpy": 905936.26,
-      "proceeds_jpy": 768292.52,
+      "proceeds_jpy": 945696.07,
       "risk_jpy": 100000.0,
       "target_risk_jpy": 100000.0,
       "size_capped_by_pool": false,
@@ -27844,14 +27844,19 @@
       "max_high_usd": 0.1322,
       "min_low_usd": 0.1133,
       "mfe_ts": 1798249761.9329402,
-      "last_close_usd": 0.1322,
+      "last_close_usd": 0.1172182846855333,
       "unrealized_jpy": 65995.65,
-      "exit_fee_jpy": 1925.7480814134956,
-      "exit_slip_jpy": 6274.717516663037,
-      "n_sales": 1,
+      "exit_fee_jpy": 2370.5714210071324,
+      "exit_slip_jpy": 8450.385968477407,
+      "n_sales": 2,
       "tp1_hit_at_jst": "2026-12-26 06:38 JST",
       "tp1_hit_ts": 1798234736.0224507,
-      "last_exit_fill_usd": 0.12470447997600001
+      "last_exit_fill_usd": 0.11522060186500857,
+      "closed_at_ts": 1798081200,
+      "closed_at_jst": "2026-12-24 12:00 JST",
+      "exit_reason": "breakeven_stop",
+      "realized_pnl_jpy": 39759.81,
+      "result_r": 0.398
     },
     {
       "position_id": "POS-L202612241140-POPPY-02",
@@ -28199,12 +28204,12 @@
         "score": 7.11
       },
       "last_checked_ts": 1798104600,
-      "last_checked_at": "2026-12-26 10:49 JST",
+      "last_checked_at": "2026-12-26 17:18 JST",
       "max_high_usd": 0.06918,
       "min_low_usd": 0.06553,
       "mfe_ts": 1798249761.9815977,
-      "last_close_usd": 0.06918,
-      "unrealized_jpy": 16915.63
+      "last_close_usd": 0.06671,
+      "unrealized_jpy": -16667.96
     },
     {
       "position_id": "POS-L202612241826-RYOSHI-02",
@@ -28432,11 +28437,11 @@
         "score": 4.66
       },
       "last_checked_ts": 1798104600,
-      "last_checked_at": "2026-12-26 10:49 JST",
-      "max_high_usd": 0.02446,
+      "last_checked_at": "2026-12-26 17:18 JST",
+      "max_high_usd": 0.02454,
       "min_low_usd": 0.0238,
-      "last_close_usd": 0.02443,
-      "unrealized_jpy": -47373.2
+      "last_close_usd": 0.02454,
+      "unrealized_jpy": -44127.99
     },
     {
       "position_id": "POS-L202612250146-KEKIUS-01",
@@ -29302,7 +29307,7 @@
     {
       "position_id": "POS-L202612251113-NEET-01",
       "trade_id": "L202612251113-NEET-01",
-      "status": "OPEN",
+      "status": "CLOSED",
       "mode": "paper",
       "config_version": "v3.4",
       "exploration": false,
@@ -29321,7 +29326,7 @@
       "timeout_sec": 172800.0,
       "tp1_r": 0.753,
       "raw_cost_usd": 5236.996693239928,
-      "raw_proceeds_usd": 0.0,
+      "raw_proceeds_usd": 5724.82293522287,
       "opened_at_ts": 1798164806.2532644,
       "opened_at_jst": "2026-12-25 11:13 JST",
       "chain": "solana",
@@ -29336,25 +29341,25 @@
         "low_1h_vol"
       ],
       "qty": 168880.899492,
-      "remaining_qty": 168880.899492,
+      "remaining_qty": 0.0,
       "spot_price_at_fill_usd": 0.03101,
       "entry_fill_price_usd": 0.03136438026659207,
-      "stop_usd": 0.02849819,
+      "stop_usd": 0.03136438026659207,
       "initial_stop_usd": 0.02849819,
-      "stop_is_breakeven": false,
+      "stop_is_breakeven": true,
       "tp1_usd": 0.03352181,
       "tp2_usd": 0.0354056675,
-      "tp1_hit": false,
+      "tp1_hit": true,
       "stop_pct": 8.1,
       "cost_basis_jpy": 859331.87,
-      "proceeds_jpy": 0.0,
+      "proceeds_jpy": 913999.17,
       "risk_jpy": 100000.0,
       "target_risk_jpy": 100000.0,
       "size_capped_by_pool": false,
       "notional_usd": 5310.09,
       "pool_liquidity_usd": 1429791.59,
       "usdjpy_at_entry": 161.81486,
-      "mfe_r": 0.27409894680231234,
+      "mfe_r": 1.5196547780433303,
       "mae_r": 0.6086058859819367,
       "features": {
         "liq_usd": 1429791.6,
@@ -29406,11 +29411,22 @@
       },
       "last_checked_ts": 1798164900,
       "last_checked_at": "2026-12-26 10:49 JST",
-      "max_high_usd": 0.03215,
+      "max_high_usd": 0.03572,
       "min_low_usd": 0.02962,
-      "last_close_usd": 0.03215,
+      "last_close_usd": 0.03572,
       "unrealized_jpy": 17698.77,
-      "mfe_ts": 1798249762.1898487
+      "mfe_ts": 1798273113.5999236,
+      "exit_fee_jpy": 2291.1306074532986,
+      "exit_slip_jpy": 10596.1632836081,
+      "n_sales": 2,
+      "tp1_hit_at_jst": "2026-12-26 17:18 JST",
+      "tp1_hit_ts": 1798273113.5999236,
+      "last_exit_fill_usd": 0.035000980720475,
+      "closed_at_ts": 1798273113.5999236,
+      "closed_at_jst": "2026-12-26 17:18 JST",
+      "exit_reason": "tp2",
+      "realized_pnl_jpy": 54667.3,
+      "result_r": 0.547
     },
     {
       "position_id": "POS-L202612251113-JESUS-02",
@@ -29590,7 +29606,7 @@
       "pool_liquidity_usd": 8737860.14,
       "usdjpy_at_entry": 161.81486,
       "mfe_r": 0.0,
-      "mae_r": 0.3814166912457165,
+      "mae_r": 0.5061216397131779,
       "features": {
         "liq_usd": 8737860.1,
         "fdv_usd": 30745220.0,
@@ -29638,11 +29654,11 @@
         "score": 8.27
       },
       "last_checked_ts": 1798190100,
-      "last_checked_at": "2026-12-26 10:49 JST",
+      "last_checked_at": "2026-12-26 17:18 JST",
       "max_high_usd": 0.0004371,
-      "min_low_usd": 0.0004335,
-      "last_close_usd": 0.0004371,
-      "unrealized_jpy": -27451.33
+      "min_low_usd": 0.0004287,
+      "last_close_usd": 0.0004287,
+      "unrealized_jpy": -45145.29
     },
     {
       "position_id": "POS-L202612251808-NOAF-02",
@@ -29699,7 +29715,7 @@
       "notional_usd": 3962.78,
       "pool_liquidity_usd": 396278.47,
       "usdjpy_at_entry": 161.81486,
-      "mfe_r": 0.11865079365079237,
+      "mfe_r": 0.15585317460317394,
       "mae_r": 0.030158730158731734,
       "features": {
         "liq_usd": 396278.5,
@@ -29750,12 +29766,12 @@
         "score": 5.87
       },
       "last_checked_ts": 1798190100,
-      "last_checked_at": "2026-12-26 10:49 JST",
-      "max_high_usd": 0.01592,
+      "last_checked_at": "2026-12-26 17:18 JST",
+      "max_high_usd": 0.01598,
       "min_low_usd": 0.01568,
-      "last_close_usd": 0.01592,
-      "unrealized_jpy": 4962.43,
-      "mfe_ts": 1798249762.4632294
+      "last_close_usd": 0.01598,
+      "unrealized_jpy": 7398.16,
+      "mfe_ts": 1798273113.941132
     },
     {
       "position_id": "POS-L202612260138-SOLANA-01",
@@ -29863,7 +29879,7 @@
         "score": 18.04
       },
       "last_checked_ts": 1798217100,
-      "last_checked_at": "2026-12-26 10:49 JST",
+      "last_checked_at": "2026-12-26 17:18 JST",
       "max_high_usd": 56.31,
       "min_low_usd": 56.31,
       "last_close_usd": 56.31,
@@ -30416,7 +30432,7 @@
       "pool_liquidity_usd": 538534.58,
       "usdjpy_at_entry": 161.934861,
       "mfe_r": 0.5695963424979347,
-      "mae_r": 0.0,
+      "mae_r": 0.16257753028402094,
       "features": {
         "liq_usd": 538534.6,
         "fdv_usd": 17518183.0,
@@ -30466,12 +30482,12 @@
         "score": 6.7
       },
       "last_checked_ts": 1798235100,
-      "last_checked_at": "2026-12-26 10:49 JST",
+      "last_checked_at": "2026-12-26 17:18 JST",
       "max_high_usd": 0.0189,
-      "min_low_usd": 0.0189,
+      "min_low_usd": 0.01759,
       "mfe_ts": 1798249762.8592854,
-      "last_close_usd": 0.0189,
-      "unrealized_jpy": 38638.74
+      "last_close_usd": 0.01759,
+      "unrealized_jpy": -15931.9
     },
     {
       "position_id": "POS-L202612260638-1-03",
@@ -30652,7 +30668,7 @@
       "pool_liquidity_usd": 309872461.14,
       "usdjpy_at_entry": 161.934861,
       "mfe_r": 0.0,
-      "mae_r": 0.0,
+      "mae_r": 0.04727514704112521,
       "features": {
         "liq_usd": 309872461.1,
         "fdv_usd": 310061980.0,
@@ -30702,7 +30718,11 @@
         "score": 18.13
       },
       "last_checked_ts": 1798250400,
-      "last_checked_at": "2026-12-26 10:49 JST"
+      "last_checked_at": "2026-12-26 17:18 JST",
+      "max_high_usd": 1.0002,
+      "min_low_usd": 1.0002,
+      "last_close_usd": 1.0002,
+      "unrealized_jpy": -4424.85
     },
     {
       "position_id": "POS-L202612261049-SOLUSD1-02",
@@ -30760,7 +30780,7 @@
       "pool_liquidity_usd": 209930911.51,
       "usdjpy_at_entry": 161.934861,
       "mfe_r": 0.0,
-      "mae_r": 0.0,
+      "mae_r": 0.047378046031035584,
       "features": {
         "liq_usd": 209930911.5,
         "fdv_usd": 210042003.0,
@@ -30810,7 +30830,11 @@
         "score": 17.79
       },
       "last_checked_ts": 1798250400,
-      "last_checked_at": "2026-12-26 10:49 JST"
+      "last_checked_at": "2026-12-26 17:18 JST",
+      "max_high_usd": 1.0002,
+      "min_low_usd": 1.0002,
+      "last_close_usd": 1.0002,
+      "unrealized_jpy": -4428.54
     },
     {
       "position_id": "POS-L202612261049-USDCSOL-03",
@@ -30868,7 +30892,7 @@
       "pool_liquidity_usd": 209930909.22,
       "usdjpy_at_entry": 161.934861,
       "mfe_r": 0.0,
-      "mae_r": 0.0,
+      "mae_r": 0.04737804603451765,
       "features": {
         "liq_usd": 209930909.2,
         "fdv_usd": 210041997.0,
@@ -30918,7 +30942,11 @@
         "score": 17.79
       },
       "last_checked_ts": 1798250400,
-      "last_checked_at": "2026-12-26 10:49 JST"
+      "last_checked_at": "2026-12-26 17:18 JST",
+      "max_high_usd": 1.0002,
+      "min_low_usd": 1.0002,
+      "last_close_usd": 1.0002,
+      "unrealized_jpy": -4428.54
     },
     {
       "position_id": "POS-L202612261049-SOLUSDT-04",
@@ -30976,7 +31004,7 @@
       "pool_liquidity_usd": 209820375.91,
       "usdjpy_at_entry": 161.934861,
       "mfe_r": 0.0,
-      "mae_r": 0.0,
+      "mae_r": 0.047378214060547034,
       "features": {
         "liq_usd": 209820375.9,
         "fdv_usd": 210021002.0,
@@ -31026,7 +31054,11 @@
         "score": 17.79
       },
       "last_checked_ts": 1798250400,
-      "last_checked_at": "2026-12-26 10:49 JST"
+      "last_checked_at": "2026-12-26 17:18 JST",
+      "max_high_usd": 1.0001,
+      "min_low_usd": 1.0001,
+      "last_close_usd": 1.0001,
+      "unrealized_jpy": -4428.55
     },
     {
       "position_id": "POS-L202612261049-PIE-05",
@@ -31083,7 +31115,7 @@
       "notional_usd": 1044.95,
       "pool_liquidity_usd": 104495.33,
       "usdjpy_at_entry": 161.934861,
-      "mfe_r": 0.0,
+      "mfe_r": 0.14893038433647623,
       "mae_r": 0.0,
       "features": {
         "liq_usd": 104495.3,
@@ -31134,7 +31166,120 @@
         "score": 6.37
       },
       "last_checked_ts": 1798250400,
-      "last_checked_at": "2026-12-26 10:49 JST"
+      "last_checked_at": "2026-12-26 17:18 JST",
+      "max_high_usd": 2.083,
+      "min_low_usd": 2.083,
+      "mfe_ts": 1798273114.9744496,
+      "last_close_usd": 2.083,
+      "unrealized_jpy": 4560.33
+    },
+    {
+      "position_id": "POS-L202612261718-NETCHY-01",
+      "trade_id": "L202612261718-NETCHY-01",
+      "status": "OPEN",
+      "mode": "paper",
+      "config_version": "v3.4",
+      "exploration": false,
+      "explore_reason": null,
+      "cost_model": "impact_v1",
+      "fee_rate": 0.0025,
+      "tx_cost_usd": 0.5,
+      "slips": {
+        "entry": 0.024,
+        "tp": 0.024,
+        "stop": 0.035,
+        "be": 0.028,
+        "to": 0.026
+      },
+      "tp1_fraction": 0.8,
+      "timeout_sec": 172800.0,
+      "tp1_r": 0.778,
+      "raw_cost_usd": 232.31179862842893,
+      "raw_proceeds_usd": 0.0,
+      "opened_at_ts": 1798273107.0194345,
+      "opened_at_jst": "2026-12-26 17:18 JST",
+      "chain": "solana",
+      "pair": "NETCHY/SOL",
+      "token": "NETCHY",
+      "mint": "2dSSA3yXmQ2s6nWCMGVa9X2PPrbsWonLkB7MiqxFrLBv",
+      "pool": "Enr437pGbUwnh4ZPjB3A9UmUWkcY6xyBJxtdbq43UpMZ",
+      "dex": "raydium",
+      "side": "long",
+      "setup_type": "trend_continuation",
+      "skeptic_flags": [
+        "thin_liquidity"
+      ],
+      "qty": 1758605.591434,
+      "remaining_qty": 1758605.591434,
+      "spot_price_at_fill_usd": 0.0001321,
+      "entry_fill_price_usd": 0.00013527040000000003,
+      "stop_usd": 0.0001067122294,
+      "initial_stop_usd": 0.0001067122294,
+      "stop_is_breakeven": false,
+      "tp1_usd": 0.0001574877706,
+      "tp2_usd": 0.00017652859855000002,
+      "tp1_hit": false,
+      "stop_pct": 19.22,
+      "cost_basis_jpy": 38699.52,
+      "proceeds_jpy": 0.0,
+      "risk_jpy": 9527.97,
+      "target_risk_jpy": 100000.0,
+      "size_capped_by_pool": true,
+      "notional_usd": 238.48,
+      "pool_liquidity_usd": 23848.2,
+      "usdjpy_at_entry": 161.934861,
+      "mfe_r": 0.0,
+      "mae_r": 0.0,
+      "features": {
+        "liq_usd": 23848.2,
+        "fdv_usd": 132174.0,
+        "mcap_usd": 132174.0,
+        "fdv_liq_ratio": 5.54,
+        "age_h": 63.85,
+        "pc_m5": -1.56,
+        "pc_h1": 2.19,
+        "pc_h6": 9.8,
+        "pc_h24": 71.18,
+        "vol_m5": 113.4,
+        "vol_h1": 6920.96,
+        "vol_h6": 17144.12,
+        "vol_h24": 179004.21,
+        "buys_m5": 2.0,
+        "sells_m5": 6.0,
+        "buys_h1": 76.0,
+        "sells_h1": 48.0,
+        "buys_h24": 2317.0,
+        "sells_h24": 1898.0,
+        "buy_ratio_h1": 0.613,
+        "vol_liq_h1": 0.29,
+        "vol_ratio_1h": 0.93,
+        "score": 3.92,
+        "setup_type": "trend_continuation",
+        "flags": [
+          "thin_liquidity"
+        ],
+        "hour_jst": 17,
+        "weekday_jst": 5,
+        "stop_pct": 19.22,
+        "tp1_r": 0.778,
+        "size_capped_by_pool": true,
+        "exploration": false,
+        "config_version": "v3.4",
+        "dex": "raydium",
+        "quote": "SOL",
+        "notional_usd": 238.48,
+        "entry_slip_pct": 2.4
+      },
+      "entry_context": {
+        "h1": 2.19,
+        "h6": 9.8,
+        "h24": 71.18,
+        "vol_ratio_1h": 0.93,
+        "age_h": 63.8,
+        "score": 3.92
+      },
+      "last_checked_ts": 1798273800,
+      "last_checked_at": "2026-12-26 17:18 JST"
     }
   ],
   "trades": [
@@ -36131,6 +36276,32 @@
       "reason": "tp2",
       "pnl_jpy": 19160.68,
       "result_r": 0.36
+    },
+    {
+      "type": "OPEN",
+      "trade_id": "L202612261718-NETCHY-01",
+      "at": "2026-12-26 17:18 JST",
+      "token": "NETCHY",
+      "setup_type": "trend_continuation",
+      "risk_jpy": 9527.97,
+      "config_version": "v3.4",
+      "exploration": false
+    },
+    {
+      "type": "CLOSE",
+      "trade_id": "L202612241140-USELESS-01",
+      "at": "2026-12-24 12:00 JST",
+      "reason": "breakeven_stop",
+      "pnl_jpy": 39759.81,
+      "result_r": 0.398
+    },
+    {
+      "type": "CLOSE",
+      "trade_id": "L202612251113-NEET-01",
+      "at": "2026-12-26 17:18 JST",
+      "reason": "tp2",
+      "pnl_jpy": 54667.3,
+      "result_r": 0.547
     }
   ],
   "daily_pnl": {
@@ -36145,10 +36316,10 @@
     "2026-12-21": -851447.65,
     "2026-12-22": -232176.32,
     "2026-12-23": -354283.73,
-    "2026-12-24": -251452.53,
+    "2026-12-24": -211692.72,
     "2026-12-25": -210145.05,
-    "2026-12-26": -261164.15
+    "2026-12-26": -206496.85
   },
   "created": "2026-12-12",
-  "last_run_at": "2026-12-26 10:49 JST"
+  "last_run_at": "2026-12-26 17:18 JST"
 }
