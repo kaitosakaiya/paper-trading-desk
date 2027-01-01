@@ -1,15 +1,15 @@
 {
-  "generated_at_jst": "2027-01-01 10:42 JST",
+  "generated_at_jst": "2027-01-01 17:56 JST",
   "mode": "paper",
   "learning_mode": "100m_high_volume",
   "overall": {
-    "n": 340,
+    "n": 342,
     "wins": 118,
-    "losses": 222,
-    "win_rate": 0.347,
-    "raw_win_rate": 0.385,
-    "avg_r": -0.813,
-    "total_pnl_jpy": -8934305.15
+    "losses": 224,
+    "win_rate": 0.345,
+    "raw_win_rate": 0.383,
+    "avg_r": -0.81,
+    "total_pnl_jpy": -8962108.2
   },
   "by_setup_type": {
     "new_pair_momentum": {
@@ -31,13 +31,13 @@
       "total_pnl_jpy": -372339.63
     },
     "trend_continuation": {
-      "n": 101,
+      "n": 102,
       "wins": 44,
-      "losses": 57,
-      "win_rate": 0.436,
-      "raw_win_rate": 0.494,
-      "avg_r": -0.62,
-      "total_pnl_jpy": -4120577.28
+      "losses": 58,
+      "win_rate": 0.431,
+      "raw_win_rate": 0.489,
+      "avg_r": -0.618,
+      "total_pnl_jpy": -4140663.99
     },
     "dip_rebound": {
       "n": 37,
@@ -58,13 +58,13 @@
       "total_pnl_jpy": -468689.19
     },
     "uncategorized": {
-      "n": 66,
+      "n": 67,
       "wins": 20,
-      "losses": 46,
-      "win_rate": 0.303,
-      "raw_win_rate": 0.394,
-      "avg_r": -0.241,
-      "total_pnl_jpy": -687860.72
+      "losses": 47,
+      "win_rate": 0.299,
+      "raw_win_rate": 0.388,
+      "avg_r": -0.239,
+      "total_pnl_jpy": -695577.06
     }
   },
   "by_skeptic_flag": {
@@ -132,13 +132,13 @@
       "total_pnl_jpy": -399110.97
     },
     "non_sol_quote": {
-      "n": 78,
+      "n": 79,
       "wins": 22,
-      "losses": 56,
-      "win_rate": 0.282,
-      "raw_win_rate": 0.389,
-      "avg_r": -0.596,
-      "total_pnl_jpy": -2233608.67
+      "losses": 57,
+      "win_rate": 0.278,
+      "raw_win_rate": 0.384,
+      "avg_r": -0.59,
+      "total_pnl_jpy": -2241325.01
     }
   },
   "by_config_version": {
@@ -224,20 +224,20 @@
       "total_pnl_jpy": -300419.13
     },
     "v3.4": {
-      "n": 122,
+      "n": 124,
       "wins": 35,
-      "losses": 87,
-      "win_rate": 0.287,
-      "raw_win_rate": 0.352,
-      "avg_r": -1.02,
-      "total_pnl_jpy": -3901057.06
+      "losses": 89,
+      "win_rate": 0.282,
+      "raw_win_rate": 0.347,
+      "avg_r": -1.008,
+      "total_pnl_jpy": -3928860.11
     }
   },
   "config_version_in_effect": "v3.4",
   "open_positions": 8,
-  "cash_jpy": 87966619.54,
-  "open_risk_jpy": 357029.51,
-  "unrealized_jpy_est": -72277.45,
+  "cash_jpy": 87790873.89,
+  "open_risk_jpy": 360394.44,
+  "unrealized_jpy_est": -57812.98,
   "daily_pnl": {
     "2026-12-13": -772446.12,
     "2026-12-14": -565977.59,
@@ -258,40 +258,40 @@
     "2026-12-29": -167518.03,
     "2026-12-30": -789375.85,
     "2026-12-31": -790119.47,
-    "2027-01-01": -398429.58
+    "2027-01-01": -426232.63
   },
   "last_run": {
-    "at": "2027-01-01 10:42 JST",
+    "at": "2027-01-01 17:56 JST",
     "usdjpy": 162.461095,
-    "exits_checked": 9,
-    "exit_fallbacks": 6,
-    "closed": 1,
+    "exits_checked": 10,
+    "exit_fallbacks": 7,
+    "closed": 2,
     "scan": {
-      "scanned_mints": 154,
-      "pairs_found": 107,
-      "passed_filters": 20,
+      "scanned_mints": 173,
+      "pairs_found": 135,
+      "passed_filters": 24,
       "rejected": {
-        "liq": 41,
-        "vol": 22,
-        "symbol": 20,
+        "liq": 52,
+        "vol": 36,
+        "symbol": 23,
         "no_setup": 0,
-        "no_price": 3,
-        "max_h1": 1,
+        "no_price": 0,
+        "max_h1": 0,
         "price_mismatch": 0,
         "no_ohlcv": 0,
         "stale_ohlcv": 0,
         "rate_limited": 0,
-        "blocked_to_explore": 18
+        "blocked_to_explore": 24
       },
       "rugcheck_scam": 0,
       "rugcheck_unverified": 0,
-      "explore_allowed": 0,
-      "explore_picked": 0,
+      "explore_allowed": 2,
+      "explore_picked": 2,
       "config_version": "v3.4"
     },
     "opened": 2,
     "skipped": [],
-    "http_calls": 31,
+    "http_calls": 32,
     "http_errors": 3,
     "http_429": 3,
     "ohlc_cache_hits": 0,
