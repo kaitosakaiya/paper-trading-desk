@@ -1,5 +1,5 @@
 {
-  "generated_at_jst": "2027-01-02 02:13 JST",
+  "generated_at_jst": "2027-01-02 07:47 JST",
   "mode": "paper",
   "learning_mode": "100m_high_volume",
   "overall": {
@@ -234,10 +234,10 @@
     }
   },
   "config_version_in_effect": "v3.4",
-  "open_positions": 5,
-  "cash_jpy": 88595876.07,
-  "open_risk_jpy": 256157.04,
-  "unrealized_jpy_est": -11168.89,
+  "open_positions": 7,
+  "cash_jpy": 87629596.75,
+  "open_risk_jpy": 356157.04,
+  "unrealized_jpy_est": -92722.45,
   "daily_pnl": {
     "2026-12-13": -772446.12,
     "2026-12-14": -565977.59,
@@ -262,43 +262,43 @@
     "2027-01-02": -13227.67
   },
   "last_run": {
-    "at": "2027-01-02 02:13 JST",
+    "at": "2027-01-02 07:47 JST",
     "usdjpy": 162.738457,
-    "exits_checked": 9,
-    "exit_fallbacks": 6,
-    "closed": 4,
+    "exits_checked": 7,
+    "exit_fallbacks": 5,
+    "closed": 0,
     "scan": {
-      "scanned_mints": 197,
-      "pairs_found": 163,
-      "passed_filters": 30,
+      "scanned_mints": 212,
+      "pairs_found": 177,
+      "passed_filters": 71,
       "rejected": {
-        "liq": 75,
-        "vol": 30,
+        "liq": 59,
+        "vol": 21,
         "symbol": 22,
         "no_setup": 0,
-        "no_price": 6,
-        "max_h1": 0,
+        "no_price": 3,
+        "max_h1": 1,
         "price_mismatch": 0,
-        "no_ohlcv": 0,
+        "no_ohlcv": 1,
         "stale_ohlcv": 0,
-        "rate_limited": 0,
-        "blocked_to_explore": 29
+        "rate_limited": 3,
+        "blocked_to_explore": 68
       },
       "rugcheck_scam": 0,
       "rugcheck_unverified": 0,
-      "explore_allowed": 0,
-      "explore_picked": 0,
+      "explore_allowed": 2,
+      "explore_picked": 2,
       "config_version": "v3.4"
     },
-    "opened": 1,
+    "opened": 2,
     "skipped": [],
-    "http_calls": 32,
-    "http_errors": 3,
-    "http_429": 3,
+    "http_calls": 45,
+    "http_errors": 12,
+    "http_429": 12,
     "ohlc_cache_hits": 0,
-    "ohlc_not_due": 1,
+    "ohlc_not_due": 2,
     "exit_gecko_paused": 1,
-    "open_after": 5,
-    "elapsed_sec": 17.4
+    "open_after": 7,
+    "elapsed_sec": 23.9
   }
 }
